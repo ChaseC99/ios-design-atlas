@@ -35,6 +35,9 @@ struct TrailScatterPlot: View {
             PointMark(x: .value("Distance", 12.0), y: .value("Climb", 980), z: .value("Hours", 5.2))
         }
         .chart3DPose($pose)
+        .chartXScale(domain: 0...14, range: -0.5...0.5)
+        .chartYScale(domain: 0...1200, range: -0.5...0.5)
+        .chartZScale(domain: 0...6, range: -0.5...0.5)
         .frame(height: 320)
     }
 }
@@ -43,11 +46,22 @@ struct TrailScatterPlot: View {
 ## Captures
 
 <!-- captures:start -->
+### iPhone 17 Pro · iOS 26.5
+
+default. light appearance; Large text; en_US.
+
+![Three-dimensional charts on iPhone 17 Pro, iOS 26.5](captures/ios-26-5-iphone-17-pro-default-1792900918.075.png)
+
+### iPhone 18 Pro · iOS 27.0
+
+default. light appearance; Large text; en_US.
+
+![Three-dimensional charts on iPhone 18 Pro, iOS 27.0](captures/ios-27-0-iphone-18-pro-default-1792901002.171.png)
 <!-- captures:end -->
 
 ## Example notes
 
-Chart3D is native starting in iOS 26. The six trails are fictional fixtures, not route guidance. The chart remains rotatable; Front, Top, and Reset supply alternative viewpoints. The text rows provide exact values. Gesture and VoiceOver review remains pending.
+Chart3D is native starting in iOS 26. The six trails are fictional fixtures, not route guidance. The chart remains rotatable; Front, Top, and Reset supply alternative viewpoints. The text rows provide exact values. Explicit axis ranges map the data into a unit plot volume; 3D symbol sizes use plot-space dimensions, not the area values used for 2D marks. Gesture and VoiceOver review remains pending.
 
 ## Full example
 

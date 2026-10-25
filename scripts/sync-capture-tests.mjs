@@ -95,5 +95,7 @@ ${catalog.map(entry => {
 }).join('\n\n')}
 }
 `;
-await writeFile(path.join(root, 'app/Atlas/AtlasUITests/CatalogCaptureTests.generated.swift'), tests);
+const output = path.join(root, 'app/Atlas/AtlasUITests/CatalogCaptureTests.generated.swift');
+const previous = await readFile(output, 'utf8').catch(error => { if (error.code === 'ENOENT') return null; throw error; });
+if (previous !== tests) await writeFile(output, tests);
 console.log(`Synced ${catalog.length} native capture tests with runtime availability checks.`);

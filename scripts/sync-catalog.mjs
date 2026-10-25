@@ -1,4 +1,4 @@
-import { mkdir, writeFile, symlink, readdir, lstat, readlink, unlink } from 'node:fs/promises';
+import { mkdir, readFile, writeFile, symlink, readdir, lstat, readlink, unlink } from 'node:fs/promises';
 import path from 'node:path';
 import { entries, root } from './catalog.mjs';
 
@@ -59,5 +59,7 @@ ${catalog.map(e => `        case ${quote(e.id)}:
     }
 }
 `;
-await writeFile(path.join(root, 'app/Atlas/Atlas/Catalog.generated.swift'), swift);
+const output = path.join(root, 'app/Atlas/Atlas/Catalog.generated.swift');
+const previous = await readFile(output, 'utf8').catch(error => { if (error.code === 'ENOENT') return null; throw error; });
+if (previous !== swift) await writeFile(output, swift);
 console.log(`Synced ${catalog.length} entries; Swift sources are symlinked, never copied.`);

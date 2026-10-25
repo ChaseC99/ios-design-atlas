@@ -7,21 +7,35 @@ struct TextEditorSelectionDemo: View {
     private let isCapturing = ProcessInfo.processInfo.arguments.contains("--capture")
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("FIELD NOTES").font(.caption.weight(.semibold)).foregroundStyle(.secondary).padding(.horizontal, 24)
+            HStack {
+                Text("FIELD NOTES").fontWeight(.semibold)
+                Spacer()
+                Text("\(text.split(whereSeparator: \.isWhitespace).count) words")
+            }.font(.caption).foregroundStyle(.secondary).padding(.horizontal, 24)
             TextEditor(text: $text, selection: $selection)
                 .font(.body).scrollContentBackground(.hidden).contentMargins(.horizontal, 18)
                 .focused($focused).accessibilityIdentifier("capture-focus")
-            HStack {
-                Text("\(text.split(whereSeparator: \.isWhitespace).count) words").foregroundStyle(.secondary)
-                Spacer()
-                Button("Select all") { focused = true; selection = TextSelection(range: text.startIndex..<text.endIndex) }
-            }.font(.subheadline).padding(.horizontal, 24).padding(.bottom, 16)
+            if !focused {
+                Button("Select all", action: selectAll)
+                    .frame(maxWidth: .infinity, alignment: .trailing)
+                    .padding(.horizontal, 24).padding(.bottom, 16)
+            }
         }
         .padding(.top, 20)
         .navigationTitle("A quieter day").navigationBarTitleDisplayMode(.inline)
-        .toolbar { ToolbarItemGroup(placement: .keyboard) { Spacer(); Button("Done") { focused = false } } }
+        .toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                Button("Select all", action: selectAll)
+                Spacer()
+                Button("Done") { focused = false }
+            }
+        }
         .task { if isCapturing { try? await Task.sleep(for: .milliseconds(400)); focused = true } }
         .accessibilityIdentifier("capture-ready")
+    }
+    private func selectAll() {
+        focused = true
+        selection = TextSelection(range: text.startIndex..<text.endIndex)
     }
 }
 

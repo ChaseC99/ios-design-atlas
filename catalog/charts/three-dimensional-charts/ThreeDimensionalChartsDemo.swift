@@ -28,11 +28,13 @@ struct ThreeDimensionalChartsDemo: View {
                     PointMark(x: .value("Distance · km", trail.distance),
                               y: .value("Climb · m", trail.climb),
                               z: .value("Time · hr", trail.hours))
-                        .foregroundStyle(by: .value("Region", trail.region)).symbolSize(100)
+                        .foregroundStyle(trail.region == "Coast" ? Color.teal : Color.orange)
+                        .symbolSize(0.05)
                 }
                 .chart3DPose($pose)
-                .chartXScale(domain: 0...14).chartYScale(domain: 0...1200).chartZScale(domain: 0...6)
-                .chartForegroundStyleScale(["Coast": Color.teal, "Mountain": Color.orange])
+                .chartXScale(domain: 0...14, range: -0.5...0.5)
+                .chartYScale(domain: 0...1200, range: -0.5...0.5)
+                .chartZScale(domain: 0...6, range: -0.5...0.5)
                 .frame(height: 340)
                 .accessibilityLabel("Six fictional trails compared by distance, climb, and time")
                 HStack {
