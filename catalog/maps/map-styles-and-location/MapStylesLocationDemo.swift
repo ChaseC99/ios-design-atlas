@@ -5,7 +5,7 @@ import CoreLocation
 
 struct MapStylesLocationDemo: View {
     @State private var position = MapCameraPosition.region(Self.region)
-    @State private var style = "Standard"
+    @State private var style = ["standard": "Standard", "muted": "Muted", "hybrid": "Hybrid"][ProcessInfo.processInfo.environment["ATLAS_VARIANT"] ?? ""] ?? "Standard"
     @StateObject private var location = MapLocationStatus()
     private static let region = MKCoordinateRegion(center: CLLocationCoordinate2D(latitude: 37.8024, longitude: -122.455), span: MKCoordinateSpan(latitudeDelta: 0.055, longitudeDelta: 0.055))
     var body: some View {

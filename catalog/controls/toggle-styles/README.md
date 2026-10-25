@@ -13,6 +13,7 @@ apis: ["Toggle", "toggleStyle", "labelsHidden"]
 tags: ["switch", "button", "labels", "selection"]
 captureNavigation: true
 captureStyle: "screen"
+featuredOS: [27]
 ---
 
 # Toggles and labels

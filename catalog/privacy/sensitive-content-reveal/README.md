@@ -13,6 +13,11 @@ apis: ["privacySensitive", "scenePhase", "accessibilityLabel"]
 tags: ["obscuring", "reveal", "background", "accessibility", "privacy"]
 captureNavigation: true
 captureStyle: "screen"
+featuredOS: [27]
+captureVariants:
+  - {"id": "hidden", "label": "Hidden"}
+  - {"id": "revealed", "label": "Revealed · sample value"}
+  - {"id": "redacted", "label": "Privacy redaction", "code": ".privacySensitive().redacted(reason: .privacy)"}
 ---
 
 # Sensitive content and reveal controls

@@ -1,0 +1,32 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { selectCaptures } from '../website/src/lib/capture-selection.ts';
+const capture = (file, os, overrides = {}) => ({file, os, device:'iPhone', capturedAt:'2026-10-24T00:00:00Z', appearance:'light', textSize:'large', locale:'en_US', ...overrides});
+test('curation retains excluded evidence and does not change unrelated pages', () => {
+ const all = [capture('18','18.5'),capture('26','26.5'),capture('27','27.0')];
+ assert.deepEqual(selectCaptures(all).featured, all);
+ assert.deepEqual(selectCaptures(all,[18,27]).featured.map(c=>c.file),['18','27']);
+ assert.deepEqual(selectCaptures(all,[18,27]).archived.map(c=>c.file),['26']);
+});
+test('new states replace same-device defaults; other devices remain represented', () => {
+ const all = [capture('default','27.0'),capture('ipad','27.0',{device:'iPad'}),capture('plain-old','27.0',{variant:'plain'}),capture('plain-new','27.0',{variant:'plain',capturedAt:'2026-10-25T00:00:00Z'}),capture('grouped','27.0',{variant:'grouped'})];
+ const result=selectCaptures(all,[27],['grouped','plain']);
+ assert.deepEqual(result.featured.map(c=>c.file),['ipad','grouped','plain-new']);
+ assert.deepEqual(result.archived.map(c=>c.file),['default','plain-old']);
+});
+test('appearance, text size, and meaningful versions are not conflated', () => {
+ const all = [capture('26auto','26.5',{variant:'auto'}),capture('27auto','27.0',{variant:'auto'}),capture('27dark','27.0',{variant:'auto',appearance:'dark'}),capture('27large','27.0',{variant:'auto',textSize:'accessibility3'})];
+ assert.equal(selectCaptures(all,[26,27],['auto']).featured.length,4);
+});
+test('missing preferred runtime does not erase all available evidence', () => {
+ const all=[capture('18','18.5')];
+ assert.deepEqual(selectCaptures(all,[27]).featured,all);
+});
+test('manual state comparisons survive OS curation', () => {
+ const all=['active','stale','completed'].map(state=>capture(state,'27.0',{state}));
+ assert.equal(selectCaptures(all,[27]).featured.length,3);
+});
+test('removed variant definitions go to the archive', () => {
+ const all=[capture('removed','27.0',{variant:'old'}),capture('current','27.0',{variant:'new'})];
+ assert.deepEqual(selectCaptures(all,[27],['new']).featured.map(c=>c.file),['current']);
+});

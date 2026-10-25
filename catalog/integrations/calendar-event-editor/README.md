@@ -13,6 +13,9 @@ apis: ["EKEventEditViewController", "EKEvent", "EKEventStore"]
 tags: ["calendar", "event-editor", "uikit-wrapper", "privacy"]
 captureNavigation: true
 captureStyle: "screen"
+featuredOS: [27]
+captureVariants:
+  - {"id": "event-editor", "label": "Native event editor", "code": "EKEventEditViewController()", "action": "tap", "readyLabel": "Add"}
 ---
 
 # Calendar event editing

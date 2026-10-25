@@ -13,11 +13,17 @@ captureNavigation: false
 ownsNavigation: true
 apis: ["sidebarAdaptable", "TabSection", "tabViewCustomization"]
 tags: ["iPad", "customization", "sidebar", "sections"]
+featuredOS: [27]
+captureVariants:
+  - {"id": "top-tabs", "label": "Top tab bar", "code": ".defaultAdaptableTabBarPlacement(.tabBar)", "devices": ["ipad"]}
+  - {"id": "sidebar", "label": "Sidebar", "code": ".defaultAdaptableTabBarPlacement(.sidebar)", "devices": ["ipad"]}
 ---
 
 # Tabs that become a sidebar
 
 A sidebar-adaptable tab view organizes the same sections for compact and wide layouts.
+
+On a wide iPad, the same tabs can appear in the top bar or a sidebar. This example resets the tab view when the preference changes so the initial placement takes effect.
 
 ## SwiftUI
 

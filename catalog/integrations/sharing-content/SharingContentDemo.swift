@@ -2,6 +2,7 @@ import SwiftUI
 import UIKit
 
 struct SharingContentDemo: View {
+    private let variant = ProcessInfo.processInfo.environment["ATLAS_VARIANT"] ?? "text"
     @State private var textURL: URL?
     @State private var imageURL: URL?
     @State private var error: String?
@@ -15,14 +16,19 @@ struct SharingContentDemo: View {
                     Text(note).foregroundStyle(.secondary)
                 }.padding(.vertical, 20)
                 ShareLink(item: note, subject: Text("A slower Saturday")) { Label("Share text", systemImage: "text.bubble") }
+                    .accessibilityIdentifier(variant == "text" ? "capture-open" : "share-text")
                 ShareLink(item: URL(string: "https://developer.apple.com/design/")!) { Label("Share a link", systemImage: "link") }
+                    .accessibilityIdentifier(variant == "link" ? "capture-open" : "share-link")
             }
             Section("Local files") {
-                if let textURL { ShareLink(item: textURL) { Label("Share notes.txt", systemImage: "doc.text") } }
+                if let textURL {
+                    ShareLink(item: textURL) { Label("Share notes.txt", systemImage: "doc.text") }
+                        .accessibilityIdentifier(variant == "document" ? "capture-open" : "share-document")
+                }
                 if let imageURL {
                     ShareLink(item: imageURL, preview: SharePreview("Botanical study", image: Image(systemName: "leaf.fill"))) {
                         Label("Share botanical.png", systemImage: "photo")
-                    }
+                    }.accessibilityIdentifier(variant == "image" ? "capture-open" : "share-image")
                 }
                 if let error { Text(error).foregroundStyle(.secondary) }
             }

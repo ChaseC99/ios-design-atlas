@@ -8,6 +8,12 @@ struct ToolbarGroupsDemo: View {
     @State private var bold = false
     @State private var italic = false
     @State private var size = 28.0
+    init() {
+        let variant = ProcessInfo.processInfo.environment["ATLAS_VARIANT"] ?? ""
+        _separated = State(initialValue: variant != "joined")
+        _showBackground = State(initialValue: variant != "background-hidden")
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 28) {

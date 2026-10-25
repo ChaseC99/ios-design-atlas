@@ -5,8 +5,18 @@ struct DynamicTypeReadableWidthDemo: View {
     @Environment(\.dynamicTypeSize) private var systemSize
     @State private var previewSize = 0
     private var size: DynamicTypeSize {
-        switch previewSize { case 1: .xxxLarge; case 2: .accessibility3; default: systemSize }
+        switch previewSize { case 1: .xxxLarge; case 2: .accessibility3; case 3: .large; default: systemSize }
     }
+    init() {
+        let variant = ProcessInfo.processInfo.environment["ATLAS_VARIANT"] ?? "default"
+        switch variant {
+        case "large": _previewSize = State(initialValue: 3)
+        case "xxx-large": _previewSize = State(initialValue: 1)
+        case "accessibility-three": _previewSize = State(initialValue: 2)
+        default: break
+        }
+    }
+
     var body: some View {
         ScrollView {
             VStack(spacing: 28) {

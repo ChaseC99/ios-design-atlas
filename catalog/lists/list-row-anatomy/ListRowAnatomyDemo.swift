@@ -5,6 +5,12 @@ struct ListRowAnatomyDemo: View {
     @State private var hideSeparators = false
     @State private var roomy = true
     private let isCapturing = ProcessInfo.processInfo.arguments.contains("--capture")
+    init() {
+        let variant = ProcessInfo.processInfo.environment["ATLAS_VARIANT"] ?? "default"
+        _roomy = State(initialValue: variant != "compact")
+        _hideSeparators = State(initialValue: variant == "no-separators")
+    }
+
     var body: some View {
         List {
             Section {

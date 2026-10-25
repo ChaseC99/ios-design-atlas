@@ -3,6 +3,11 @@ import SwiftUI
 struct SystemMaterialsDemo: View {
     private let capturing = ProcessInfo.processInfo.arguments.contains("--capture")
     @State private var dark = false
+    init() {
+        let variant = ProcessInfo.processInfo.environment["ATLAS_VARIANT"] ?? ""
+        _dark = State(initialValue: variant == "dark")
+    }
+
     private let names = ["Ultra thin", "Thin", "Regular", "Thick", "Ultra thick"]
     private let materials: [Material] = [.ultraThin, .thin, .regular, .thick, .ultraThick]
     var body: some View {

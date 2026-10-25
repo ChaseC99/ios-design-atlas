@@ -109,3 +109,37 @@ node scripts/capture-system-surface.mjs --import work/live-activity-review/recor
 The script preserves the original PNG and records the simulator runtime, build toolchain, system appearance, text size, locale, scenario, source hash, and `simctl-system-surface` capture method. It rejects changed image/source hashes and duplicate imports. The recorder does not build or install the app; verify that the installed build matches the source before recording. Use separate records for active, stale, ended, or interactive states. A successful activity request or intent invocation does not establish that its visible result is correct.
 
 For Apple-app case studies, keep the observed system screen distinct from the accompanying original SwiftUI study. Pass `--source-app <bundle-id> --label 'Apple Settings'` when recording another app. The visible label identifies the subject; the source hash identifies the accompanying Atlas study, not Apple's implementation. Record the observed version and avoid claiming that a public-API adaptation reproduces private implementation details.
+
+### Compare settings before repeating runtimes
+
+A comparison should isolate the setting it teaches. Keep content, viewport, scroll position, and appearance consistent. Use native specimens with labels or named `captureVariants` in an entry's frontmatter:
+
+```yaml
+featuredOS: [27]
+captureVariants:
+  - id: plain
+    label: Plain
+    code: .listStyle(.plain)
+    versions: [27]
+  - id: inset-grouped
+    label: Inset grouped
+    code: .listStyle(.insetGrouped)
+    versions: [27]
+```
+
+The standalone view reads `ProcessInfo.processInfo.environment["ATLAS_VARIANT"]` to select its initial configuration. Normal app launches retain interactive controls. Each variant gets an independent XCTest and attachment, so one failed interaction does not suppress the rest. Variants can specify `appearance` (`light`/`dark`), `textSize` (`large`/`xxxLarge`/`accessibility3`), `devices` (`iphone`/`ipad`), and capture action/readiness/keyboard/scroll overrides. Prefer a fixed scroll offset over a swipe when the offset itself is not being demonstrated. Label local accessibility preview overrides explicitly.
+
+The runner freezes variant labels, modifiers, appearance, and text size alongside source hashes in its environment metadata. The importer preserves those descriptions in the capture manifest. Review pixels before import, including native popups and offscreen content. `featuredOS` is an editorial choice after visual review, never automatic proof that versions behave identically. The gallery preserves excluded and earlier captures under “Other captures.”
+
+Optional `captureFocus: {x: 0, y: 0, width: 1, height: 0.28}` uses normalized image bounds for a close-up. It changes website framing only; clicking opens the original complete PNG. Use matching bounds across a comparison and retain enough context to identify the native surface.
+
+### Motion recordings
+
+Use `recordingVariants` for effects that a settled screenshot cannot explain. Each variant supplies `id`, `label`, `durationSeconds`, optional `code`, and supported `versions`. The demo reads `ATLAS_RECORDING=1` and `ATLAS_VARIANT`, runs a cancellable native sequence with endpoint pauses, and keeps normal interaction unchanged. Capture an already installed, matching signed build:
+
+```sh
+node scripts/record-motion.mjs --device <simulator-UUID> --entry animation-curves --variant curves --output work/curves-review
+node scripts/record-motion.mjs --import work/curves-review/record.json
+```
+
+Review the recording before the separate import step. Original MP4s and their hashes live in the entry's `recordings/` directory; website videos use manual playback controls and do not autoplay. Reduced-motion previews must be clearly labeled. Do not infer timing, interaction, or accessibility behavior from a static frame.

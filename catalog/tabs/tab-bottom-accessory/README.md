@@ -13,11 +13,17 @@ captureNavigation: false
 ownsNavigation: true
 apis: ["tabViewBottomAccessory", "tabViewBottomAccessoryPlacement", "tabBarMinimizeBehavior"]
 tags: ["mini player", "expanded", "inline", "iOS 26"]
+featuredOS: [26, 27]
+captureVariants:
+  - {"id": "expanded", "label": "Expanded accessory", "code": ".tabViewBottomAccessory { MiniPlayer() }", "versions": [26, 27], "devices": ["iphone"]}
+  - {"id": "inline", "label": "Inline accessory after scrolling", "code": "@Environment(\\.tabViewBottomAccessoryPlacement)", "versions": [26, 27], "scroll": true, "devices": ["iphone"]}
 ---
 
 # Tab bottom accessories
 
 A bottom accessory keeps a compact task, such as playback, close to the tab bar.
+
+On iOS 26 the search tab is a separate circular control; iOS 27 incorporates Search into the tab bar. Scrolling also changes the accessory placement and the amount of player content shown.
 
 ## SwiftUI
 

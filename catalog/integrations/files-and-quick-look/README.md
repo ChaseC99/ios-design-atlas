@@ -13,6 +13,11 @@ apis: ["fileImporter", "fileExporter", "FileDocument", "quickLookPreview"]
 tags: ["files", "import", "export", "quick-look", "security-scoped"]
 captureNavigation: true
 captureStyle: "screen"
+featuredOS: [27]
+captureVariants:
+  - {"id": "import", "label": "Import picker", "code": ".fileImporter(isPresented: $importing, allowedContentTypes: [.plainText]) { result in /* Read selected file */ }", "action": "tap", "readyLabel": "Cancel"}
+  - {"id": "export", "label": "Export picker", "code": ".fileExporter(isPresented: $exporting, document: notes, contentType: .plainText) { result in /* Handle result */ }", "action": "tap", "readyLabel": "Cancel"}
+  - {"id": "quick-look", "label": "Quick Look preview", "code": ".quickLookPreview($previewURL)", "action": "tap", "readyLabel": "Done"}
 ---
 
 # Files and Quick Look

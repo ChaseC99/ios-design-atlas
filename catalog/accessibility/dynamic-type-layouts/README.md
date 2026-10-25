@@ -11,9 +11,27 @@ swiftFile: "DynamicTypeLayoutsDemo.swift"
 view: "DynamicTypeLayoutsDemo"
 captureNavigation: true
 ownsNavigation: false
-captureEnvironmentNotes: "The default capture uses the system Large text setting. Preview controls affect only this example."
+captureEnvironmentNotes: "The comparison states override Dynamic Type or Bold Text only inside this example; device Settings remain unchanged."
 apis: ["dynamicTypeSize", "ScaledMetric", "ViewThatFits", "legibilityWeight"]
 tags: ["all sizes", "bold text", "adaptive", "readable"]
+featuredOS: [27]
+captureVariants:
+  - id: "large"
+    label: "Large · local preview"
+    code: ".dynamicTypeSize(.large)"
+    textSize: "large"
+  - id: "xxx-large"
+    label: "XXXL · local preview"
+    code: ".dynamicTypeSize(.xxxLarge)"
+    textSize: "xxxLarge"
+  - id: "accessibility-three"
+    label: "Accessibility 3 · local preview"
+    code: ".dynamicTypeSize(.accessibility3)"
+    textSize: "accessibility3"
+  - id: "bold-text"
+    label: "Bold Text · local preview"
+    code: ".dynamicTypeSize(.large)\n.environment(\\.legibilityWeight, .bold)"
+    textSize: "large"
 ---
 
 # Dynamic Type layouts
@@ -66,7 +84,7 @@ default. light appearance; Large text; en_US.
 
 ## Verification
 
-The default capture uses the system Large text setting. Preview controls affect only this example. No global accessibility settings are changed. Manual VoiceOver traversal, Voice Control, Switch Control, and hardware-keyboard checks remain pending; screenshots do not verify assistive-technology behavior.
+The comparison states override Dynamic Type or Bold Text only inside this example; device Settings remain unchanged. No global accessibility settings are changed. Manual VoiceOver traversal, Voice Control, Switch Control, and hardware-keyboard checks remain pending; screenshots do not verify assistive-technology behavior.
 
 ## Full example
 

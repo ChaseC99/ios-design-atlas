@@ -8,6 +8,18 @@ struct FontDesignWeightWidthDemo: View {
     private let designs: [Font.Design] = [.default, .serif, .rounded, .monospaced]
     private let weights: [Font.Weight] = [.light, .regular, .semibold, .bold]
     private let widths: [Font.Width] = [.condensed, .standard, .expanded]
+    init() {
+        let variant = ProcessInfo.processInfo.environment["ATLAS_VARIANT"] ?? "default"
+        switch variant {
+        case "light": _weight = State(initialValue: 0)
+        case "bold": _weight = State(initialValue: 3)
+        case "condensed", "standard", "expanded":
+            _design = State(initialValue: 0)
+            _width = State(initialValue: variant == "condensed" ? 0 : variant == "expanded" ? 2 : 1)
+        default: break
+        }
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 32) {

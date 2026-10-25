@@ -11,6 +11,20 @@ struct SheetDetentsDemo: View {
     @State private var isPresented = false
     @State private var kind = "Standard"
     @State private var selected: PresentationDetent = .medium
+    init() {
+        let variant = ProcessInfo.processInfo.environment["ATLAS_VARIANT"] ?? ""
+        _kind = State(initialValue: ["fixed": "Fixed", "fraction": "Fraction", "adaptive": "Adaptive", "adaptive-accessibility": "Adaptive"][variant] ?? "Standard")
+        let detent: PresentationDetent
+        switch variant {
+        case "fixed": detent = .height(280)
+        case "fraction": detent = .fraction(0.35)
+        case "adaptive", "adaptive-accessibility": detent = .custom(RouteSummaryDetent.self)
+        case "large": detent = .large
+        default: detent = .medium
+        }
+        _selected = State(initialValue: detent)
+    }
+
 
     private var lowerDetent: PresentationDetent {
         switch kind {

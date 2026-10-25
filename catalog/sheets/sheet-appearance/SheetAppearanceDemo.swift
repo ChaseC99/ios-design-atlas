@@ -7,6 +7,13 @@ struct SheetAppearanceDemo: View {
     @State private var indicator = "Visible"
     @State private var customRadius = true
     @State private var radius = 32.0
+    init() {
+        let variant = ProcessInfo.processInfo.environment["ATLAS_VARIANT"] ?? ""
+        _surface = State(initialValue: ["system": "System", "color": "Color", "gradient": "Gradient"][variant] ?? "Material")
+        _indicator = State(initialValue: variant == "indicator-hidden" ? "Hidden" : "Visible")
+        _radius = State(initialValue: variant == "radius-square" ? 0 : variant == "radius-rounded" ? 56 : 32)
+    }
+
 
     private var indicatorVisibility: Visibility {
         switch indicator {
@@ -19,7 +26,14 @@ struct SheetAppearanceDemo: View {
     var body: some View {
         Group {
             if isCapturing {
-                Color(uiColor: .systemBackground).ignoresSafeArea()
+                ZStack {
+                    Color(uiColor: .systemGroupedBackground)
+                    VStack(spacing: 22) {
+                        RoundedRectangle(cornerRadius: 32).fill(.teal.gradient)
+                        RoundedRectangle(cornerRadius: 32).fill(.orange.gradient)
+                        RoundedRectangle(cornerRadius: 32).fill(.indigo.gradient)
+                    }.padding(28)
+                }.ignoresSafeArea()
             } else {
                 Form {
                     Picker("Background", selection: $surface) {

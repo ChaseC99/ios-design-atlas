@@ -13,11 +13,18 @@ apis: ["Namespace", "matchedGeometryEffect", "withAnimation"]
 tags: ["custom", "shared-element", "layout", "reduce-motion"]
 captureNavigation: true
 captureStyle: "screen"
+featuredOS: [27]
+recordingVariants:
+  - {"id": "matched", "label": "Matched geometry", "durationSeconds": 8, "versions": [27], "code": ".matchedGeometryEffect(id: \"art\", in: geometry)"}
+  - {"id": "reduced-motion", "label": "Reduce Motion · immediate layout", "durationSeconds": 8, "versions": [27]}
+captureVariants:
+  - {"id": "compact", "label": "Compact arrangement"}
+  - {"id": "expanded", "label": "Expanded arrangement"}
 ---
 
 # Matched geometry
 
-Matched geometry links corresponding views across two arrangements in the same hierarchy. It can connect a compact card to an expanded composition while retaining the item’s identity; the capture records the expanded resting state, not the transition itself.
+Matched geometry links corresponding views across two arrangements in the same hierarchy. It can connect a compact card to an expanded composition while retaining the item’s identity; the recording alternates between compact and expanded layouts, with a separate reduced-motion comparison.
 
 ## SwiftUI
 

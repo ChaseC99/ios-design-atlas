@@ -13,6 +13,20 @@ captureNavigation: true
 ownsNavigation: false
 apis: ["LazyVGrid", "GridItem", "ContentUnavailableView"]
 tags: ["fixed", "flexible", "adaptive", "empty", "partial"]
+featuredOS: [27]
+captureVariants:
+  - id: "fixed"
+    label: "Fixed · 340 pt container"
+    code: "Array(repeating: GridItem(.fixed(90), spacing: 14), count: 3)"
+  - id: "flexible"
+    label: "Flexible · 340 pt container"
+    code: "Array(repeating: GridItem(.flexible(), spacing: 14), count: 2)"
+  - id: "adaptive-wide"
+    label: "Adaptive · 340 pt container"
+    code: "[GridItem(.adaptive(minimum: 100), spacing: 14)]"
+  - id: "adaptive-narrow"
+    label: "Adaptive · 240 pt container"
+    code: "[GridItem(.adaptive(minimum: 100), spacing: 14)]"
 ---
 
 # Grid column sizing

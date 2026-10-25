@@ -13,6 +13,12 @@ captureNavigation: false
 ownsNavigation: true
 apis: ["navigationTitle", "navigationBarTitleDisplayMode", "ToolbarItem"]
 tags: ["large title", "inline title", "truncation"]
+featuredOS: [27]
+captureVariants:
+  - {"id": "large", "label": "Large title", "code": ".navigationBarTitleDisplayMode(.large)"}
+  - {"id": "inline", "label": "Inline title", "code": ".navigationBarTitleDisplayMode(.inline)"}
+  - {"id": "long-inline", "label": "Long inline title", "code": ".navigationTitle(\"Notes from the places we call home\")"}
+  - {"id": "custom", "label": "Custom two-line title", "code": "ToolbarItem(placement: .principal) { VStack { ... } }"}
 ---
 
 # Navigation titles

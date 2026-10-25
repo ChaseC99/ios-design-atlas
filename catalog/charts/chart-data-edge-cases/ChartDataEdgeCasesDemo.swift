@@ -2,7 +2,8 @@ import SwiftUI
 import Charts
 
 struct ChartDataEdgeCasesDemo: View {
-    @State private var scenario = "Missing"
+    @State private var scenario = ["missing": "Missing", "sparse": "Sparse", "empty": "Empty", "negative": "Negative", "tiny": "Tiny", "large": "Large"][ProcessInfo.processInfo.environment["ATLAS_VARIANT"] ?? ""] ?? "Missing"
+    private let isCapturing = ProcessInfo.processInfo.arguments.contains("--capture")
     private let scenarios = ["Missing", "Sparse", "Empty", "Negative", "Tiny", "Large"]
     private var values: [Double?] {
         switch scenario {
@@ -25,7 +26,7 @@ struct ChartDataEdgeCasesDemo: View {
             VStack(alignment: .leading, spacing: 24) {
                 Text("Keep the gaps honest").font(.title2.bold())
                 Text("A missing reading is not a zero.").foregroundStyle(.secondary)
-                Picker("Dataset", selection: $scenario) { ForEach(scenarios, id: \.self) { Text($0) } }.pickerStyle(.menu)
+                if !isCapturing { Picker("Dataset", selection: $scenario) { ForEach(scenarios, id: \.self) { Text($0) } }.pickerStyle(.menu) }
                 if values.allSatisfy({ $0 == nil }) {
                     ContentUnavailableView("No readings", systemImage: "chart.xyaxis.line", description: Text("Readings appear here when they are available.")).frame(height: 290)
                 } else {

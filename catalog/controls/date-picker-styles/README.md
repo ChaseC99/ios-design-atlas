@@ -13,6 +13,24 @@ apis: ["DatePicker", "datePickerStyle", "locale", "timeZone"]
 tags: ["compact", "wheel", "graphical", "date", "time", "localization"]
 captureNavigation: true
 captureStyle: "screen"
+featuredOS: [26, 27]
+captureVariants:
+  - id: "graphical-date"
+    label: "Graphical · date"
+    code: ".datePickerStyle(.graphical)"
+    versions: [26, 27]
+  - id: "compact-date"
+    label: "Compact · date"
+    code: ".datePickerStyle(.compact)"
+  - id: "wheel-date"
+    label: "Wheel · date"
+    code: ".datePickerStyle(.wheel)"
+  - id: "wheel-time"
+    label: "Wheel · time"
+    code: "DatePicker(\"Departure\", selection: $date, displayedComponents: .hourAndMinute)\n    .datePickerStyle(.wheel)"
+  - id: "graphical-date-time"
+    label: "Graphical · date and time"
+    code: "DatePicker(\"Departure\", selection: $date, displayedComponents: [.date, .hourAndMinute])\n    .datePickerStyle(.graphical)"
 ---
 
 # Date and time pickers

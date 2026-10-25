@@ -13,11 +13,19 @@ captureNavigation: true
 captureStyle: "screen"
 apis: ["accessibilityReduceTransparency", "colorSchemeContrast", "glassEffect"]
 tags: ["accessibility", "fallback", "iOS versions"]
+featuredOS: [27]
+captureVariants:
+  - {"id": "glass", "label": "Regular glass", "code": ".glassEffect(.regular.interactive())"}
+  - {"id": "material-preview", "label": "Material fallback · app preview", "code": ".background(.regularMaterial, in: Capsule())"}
+  - {"id": "opaque-preview", "label": "Reduce Transparency response · app preview", "code": ".background(Color(uiColor: .systemBackground), in: Capsule())"}
+  - {"id": "contrast-preview", "label": "Opaque + increased contrast · app preview", "code": ".strokeBorder(Color.primary.opacity(0.6), lineWidth: 2)"}
 ---
 
 # Adaptive surfaces and fallbacks
 
 A custom surface can use Liquid Glass on newer systems, a material on older systems, and an opaque treatment when Reduce Transparency is enabled.
+
+The labeled app previews exercise this example’s fallback branches without changing device accessibility settings. The live example also reads Reduce Transparency and increased contrast from the system.
 
 ## SwiftUI
 

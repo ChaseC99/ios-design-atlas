@@ -13,11 +13,18 @@ apis: ["transition", "AnyTransition", "asymmetric", "withAnimation"]
 tags: ["insertion", "removal", "opacity", "scale", "reduce-motion"]
 captureNavigation: true
 captureStyle: "screen"
+featuredOS: [27]
+recordingVariants:
+  - {"id": "fade", "label": "Fade", "durationSeconds": 8, "versions": [27], "code": ".transition(.opacity)"}
+  - {"id": "scale", "label": "Scale and fade", "durationSeconds": 8, "versions": [27], "code": ".transition(.scale(scale: 0.85).combined(with: .opacity))"}
+  - {"id": "slide", "label": "Slide and fade", "durationSeconds": 8, "versions": [27], "code": ".transition(.move(edge: .trailing).combined(with: .opacity))"}
+  - {"id": "asymmetric", "label": "Asymmetric insertion and removal", "durationSeconds": 8, "versions": [27], "code": ".transition(.asymmetric(insertion: .move(edge: .bottom).combined(with: .opacity), removal: .scale(scale: 0.85).combined(with: .opacity)))"}
+  - {"id": "reduced-motion", "label": "Reduce Motion · short fade", "durationSeconds": 8, "versions": [27], "code": ".transition(.opacity)"}
 ---
 
 # Insertion and removal transitions
 
-A transition defines how conditional content enters or leaves a view hierarchy. Asymmetric transitions give insertion and removal different treatments, with an opacity-only alternative for reduced motion; screenshots show the visible endpoint rather than the movement.
+A transition defines how conditional content enters or leaves a view hierarchy. Asymmetric transitions give insertion and removal different treatments, with an opacity-only alternative for reduced motion; the recordings show both insertion and removal with a pause at each endpoint.
 
 ## SwiftUI
 

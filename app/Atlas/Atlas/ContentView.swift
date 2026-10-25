@@ -44,8 +44,8 @@ struct ContentView: View {
                     AtlasCatalog.demo(for: entry.id)
                 }
             }
-            .preferredColorScheme(.light)
-            .dynamicTypeSize(.large)
+            .preferredColorScheme(ProcessInfo.processInfo.environment["ATLAS_APPEARANCE"] == "dark" ? .dark : .light)
+            .dynamicTypeSize(captureTextSize)
             .statusBarHidden()
         } else if let standaloneID {
             VStack(spacing: 0) {
@@ -61,6 +61,14 @@ struct ContentView: View {
             }
         } else {
             catalog
+        }
+    }
+
+    private var captureTextSize: DynamicTypeSize {
+        switch ProcessInfo.processInfo.environment["ATLAS_TEXT_SIZE"] {
+        case "xxxLarge": .xxxLarge
+        case "accessibility3": .accessibility3
+        default: .large
         }
     }
 

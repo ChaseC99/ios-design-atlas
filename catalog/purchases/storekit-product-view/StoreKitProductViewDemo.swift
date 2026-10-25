@@ -4,7 +4,7 @@ import Foundation
 
 struct StoreKitProductViewDemo: View {
     @State private var product: Product?
-    @State private var style = "Large"
+    @State private var style = ["compact": "Compact", "regular": "Regular", "large": "Large"][ProcessInfo.processInfo.environment["ATLAS_VARIANT"] ?? ""] ?? "Large"
     @State private var loading = true
     @State private var attempt = 0
     @State private var feedback: String?

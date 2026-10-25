@@ -21,7 +21,7 @@ struct PurchaseStateGalleryDemo: View {
             }
         }
     }
-    @State private var state = Phase.pending
+    @State private var state = Phase.allCases.first { $0.rawValue.lowercased() == ProcessInfo.processInfo.environment["ATLAS_VARIANT"] } ?? .pending
     @State private var featureOpen = false
     private let isCapturing = ProcessInfo.processInfo.arguments.contains("--capture")
     var body: some View {

@@ -3,7 +3,8 @@ import SwiftUI
 struct PresentationControlEnvironmentDemo: View {
     @State private var sheet = false
     @State private var popover = false
-    @State private var reapply = false
+    @State private var reapply = ProcessInfo.processInfo.environment["ATLAS_VARIANT"]?.hasSuffix("explicit") ?? false
+    private let variant = ProcessInfo.processInfo.environment["ATLAS_VARIANT"] ?? "sheet-defaults"
     @State private var count = 3
     private let isCapturing = ProcessInfo.processInfo.arguments.contains("--capture")
     var body: some View {
@@ -14,7 +15,7 @@ struct PresentationControlEnvironmentDemo: View {
         .controlSize(.large).buttonBorderShape(.roundedRectangle(radius: 6))
         .buttonRepeatBehavior(.enabled).menuIndicator(.hidden)
         .navigationTitle("Presentation defaults").navigationBarTitleDisplayMode(.inline)
-        .task { if isCapturing { sheet = true } }
+        .task { if isCapturing && ProcessInfo.processInfo.environment["ATLAS_VARIANT"] == nil { sheet = true } }
         .accessibilityIdentifier("capture-ready")
     }
     private var screen: some View {
@@ -24,7 +25,9 @@ struct PresentationControlEnvironmentDemo: View {
                 ProbeControls(title: "Presenting view", count: $count)
                 HStack {
                     Button("Sheet") { sheet = true }
+                        .accessibilityIdentifier(variant.hasPrefix("sheet") ? "capture-open" : "presentation-sheet")
                     Button("Popover") { popover = true }
+                        .accessibilityIdentifier(variant.hasPrefix("popover") ? "capture-open" : "presentation-popover")
                         .popover(isPresented: $popover) { presentation.padding(24).frame(idealWidth: 330).presentationCompactAdaptation(.popover) }
                 }.buttonStyle(.borderedProminent)
             }.padding(24)

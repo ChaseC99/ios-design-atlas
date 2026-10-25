@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct NativeButtonStylesDemo: View {
+    private let capturing = ProcessInfo.processInfo.arguments.contains("--capture")
     @State private var outcome = "Ready"
     @State private var capsule = true
     var body: some View {
@@ -20,12 +21,17 @@ struct NativeButtonStylesDemo: View {
                 }.buttonStyle(.bordered)
             }
             Section("Shape") {
-                Toggle("Capsule border", isOn: $capsule)
-                Button("Save collection") { outcome = "Collection saved" }
+                if capturing {
+                    Button("Rounded rectangle") {}.buttonStyle(.borderedProminent)
+                        .controlSize(.large).buttonBorderShape(.roundedRectangle)
+                } else {
+                    Toggle("Capsule border", isOn: $capsule)
+                }
+                Button(capturing ? "Capsule" : "Save collection") { outcome = "Collection saved" }
                     .buttonStyle(.borderedProminent).controlSize(.large)
                     .buttonBorderShape(capsule ? .capsule : .roundedRectangle)
             }
-            Section { Text(outcome).foregroundStyle(.secondary) }
+            if !capturing { Section { Text(outcome).foregroundStyle(.secondary) } }
         }
         .navigationTitle("Native button styles")
         .navigationBarTitleDisplayMode(.inline)

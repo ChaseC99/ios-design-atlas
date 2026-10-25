@@ -14,6 +14,26 @@ ownsNavigation: false
 captureStyle: "screen"
 apis: ["Font.Design", "Font.Weight", "fontWidth"]
 tags: ["serif", "rounded", "monospaced", "condensed"]
+featuredOS: [27]
+captureVariants:
+  - id: "regular"
+    label: "Serif · regular"
+    code: ".font(.system(.largeTitle, design: .serif).weight(.regular))"
+  - id: "light"
+    label: "Serif · light"
+    code: ".font(.system(.largeTitle, design: .serif).weight(.light))"
+  - id: "bold"
+    label: "Serif · bold"
+    code: ".font(.system(.largeTitle, design: .serif).weight(.bold))"
+  - id: "condensed"
+    label: "System · condensed"
+    code: ".font(.system(.largeTitle).width(.condensed))"
+  - id: "standard"
+    label: "System · standard"
+    code: ".font(.system(.largeTitle).width(.standard))"
+  - id: "expanded"
+    label: "System · expanded"
+    code: ".font(.system(.largeTitle).width(.expanded))"
 ---
 
 # Font design, weight, and width

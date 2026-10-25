@@ -13,6 +13,9 @@ captureNavigation: true
 ownsNavigation: false
 apis: ["List", "listStyle", "Section"]
 tags: ["plain", "grouped", "inset grouped", "headers", "footers"]
+featuredOS: [27]
+captureFocus: {"x": 0, "y": 0.08, "width": 1, "height": 0.75}
+captureVariants: [{"id": "plain", "label": "Plain", "code": ".listStyle(.plain)", "versions": [27]}, {"id": "grouped", "label": "Grouped", "code": ".listStyle(.grouped)", "versions": [27]}, {"id": "inset-grouped", "label": "Inset grouped", "code": ".listStyle(.insetGrouped)", "versions": [27]}]
 ---
 
 # List styles

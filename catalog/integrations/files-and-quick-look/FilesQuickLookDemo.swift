@@ -3,6 +3,7 @@ import UniformTypeIdentifiers
 import QuickLook
 
 struct FilesQuickLookDemo: View {
+    private let variant = ProcessInfo.processInfo.environment["ATLAS_VARIANT"] ?? "quick-look"
     @State private var text = "WEEKEND NOTES\n\nMeet at the harbor at 9.\nBring a notebook.\nTake the scenic route."
     @State private var importing = false
     @State private var exporting = false
@@ -17,8 +18,11 @@ struct FilesQuickLookDemo: View {
             }
             Section("Document actions") {
                 Button("Import text file", systemImage: "square.and.arrow.down") { importing = true }
+                    .accessibilityIdentifier(variant == "import" ? "capture-open" : "document-import")
                 Button("Export notes", systemImage: "square.and.arrow.up") { exporting = true }
+                    .accessibilityIdentifier(variant == "export" ? "capture-open" : "document-export")
                 Button("Quick Look preview", systemImage: "eye") { preview() }
+                    .accessibilityIdentifier(variant == "quick-look" ? "capture-open" : "document-quick-look")
             }
         }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.plainText]) { result in

@@ -13,6 +13,30 @@ apis: ["Picker", "pickerStyle", "navigationLink"]
 tags: ["segmented", "menu", "wheel", "inline", "long-labels"]
 captureNavigation: true
 captureStyle: "screen"
+featuredOS: [27]
+captureVariants:
+  - id: "segmented"
+    label: "Segmented"
+    code: ".pickerStyle(.segmented)"
+  - id: "menu"
+    label: "Menu · closed"
+    code: ".pickerStyle(.menu)"
+  - id: "menu-open"
+    label: "Menu · open"
+    code: ".pickerStyle(.menu)"
+    action: "tap"
+    readyLabel: "Brisk"
+  - id: "wheel"
+    label: "Wheel"
+    code: ".pickerStyle(.wheel)"
+  - id: "inline"
+    label: "Inline"
+    code: ".pickerStyle(.inline)"
+  - id: "navigation-options"
+    label: "Navigation · choices"
+    code: ".pickerStyle(.navigationLink)"
+    action: "tap"
+    readyLabel: "Brisk"
 ---
 
 # Picker styles

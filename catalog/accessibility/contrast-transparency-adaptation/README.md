@@ -11,9 +11,20 @@ swiftFile: "ContrastTransparencyAdaptationDemo.swift"
 view: "ContrastTransparencyAdaptationDemo"
 captureNavigation: true
 ownsNavigation: false
-captureEnvironmentNotes: "The default capture uses the system Large text setting. Preview controls affect only this example."
+captureEnvironmentNotes: "The comparison states preview the app’s opaque-background and increased-contrast responses locally; device Settings remain unchanged."
 apis: ["accessibilityReduceTransparency", "colorSchemeContrast", "accessibilityDifferentiateWithoutColor"]
 tags: ["contrast", "transparency", "differentiate without color", "status"]
+featuredOS: [27]
+captureVariants:
+  - id: "standard"
+    label: "Standard appearance"
+    code: ".background(.regularMaterial, in: .rect(cornerRadius: 24))"
+  - id: "reduce-transparency"
+    label: "Reduce Transparency · local preview"
+    code: ".background(Color(uiColor: .systemBackground), in: .rect(cornerRadius: 24))"
+  - id: "increase-contrast"
+    label: "Increase Contrast · local preview"
+    code: ".foregroundStyle(.primary)\n.overlay { RoundedRectangle(cornerRadius: 24).stroke(.primary, lineWidth: 2) }"
 ---
 
 # Contrast and transparency
@@ -66,7 +77,7 @@ default. light appearance; Large text; en_US.
 
 ## Verification
 
-The default capture uses the system Large text setting. Preview controls affect only this example. No global accessibility settings are changed. Manual VoiceOver traversal, Voice Control, Switch Control, and hardware-keyboard checks remain pending; screenshots do not verify assistive-technology behavior.
+The comparison states preview the app’s opaque-background and increased-contrast responses locally; device Settings remain unchanged. No global accessibility settings are changed. Manual VoiceOver traversal, Voice Control, Switch Control, and hardware-keyboard checks remain pending; screenshots do not verify assistive-technology behavior.
 
 ## Full example
 

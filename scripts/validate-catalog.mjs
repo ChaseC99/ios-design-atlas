@@ -25,6 +25,20 @@ for (const entry of catalog) {
   if (entry.captureNavigation !== undefined && typeof entry.captureNavigation !== 'boolean') fail('captureNavigation must be boolean');
   if (!Array.isArray(entry.apis) || !entry.apis.length) fail('APIs are required');
   if (!Array.isArray(entry.tags)) fail('tags must be an array');
+  const variantIDs = new Set();
+  for (const variant of entry.captureVariants ?? []) {
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(variant.id) || variantIDs.has(variant.id)) fail('invalid or duplicate capture variant ID');
+    variantIDs.add(variant.id);
+    if (!variant.label) fail(`missing variant label: ${variant.id}`);
+    if (variant.appearance && !['light', 'dark'].includes(variant.appearance)) fail('invalid variant appearance');
+    if (variant.textSize && !['large', 'xxxLarge', 'accessibility3'].includes(variant.textSize)) fail('invalid variant text size');
+    if (variant.devices?.some(device => !['iphone', 'ipad'].includes(device))) fail('invalid variant device');
+    if (variant.versions?.some(version => !Number.isInteger(version) || version < Number(entry.demoMinIOS))) fail('invalid variant OS');
+  }
+  if (entry.captureFocus) {
+    const { x, y, width, height } = entry.captureFocus;
+    if (![x,y,width,height].every(Number.isFinite) || x < 0 || y < 0 || width <= 0 || height <= 0 || x + width > 1.001 || y + height > 1.001) fail('capture focus must fit inside normalized image bounds');
+  }
   try {
     const code = await readFile(path.join(entry.directory, entry.swiftFile), 'utf8');
     if (!code.includes(`struct ${entry.view}: View`)) fail('Swift view does not match metadata');

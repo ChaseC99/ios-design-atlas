@@ -13,6 +13,7 @@ captureNavigation: true
 ownsNavigation: false
 apis: ["Toggle", "Slider", "Picker", "UISwitch", "UISlider", "UISegmentedControl", "UIViewRepresentable"]
 tags: ["UIKit", "SwiftUI", "equivalent controls", "comparison", "bindings"]
+featuredOS: [27]
 ---
 
 # Equivalent UIKit and SwiftUI controls

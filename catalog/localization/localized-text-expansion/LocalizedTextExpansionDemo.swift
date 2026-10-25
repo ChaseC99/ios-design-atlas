@@ -13,6 +13,15 @@ struct LocalizedTextExpansionDemo: View {
         default: ["Settings", "Notifications", "Weekly summary", "Privacy settings", "Save changes", "Continue later"]
         }
     }
+    init() {
+        let variant = ProcessInfo.processInfo.environment["ATLAS_VARIANT"] ?? "default"
+        switch variant {
+        case "english": _language = State(initialValue: "en")
+        case "finnish": _language = State(initialValue: "fi")
+        default: break
+        }
+    }
+
     var body: some View {
         Form {
             if !isCapturing { Picker("Preview language", selection: $language) { Text("English").tag("en"); Text("Deutsch").tag("de"); Text("Suomi").tag("fi") } }

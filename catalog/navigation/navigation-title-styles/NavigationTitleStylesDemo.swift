@@ -5,6 +5,13 @@ struct NavigationTitleStylesDemo: View {
     @State private var inline = false
     @State private var longTitle = false
     @State private var customTitle = false
+    init() {
+        let variant = ProcessInfo.processInfo.environment["ATLAS_VARIANT"] ?? ""
+        _inline = State(initialValue: variant == "inline" || variant == "long-inline")
+        _longTitle = State(initialValue: variant == "long-inline")
+        _customTitle = State(initialValue: variant == "custom")
+    }
+
     var body: some View {
         NavigationStack {
             List {

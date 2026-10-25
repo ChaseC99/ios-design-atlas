@@ -2,7 +2,14 @@ import SwiftUI
 
 struct GridColumnSizingDemo: View {
     @State private var sizing = 2
-    @State private var count = 11
+    @State private var count = 6
+    private var comparisonWidth: CGFloat? {
+        switch ProcessInfo.processInfo.environment["ATLAS_VARIANT"] {
+        case "adaptive-narrow": 240
+        case "fixed", "flexible", "adaptive-wide": 340
+        default: nil
+        }
+    }
     private let isCapturing = ProcessInfo.processInfo.arguments.contains("--capture")
     private var columns: [GridItem] {
         switch sizing {
@@ -11,6 +18,15 @@ struct GridColumnSizingDemo: View {
         default: [GridItem(.adaptive(minimum: 100), spacing: 14)]
         }
     }
+    init() {
+        let variant = ProcessInfo.processInfo.environment["ATLAS_VARIANT"] ?? "default"
+        switch variant {
+        case "fixed": _sizing = State(initialValue: 0)
+        case "flexible": _sizing = State(initialValue: 1)
+        default: break
+        }
+    }
+
     var body: some View {
         ScrollView {
             LazyVGrid(columns: columns, spacing: 18) {
@@ -27,7 +43,10 @@ struct GridColumnSizingDemo: View {
                             .font(.caption.weight(.medium)).lineLimit(2).multilineTextAlignment(.center)
                     }
                 }
-            }.padding(20)
+            }
+            .frame(width: comparisonWidth)
+            .frame(maxWidth: .infinity)
+            .padding(20)
         }
         .overlay { if count == 0 { ContentUnavailableView("No artwork yet", systemImage: "square.grid.2x2", description: Text("Increase the item count to fill the grid.")) } }
         .safeAreaInset(edge: .top) {

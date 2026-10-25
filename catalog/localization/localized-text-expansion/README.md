@@ -14,6 +14,17 @@ ownsNavigation: false
 captureEnvironmentNotes: "Capture uses hand-authored German fixture strings with a local de locale override. English and Finnish fixtures are selectable. These are layout fixtures, not a production translation catalog."
 apis: ["fixedSize", "ViewThatFits", "Toggle", "lineLimit"]
 tags: ["German", "Finnish", "long labels", "expansion"]
+featuredOS: [27]
+captureVariants:
+  - id: "english"
+    label: "English · local translation fixture"
+    code: ".fixedSize(horizontal: false, vertical: true)\n.environment(\\.locale, Locale(identifier: \"en\"))"
+  - id: "german"
+    label: "German · local translation fixture"
+    code: ".fixedSize(horizontal: false, vertical: true)\n.environment(\\.locale, Locale(identifier: \"de\"))"
+  - id: "finnish"
+    label: "Finnish · local translation fixture"
+    code: ".fixedSize(horizontal: false, vertical: true)\n.environment(\\.locale, Locale(identifier: \"fi\"))"
 ---
 
 # Text expansion

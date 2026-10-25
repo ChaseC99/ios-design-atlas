@@ -13,6 +13,17 @@ apis: ["ViewThatFits", "dynamicTypeSize", "fixedSize", "frame"]
 tags: ["accessibility", "readable-width", "horizontal", "vertical"]
 captureNavigation: true
 captureStyle: "screen"
+featuredOS: [27]
+captureVariants:
+  - id: "wide"
+    label: "340 pt · Large text"
+    code: "ViewThatFits(in: .horizontal) { horizontal; vertical }\n.frame(width: 340)"
+  - id: "narrow"
+    label: "240 pt · Large text"
+    code: "ViewThatFits(in: .horizontal) { horizontal; vertical }\n.frame(width: 240)"
+  - id: "accessibility"
+    label: "340 pt · accessibility preview"
+    code: ".dynamicTypeSize(.accessibility2)\n.frame(width: 340)"
 ---
 
 # Adaptive composition

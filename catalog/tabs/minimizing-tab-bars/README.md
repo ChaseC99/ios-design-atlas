@@ -13,6 +13,11 @@ captureNavigation: false
 ownsNavigation: true
 apis: ["tabBarMinimizeBehavior", "TabBarMinimizeBehavior", "TabView"]
 tags: ["scroll", "minimize", "iOS 26"]
+featuredOS: [26, 27]
+captureVariants:
+  - {"id": "expanded", "label": "Before scrolling", "code": ".tabBarMinimizeBehavior(.onScrollDown)", "versions": [26, 27], "devices": ["iphone"]}
+  - {"id": "minimized", "label": "After scrolling down", "code": ".tabBarMinimizeBehavior(.onScrollDown)", "versions": [26, 27], "scroll": true, "devices": ["iphone"]}
+  - {"id": "never-scrolled", "label": "After scrolling \u00b7 never minimize", "code": ".tabBarMinimizeBehavior(.never)", "scroll": true, "devices": ["iphone"]}
 ---
 
 # Minimizing tab bars

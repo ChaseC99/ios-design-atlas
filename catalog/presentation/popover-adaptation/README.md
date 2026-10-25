@@ -13,6 +13,10 @@ apis: ["popover", "presentationCompactAdaptation"]
 tags: ["compact", "sheet", "adaptive"]
 captureNavigation: false
 captureStyle: "screen"
+featuredOS: [27]
+captureVariants:
+  - {"id": "automatic", "label": "Automatic \u00b7 adapts to sheet", "code": ".presentationCompactAdaptation(.automatic)", "devices": ["iphone"]}
+  - {"id": "popover", "label": "Keep the popover", "code": ".presentationCompactAdaptation(.popover)", "devices": ["iphone"]}
 ---
 
 # Popover adaptation

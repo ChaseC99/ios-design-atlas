@@ -3,13 +3,14 @@ import SwiftUI
 @available(iOS 26.0, *)
 struct ScrollEdgeStylesDemo: View {
     private let capturing = ProcessInfo.processInfo.arguments.contains("--capture")
-    @State private var style = 2
+    @State private var style = ["automatic-dark": 0, "hard-dark": 1, "soft-dark": 2, "automatic-light": 0, "hard-light": 1, "soft-light": 2][ProcessInfo.processInfo.environment["ATLAS_VARIANT"] ?? ""] ?? 0
+    @State private var position = ScrollPosition()
     @State private var bottomStyle = 0
     private let names = ["Automatic", "Hard", "Soft"]
     private var styles: [ScrollEdgeEffectStyle] { [.automatic, .hard, .soft] }
 
     var body: some View {
-        ScrollViewReader { proxy in
+        Group {
             ScrollView {
                 LazyVStack(spacing: 18) {
                     if !capturing {
@@ -44,11 +45,14 @@ struct ScrollEdgeStylesDemo: View {
             }
             .scrollEdgeEffectStyle(styles[style], for: .top)
             .scrollEdgeEffectStyle(styles[bottomStyle], for: .bottom)
-            .task { if capturing { proxy.scrollTo(1, anchor: .center) } }
+            .scrollPosition($position)
+            .task { if capturing { position.scrollTo(y: 140) } }
         }
         .navigationTitle("Field notes")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
+            ToolbarItem(placement: .topBarLeading) { Button("Favorite", systemImage: "heart") {} }
+            ToolbarItem(placement: .topBarTrailing) { Button("Add", systemImage: "plus") {} }
             ToolbarItem(placement: .bottomBar) {
                 Label("A collection of quiet moments", systemImage: "square.stack")
                     .font(.subheadline)

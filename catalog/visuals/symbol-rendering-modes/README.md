@@ -14,6 +14,7 @@ ownsNavigation: false
 captureStyle: "screen"
 apis: ["symbolRenderingMode", "foregroundStyle"]
 tags: ["monochrome", "hierarchical", "palette", "multicolor"]
+featuredOS: [27]
 ---
 
 # SF Symbols rendering modes

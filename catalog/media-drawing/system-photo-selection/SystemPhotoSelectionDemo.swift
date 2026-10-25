@@ -2,6 +2,7 @@ import SwiftUI
 import PhotosUI
 
 struct SystemPhotoSelectionDemo: View {
+    private let variant = ProcessInfo.processInfo.environment["ATLAS_VARIANT"] ?? "single"
     @State private var single: PhotosPickerItem?
     @State private var multiple: [PhotosPickerItem] = []
     @State private var images: [UIImage] = []
@@ -25,10 +26,11 @@ struct SystemPhotoSelectionDemo: View {
                 }
                 HStack {
                     PhotosPicker(selection: $single, matching: .images) { Label("Choose one", systemImage: "photo") }
+                        .accessibilityIdentifier(variant == "single" ? "capture-open" : "photo-single")
                     Spacer()
                     PhotosPicker(selection: $multiple, maxSelectionCount: 6, selectionBehavior: .ordered, matching: .images) {
                         Label("Choose several", systemImage: "photo.on.rectangle.angled")
-                    }
+                    }.accessibilityIdentifier(variant == "ordered-multiple" ? "capture-open" : "photo-multiple")
                 }.buttonStyle(.bordered)
                 if loading { ProgressView("Loading selected images") }
                 Text(message).font(.subheadline).foregroundStyle(.secondary)

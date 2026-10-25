@@ -3,6 +3,11 @@ import SwiftUI
 struct RightToLeftLayoutDemo: View {
     @State private var arabic = true
     private let isCapturing = ProcessInfo.processInfo.arguments.contains("--capture")
+    init() {
+        let variant = ProcessInfo.processInfo.environment["ATLAS_VARIANT"] ?? "default"
+        _arabic = State(initialValue: variant != "english")
+    }
+
     var body: some View {
         NavigationStack {
             List {

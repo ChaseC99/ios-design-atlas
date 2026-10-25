@@ -2,8 +2,8 @@ import SwiftUI
 
 struct SensitiveContentRevealDemo: View {
     @Environment(\.scenePhase) private var scenePhase
-    @State private var revealed = false
-    @State private var redactionPreview = false
+    @State private var revealed = ["revealed", "redacted"].contains(ProcessInfo.processInfo.environment["ATLAS_VARIANT"] ?? "")
+    @State private var redactionPreview = ProcessInfo.processInfo.environment["ATLAS_VARIANT"] == "redacted"
     var body: some View {
         Form {
             Section {

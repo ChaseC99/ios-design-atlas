@@ -9,6 +9,12 @@ struct ContrastTransparencyAdaptationDemo: View {
     private let isCapturing = ProcessInfo.processInfo.arguments.contains("--capture")
     private var opaque: Bool { reduceTransparency || previewOpaque }
     private var increased: Bool { contrast == .increased || previewContrast }
+    init() {
+        let variant = ProcessInfo.processInfo.environment["ATLAS_VARIANT"] ?? "default"
+        _previewOpaque = State(initialValue: variant == "reduce-transparency")
+        _previewContrast = State(initialValue: variant == "increase-contrast")
+    }
+
     var body: some View {
         ScrollView {
             VStack(spacing: 24) {

@@ -64,15 +64,17 @@ await command(process.execPath, ['scripts/sync-catalog.mjs']);
 await command(process.execPath, ['scripts/sync-capture-tests.mjs']);
 
 const sourceHashes = {};
+const captureVariants = {};
 for (const entry of catalog.filter(item => selectedIDs.has(item.id))) {
   sourceHashes[entry.id] = createHash('sha256').update(await readFile(path.join(entry.directory, entry.swiftFile))).digest('hex');
+  if (entry.captureVariants) captureVariants[entry.id] = entry.captureVariants;
 }
 for (const { device, runtime } of devices) {
   await writeFile(path.join(output, `environment-${device.udid}.json`), `${JSON.stringify({
     device: device.name, deviceModel: inventory.devicetypes.find(type => type.identifier === device.deviceTypeIdentifier)?.name,
     os: runtime.version, osBuild: runtime.buildversion,
     sdk: `iOS ${sdk}`, xcode, appearance: 'light', textSize: 'Large', locale: 'en_US',
-    sourceHashes, states: {},
+    sourceHashes, captureVariants, states: {},
   }, null, 2)}\n`);
 }
 await writeFile(path.join(output, 'run.json'), `${JSON.stringify({ selectedIDs: [...selectedIDs], devices: devices.map(item => item.device.udid), sourceHashes }, null, 2)}\n`);
@@ -88,7 +90,10 @@ const args = ['-project', 'app/Atlas/Atlas.xcodeproj', '-scheme', 'Atlas',
   '-parallel-testing-enabled', 'NO',
   '-maximum-concurrent-test-simulator-destinations', '1', '-collect-test-diagnostics', 'never'];
 for (const { device } of devices) args.push('-destination', `platform=iOS Simulator,id=${device.udid}`);
-for (const id of selectedIDs) args.push(`-only-testing:AtlasUITests/CatalogCaptureTests/testCapture_${id.replaceAll('-', '_')}`);
+for (const entry of catalog.filter(item => selectedIDs.has(item.id))) {
+  const names = entry.captureVariants?.length && !entry.captureManual ? entry.captureVariants.map(v => `__${v.id.replaceAll('-', '_')}`) : [''];
+  for (const suffix of names) args.push(`-only-testing:AtlasUITests/CatalogCaptureTests/testCapture_${entry.id.replaceAll('-', '_')}${suffix}`);
+}
 // App Intents and other system services need valid simulator signatures too.
 args.push('test', 'CODE_SIGNING_ALLOWED=YES', 'CODE_SIGN_IDENTITY=-');
 const result = await command('xcodebuild', args, { allowFailure: true });

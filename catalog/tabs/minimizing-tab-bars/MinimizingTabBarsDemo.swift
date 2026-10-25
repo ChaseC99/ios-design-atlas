@@ -4,6 +4,11 @@ import SwiftUI
 struct MinimizingTabBarsDemo: View {
     private let isCapturing = ProcessInfo.processInfo.arguments.contains("--capture")
     @State private var behavior = 1
+    init() {
+        let variant = ProcessInfo.processInfo.environment["ATLAS_VARIANT"] ?? ""
+        _behavior = State(initialValue: variant == "never-scrolled" ? 3 : 1)
+    }
+
     private var minimizeBehavior: TabBarMinimizeBehavior {
         switch behavior { case 0: .automatic; case 1: .onScrollDown; case 2: .onScrollUp; default: .never }
     }

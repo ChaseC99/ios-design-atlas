@@ -14,6 +14,7 @@ ownsNavigation: false
 captureStyle: "screen"
 apis: ["lineLimit", "truncationMode", "minimumScaleFactor", "fixedSize"]
 tags: ["wrapping", "truncation", "compression"]
+featuredOS: [27]
 ---
 
 # Wrapping, truncation, and scaling

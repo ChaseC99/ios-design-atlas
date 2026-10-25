@@ -14,6 +14,7 @@ ownsNavigation: false
 captureStyle: "screen"
 apis: ["scaledToFit", "scaledToFill", "clipShape", "ImageRenderer"]
 tags: ["crop", "avatar", "initials", "fallback"]
+featuredOS: [27]
 ---
 
 # Image fitting and avatar fallbacks

@@ -14,6 +14,10 @@ ownsNavigation: false
 captureStyle: "screen"
 apis: ["PhotosPicker", "PhotosPickerItem.loadTransferable"]
 tags: ["photos", "selection", "loading"]
+featuredOS: [27]
+captureVariants:
+  - {"id": "single", "label": "Choose one photo", "code": "PhotosPicker(selection: $single, matching: .images)", "action": "tap", "readyLabel": "Cancel"}
+  - {"id": "ordered-multiple", "label": "Choose several · ordered", "code": "PhotosPicker(selection: $multiple, maxSelectionCount: 6, selectionBehavior: .ordered, matching: .images)", "action": "tap", "readyLabel": "Cancel"}
 ---
 
 # System photo selection

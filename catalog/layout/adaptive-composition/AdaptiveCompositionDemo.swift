@@ -1,9 +1,16 @@
 import SwiftUI
 
 struct AdaptiveCompositionDemo: View {
+    private let isCapturing = ProcessInfo.processInfo.arguments.contains("--capture")
     @State private var width = 320.0
     @State private var accessibilityText = false
     @State private var saved = false
+
+    init() {
+        let variant = ProcessInfo.processInfo.environment["ATLAS_VARIANT"] ?? "default"
+        _width = State(initialValue: variant == "narrow" ? 240 : 340)
+        _accessibilityText = State(initialValue: variant == "accessibility")
+    }
 
     var body: some View {
         ScrollView {
@@ -16,8 +23,10 @@ struct AdaptiveCompositionDemo: View {
                     .dynamicTypeSize(accessibilityText ? .accessibility2 : .large)
                     .padding(20).frame(width: width, alignment: .leading)
                     .background(.teal.opacity(0.1), in: RoundedRectangle(cornerRadius: 20))
-                Slider(value: $width, in: 240...340, step: 20) { Text("Available width") }
-                Toggle("Accessibility text size", isOn: $accessibilityText)
+                if !isCapturing {
+                    Slider(value: $width, in: 240...340, step: 20) { Text("Available width") }
+                    Toggle("Accessibility text size", isOn: $accessibilityText)
+                }
             }.padding(24).frame(maxWidth: 600).frame(maxWidth: .infinity)
         }
         .navigationTitle("Adaptive composition")

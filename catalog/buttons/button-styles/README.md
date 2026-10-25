@@ -13,6 +13,9 @@ apis: ["buttonStyle", "controlSize", "buttonBorderShape"]
 tags: ["plain", "bordered", "prominent", "size", "shape"]
 captureNavigation: true
 captureStyle: "screen"
+featuredOS: [18, 27]
+captureFocus: {"x": 0, "y": 0.04, "width": 1, "height": 0.79}
+captureVariants: [{"id": "specimen", "label": "Styles, sizes, and shapes", "versions": [18, 27]}]
 ---
 
 # Native button styles

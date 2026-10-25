@@ -14,6 +14,11 @@ ownsNavigation: false
 captureStyle: "screen"
 apis: ["Map", "MapStyle", "CLLocationManager"]
 tags: ["camera", "location permission", "map controls"]
+featuredOS: [27]
+captureVariants:
+  - {"id": "standard", "label": "Standard", "code": ".mapStyle(.standard(elevation: .realistic))"}
+  - {"id": "muted", "label": "Muted", "code": ".mapStyle(.standard(emphasis: .muted))"}
+  - {"id": "hybrid", "label": "Hybrid", "code": ".mapStyle(.hybrid(elevation: .realistic))"}
 ---
 
 # Map styles and location access

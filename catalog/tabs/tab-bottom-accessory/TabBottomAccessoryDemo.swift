@@ -4,6 +4,7 @@ import SwiftUI
 struct TabBottomAccessoryDemo: View {
     @State private var playing = false
     @State private var showPlayer = false
+    private let variant = ProcessInfo.processInfo.environment["ATLAS_VARIANT"] ?? ""
     var body: some View {
         TabView {
             Tab("Listen", systemImage: "headphones") {
@@ -35,7 +36,7 @@ struct TabBottomAccessoryDemo: View {
             Tab("Library", systemImage: "music.note.list") { ContentUnavailableView("Your library", systemImage: "music.note.list") }
             Tab("Search", systemImage: "magnifyingglass", role: .search) { ContentUnavailableView("Find your sound", systemImage: "magnifyingglass") }
         }
-        .tabBarMinimizeBehavior(.onScrollDown)
+        .tabBarMinimizeBehavior(variant == "expanded" ? .never : .onScrollDown)
         .tabViewBottomAccessory { AtlasMiniPlayer(playing: $playing, showPlayer: $showPlayer) }
         .sheet(isPresented: $showPlayer) {
             NavigationStack {

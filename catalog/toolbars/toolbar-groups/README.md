@@ -14,6 +14,11 @@ ownsNavigation: false
 captureStyle: "screen"
 apis: ["ToolbarSpacer", "sharedBackgroundVisibility"]
 tags: ["glass", "spacing", "shared backgrounds"]
+featuredOS: [27]
+captureVariants:
+  - {"id": "separated", "label": "Separate groups", "code": "ToolbarSpacer(.fixed, placement: .bottomBar)"}
+  - {"id": "joined", "label": "One shared group", "code": "ToolbarItemGroup(placement: .bottomBar) { ... }"}
+  - {"id": "background-hidden", "label": "Size group background · hidden", "code": ".sharedBackgroundVisibility(.hidden)"}
 ---
 
 # Toolbar groups and backgrounds

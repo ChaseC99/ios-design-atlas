@@ -14,6 +14,14 @@ ownsNavigation: true
 captureEnvironmentNotes: "Capture uses Arabic fixture copy and local ar / rightToLeft environment overrides. Global device language and region remain unchanged."
 apis: ["layoutDirection", "locale", "NavigationStack"]
 tags: ["RTL", "Arabic", "mirroring", "navigation"]
+featuredOS: [27]
+captureVariants:
+  - id: "english"
+    label: "English · left to right"
+    code: ".environment(\\.layoutDirection, .leftToRight)\n.environment(\\.locale, Locale(identifier: \"en_US\"))"
+  - id: "arabic"
+    label: "Arabic · right to left"
+    code: ".environment(\\.layoutDirection, .rightToLeft)\n.environment(\\.locale, Locale(identifier: \"ar\"))"
 ---
 
 # Right-to-left layouts

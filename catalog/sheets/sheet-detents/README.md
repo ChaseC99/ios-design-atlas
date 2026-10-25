@@ -13,6 +13,14 @@ apis: ["presentationDetents", "PresentationDetent", "CustomPresentationDetent"]
 tags: ["medium", "large", "fraction", "height", "selection"]
 captureNavigation: false
 captureStyle: "screen"
+featuredOS: [18, 27]
+captureVariants:
+  - {"id": "medium", "label": "Medium", "code": ".presentationDetents([.medium, .large])", "versions": [18, 27]}
+  - {"id": "fixed", "label": "Fixed \u00b7 280 pt", "code": ".presentationDetents([.height(280), .large])"}
+  - {"id": "fraction", "label": "Fraction \u00b7 35%", "code": ".presentationDetents([.fraction(0.35), .large])"}
+  - {"id": "large", "label": "Large", "code": "selection = .large"}
+  - {"id": "adaptive", "label": "Adaptive \u00b7 standard text", "code": ".presentationDetents([.custom(RouteSummaryDetent.self), .large])"}
+  - {"id": "adaptive-accessibility", "label": "Adaptive \u00b7 accessibility text", "code": ".presentationDetents([.custom(RouteSummaryDetent.self), .large])", "textSize": "accessibility3"}
 ---
 
 # Sheet detents

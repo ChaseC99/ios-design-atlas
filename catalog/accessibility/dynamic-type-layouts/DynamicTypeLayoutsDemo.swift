@@ -6,6 +6,17 @@ struct DynamicTypeLayoutsDemo: View {
     @State private var size: DynamicTypeSize?
     @State private var bold = false
     private let isCapturing = ProcessInfo.processInfo.arguments.contains("--capture")
+    init() {
+        let variant = ProcessInfo.processInfo.environment["ATLAS_VARIANT"] ?? "default"
+        switch variant {
+        case "large", "bold-text": _size = State(initialValue: .large)
+        case "xxx-large": _size = State(initialValue: .xxxLarge)
+        case "accessibility-three": _size = State(initialValue: .accessibility3)
+        default: break
+        }
+        _bold = State(initialValue: variant == "bold-text")
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
@@ -31,12 +42,12 @@ private struct DynamicTypeReadingCard: View {
     @State private var reading = false
     @State private var saved = false
     @Environment(\.dynamicTypeSize) private var size
-    @ScaledMetric(relativeTo: .title) private var symbolSize = 56
+    @ScaledMetric(relativeTo: .title) private var symbolSize = 28
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
             Image(systemName: "book.pages").font(.system(size: symbolSize)).foregroundStyle(.indigo).accessibilityHidden(true)
-            Text("A little room\nto slow down.").font(.system(.largeTitle, design: .serif).weight(.semibold)).accessibilityAddTraits(.isHeader)
-            Text("Keep the things that matter close. A familiar path, a good book, and enough time to notice the afternoon.").font(.body)
+            Text("A quiet chapter.").font(.system(.title, design: .serif).weight(.semibold)).accessibilityAddTraits(.isHeader)
+            Text("Make time for a good book.").font(.body)
             if reading { Text("The first chapter begins with a familiar path and a different way of looking at it.").font(.body) }
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: 12) { actions }
@@ -46,8 +57,8 @@ private struct DynamicTypeReadingCard: View {
         .padding(24).background(.background, in: .rect(cornerRadius: 28))
     }
     @ViewBuilder private var actions: some View {
-        Button(reading ? "Close chapter" : "Start reading", systemImage: "book") { reading.toggle() }.buttonStyle(.borderedProminent)
-        Button(saved ? "Saved" : "Save for later", systemImage: saved ? "bookmark.fill" : "bookmark") { saved.toggle() }.buttonStyle(.bordered)
+        Button(reading ? "Close" : "Read", systemImage: "book") { reading.toggle() }.buttonStyle(.borderedProminent)
+        Button(saved ? "Saved" : "Save", systemImage: saved ? "bookmark.fill" : "bookmark") { saved.toggle() }.buttonStyle(.bordered)
     }
 }
 

@@ -486,3 +486,9 @@ Paused at the user's request with 281 entries and 820 imported captures. This is
 - Added the status-bar scroll-to-top source and recipe. Standalone type checking passed before publication, but runtime behavior/captures and the integrated 281-entry native build remain pending. The preceding 280-entry app and test bundle build passed with ad-hoc simulator signing.
 - The system-surface recorder preserves original PNGs, source/image hashes, runtime/toolchain details, and optional visible state/source-app labels. Apple-app observations can be labeled separately from original Atlas studies. No Apple-app case study has been published yet.
 - Website compilation and browser review passed for the 280-entry Live Activity gallery; the final checkpoint validation covers all 281 metadata records and local references. The review pause leaves further matrix coverage and the original roadmap gaps open.
+
+## Settings-comparison implementation checkpoint
+
+The catalog now declares 142 named still-capture variants across 41 entries and nine recording variants across three animation entries. Variants isolate list/picker styles, sheet configuration, bars, accessibility previews, typography/layout, chart/map states, privacy states, and actual system presentations. The gallery can feature selected OS generations, label the setting and modifier, crop without modifying original pixels, and retain other captures in a disclosure. Six curation tests and the full Astro build pass.
+
+Native sources and generated UI tests compile and sign with the current simulator SDK. The initial native capture attempts are not verification results: iOS 18 and 27 test runners stalled before executing scenarios, and a fresh iPad interaction session timed out. Recovery of owned simulator services and the complete capture/recording review remain in progress. No new screenshot or recording has been imported for this comparison pass yet. Existing 820 captures remain preserved.

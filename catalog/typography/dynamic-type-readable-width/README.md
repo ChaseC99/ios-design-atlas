@@ -12,8 +12,23 @@ view: "DynamicTypeReadableWidthDemo"
 captureNavigation: true
 ownsNavigation: false
 captureStyle: "screen"
+captureEnvironmentNotes: "Comparison text sizes are local Dynamic Type overrides; device Settings remain unchanged."
 apis: ["ScaledMetric", "dynamicTypeSize", "Font.custom"]
 tags: ["accessibility", "readable width", "custom font"]
+featuredOS: [27]
+captureVariants:
+  - id: "large"
+    label: "Large · local preview"
+    code: ".dynamicTypeSize(.large)"
+    textSize: "large"
+  - id: "xxx-large"
+    label: "XXXL · local preview"
+    code: ".dynamicTypeSize(.xxxLarge)"
+    textSize: "xxxLarge"
+  - id: "accessibility-three"
+    label: "Accessibility 3 · local preview"
+    code: ".dynamicTypeSize(.accessibility3)"
+    textSize: "accessibility3"
 ---
 
 # Dynamic Type and readable width

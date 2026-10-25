@@ -13,11 +13,18 @@ captureNavigation: false
 ownsNavigation: true
 apis: ["NavigationSplitView", "navigationSplitViewColumnWidth", "navigationSplitViewStyle"]
 tags: ["three columns", "sidebar", "content", "detail"]
+featuredOS: [27]
+captureVariants:
+  - {"id": "all-columns", "label": "Three columns", "code": "visibility = .all", "devices": ["ipad"]}
+  - {"id": "double-column", "label": "Content and detail", "code": "visibility = .doubleColumn", "devices": ["ipad"]}
+  - {"id": "detail-only", "label": "Detail only", "code": "visibility = .detailOnly", "devices": ["ipad"]}
 ---
 
 # Three-column navigation
 
 A three-column split view separates collections, items, and the selected detail.
+
+Compare column visibility at the same landscape iPad size with the same note selected. Narrow layouts adapt these columns into a navigation stack.
 
 ## SwiftUI
 

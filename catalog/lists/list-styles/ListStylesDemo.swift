@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct ListStylesDemo: View {
-    @State private var style = 2
+    @State private var style = ["plain": 0, "grouped": 1, "inset-grouped": 2][ProcessInfo.processInfo.environment["ATLAS_VARIANT"] ?? ""] ?? 2
     private let isCapturing = ProcessInfo.processInfo.arguments.contains("--capture")
     var body: some View {
         Group {

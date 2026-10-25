@@ -13,6 +13,12 @@ apis: ["ShareLink", "SharePreview", "UIGraphicsImageRenderer"]
 tags: ["share-sheet", "text", "links", "images", "files"]
 captureNavigation: true
 captureStyle: "screen"
+featuredOS: [27]
+captureVariants:
+  - {"id": "text", "label": "Share text", "code": "ShareLink(item: note, subject: Text(\"A slower Saturday\"))", "action": "tap", "readyLabel": "Copy"}
+  - {"id": "link", "label": "Share a link", "code": "ShareLink(item: URL(string: \"https://developer.apple.com/design/\")!)", "action": "tap", "readyLabel": "Copy"}
+  - {"id": "document", "label": "Share a text document", "code": "ShareLink(item: textURL)", "action": "tap", "readyLabel": "Copy"}
+  - {"id": "image", "label": "Share an image", "code": "ShareLink(item: imageURL, preview: SharePreview(\"Botanical study\", image: Image(systemName: \"leaf.fill\")))", "action": "tap", "readyLabel": "Copy"}
 ---
 
 # Sharing text, links, and files

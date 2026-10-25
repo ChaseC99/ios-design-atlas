@@ -2,7 +2,7 @@ import SwiftUI
 
 struct MasksBlendingOverlaysDemo: View {
     private let capturing = ProcessInfo.processInfo.arguments.contains("--capture")
-    @State private var mode = 0
+    @State private var mode = ["normal": 0, "multiply": 1, "screen": 2][ProcessInfo.processInfo.environment["ATLAS_VARIANT"] ?? ""] ?? 0
     @State private var overlap = 28.0
     private var blend: BlendMode { mode == 1 ? .multiply : mode == 2 ? .screen : .normal }
     var body: some View {

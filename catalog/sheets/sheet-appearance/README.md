@@ -13,11 +13,22 @@ apis: ["presentationDragIndicator", "presentationCornerRadius", "presentationBac
 tags: ["material", "color", "gradient", "corner-radius"]
 captureNavigation: false
 captureStyle: "screen"
+featuredOS: [18, 27]
+captureVariants:
+  - {"id": "system", "label": "System background", "code": ".sheet(isPresented: $isPresented) { content }", "versions": [18, 27]}
+  - {"id": "material", "label": "Thin material", "code": ".presentationBackground(.thinMaterial)"}
+  - {"id": "color", "label": "Translucent mint", "code": ".presentationBackground(.mint.opacity(0.18))"}
+  - {"id": "gradient", "label": "Custom gradient", "code": ".presentationBackground { LinearGradient(...) }"}
+  - {"id": "radius-square", "label": "Corner radius · 0 pt", "code": ".presentationCornerRadius(0)"}
+  - {"id": "radius-rounded", "label": "Corner radius · 56 pt", "code": ".presentationCornerRadius(56)"}
+  - {"id": "indicator-hidden", "label": "Drag indicator · hidden", "code": ".presentationDragIndicator(.hidden)"}
 ---
 
 # Sheet appearance
 
 A sheet keeps its native presentation behavior while you adjust its drag indicator, corner radius, and background. Materials, colors, and custom background views offer different levels of separation from the content underneath.
+
+Each comparison changes one setting against the same colored backdrop. The background remains visible so translucency has something to reveal.
 
 ## SwiftUI
 

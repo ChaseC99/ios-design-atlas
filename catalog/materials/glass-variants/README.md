@@ -13,6 +13,7 @@ captureNavigation: true
 captureStyle: "screen"
 apis: ["glassEffect", "Glass"]
 tags: ["regular", "clear", "tint"]
+featuredOS: [27]
 ---
 
 # Regular, clear, and tinted glass

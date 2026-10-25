@@ -13,6 +13,17 @@ captureNavigation: true
 ownsNavigation: false
 apis: ["LabeledContent", "listRowInsets", "listRowSeparator", "listRowBackground", "listRowSpacing"]
 tags: ["multiline", "accessories", "spacing", "insets", "separators"]
+featuredOS: [27]
+captureVariants:
+  - id: "roomy"
+    label: "Roomy · separators visible"
+    code: ".listRowInsets(EdgeInsets(top: 18, leading: 18, bottom: 18, trailing: 18))\n.listRowSpacing(4)"
+  - id: "compact"
+    label: "Compact · separators visible"
+    code: ".listRowInsets(EdgeInsets(top: 8, leading: 18, bottom: 8, trailing: 18))\n.listRowSpacing(0)"
+  - id: "no-separators"
+    label: "Roomy · separators hidden"
+    code: ".listRowSeparator(.hidden)"
 ---
 
 # Row anatomy

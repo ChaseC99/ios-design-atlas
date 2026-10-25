@@ -6,6 +6,11 @@ struct PopoverAdaptationDemo: View {
     @State private var keepPopover = false
     @State private var textSize = 18.0
     @State private var warmBackground = false
+    init() {
+        let variant = ProcessInfo.processInfo.environment["ATLAS_VARIANT"] ?? ""
+        _keepPopover = State(initialValue: variant == "popover")
+    }
+
 
     var body: some View {
         Group {

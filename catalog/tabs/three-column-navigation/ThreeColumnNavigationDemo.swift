@@ -4,6 +4,12 @@ struct ThreeColumnNavigationDemo: View {
     @State private var folder: String? = "Field notes"
     @State private var note: String?
     @State private var visibility: NavigationSplitViewVisibility = .all
+    init() {
+        let variant = ProcessInfo.processInfo.environment["ATLAS_VARIANT"] ?? ""
+        _note = State(initialValue: variant.isEmpty ? nil : "Quiet corners")
+        _visibility = State(initialValue: variant == "detail-only" ? .detailOnly : variant == "double-column" ? .doubleColumn : .all)
+    }
+
     private let folders = ["Field notes", "Weekend plans", "Reading list"]
     private var notes: [String] {
         switch folder { case "Weekend plans": ["The coastal route", "A table for two", "Sunday morning"]

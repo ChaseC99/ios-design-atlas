@@ -14,6 +14,10 @@ ownsNavigation: false
 captureStyle: "screen"
 apis: ["foregroundStyle", "ColorScheme", "ColorSchemeContrast"]
 tags: ["light", "dark", "contrast", "hierarchy"]
+featuredOS: [27]
+captureVariants:
+  - {"id": "light", "label": "Light appearance", "appearance": "light"}
+  - {"id": "dark", "label": "Dark appearance", "appearance": "dark"}
 ---
 
 # Semantic colors and contrast

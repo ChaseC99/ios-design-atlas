@@ -55,6 +55,8 @@ for (const entry of catalog.filter(entry => selected.has(entry.id))) {
     if (attachment.deviceName !== environment.device) throw new Error(`Device mismatch for ${entry.id}: ${attachment.deviceName}`);
     const scenario = attachment.suggestedHumanReadableName.slice(`atlas--${entry.id}--`.length).match(/^([a-z0-9-]+)_/i)?.[1];
     if (!scenario || !attachment.exportedFileName.endsWith('.png')) throw new Error(`Invalid PNG attachment for ${entry.id}`);
+    const variant = environment.captureVariants?.[entry.id]?.find(item => item.id === scenario);
+    if (scenario !== 'default' && environment.captureVariants?.[entry.id] && !variant) throw new Error(`Unknown captured variant: ${entry.id}/${scenario}`);
     if (path.basename(attachment.exportedFileName) !== attachment.exportedFileName) throw new Error('Invalid exported file path');
     const sourcePath = path.join(values.export, attachment.exportedFileName);
     const png = await readFile(sourcePath);
@@ -65,9 +67,10 @@ for (const entry of catalog.filter(entry => selected.has(entry.id))) {
     const capture = {
       file, device: environment.deviceModel ?? attachment.deviceName, os: environment.os, osBuild: environment.osBuild,
       ...(environment.deviceModel && environment.deviceModel !== attachment.deviceName ? { simulatorName: attachment.deviceName } : {}),
-      sdk: environment.sdk, xcode: environment.xcode, appearance: environment.appearance,
-      textSize: environment.textSize, locale: environment.locale,
-      state: environment.states?.[entry.id] ?? entry.captureState ?? scenario, capturedAt,
+      sdk: environment.sdk, xcode: environment.xcode, appearance: variant?.appearance ?? environment.appearance,
+      textSize: variant?.textSize ?? environment.textSize, locale: environment.locale,
+      state: variant?.label ?? environment.states?.[entry.id] ?? entry.captureState ?? scenario, capturedAt,
+      ...(variant ? { variant: variant.id, label: variant.label, ...(variant.code ? { code: variant.code } : {}) } : {}),
       ...([environment.environmentNotes, entry.captureEnvironmentNotes].some(Boolean) ? { environmentNotes: [environment.environmentNotes, entry.captureEnvironmentNotes].filter(Boolean).join(' ') } : {}),
       framing: environment.framing ?? entry.captureStyle ?? 'screen',
       sourceSHA256,

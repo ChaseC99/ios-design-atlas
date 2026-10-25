@@ -13,6 +13,12 @@ captureNavigation: true
 captureStyle: "screen"
 apis: ["scrollEdgeEffectHidden", "safeAreaBar"]
 tags: ["horizontal", "vertical", "pinned headers"]
+featuredOS: [27]
+captureVariants:
+  - {"id": "visible", "label": "Vertical effects · shown", "code": ".scrollEdgeEffectHidden(false, for: .vertical)"}
+  - {"id": "hidden", "label": "Vertical effects · hidden", "code": ".scrollEdgeEffectHidden(true, for: .vertical)"}
+  - {"id": "horizontal-visible", "label": "Horizontal effects · shown", "code": ".scrollEdgeEffectHidden(false, for: .horizontal)"}
+  - {"id": "horizontal-hidden", "label": "Horizontal effects · hidden", "code": ".scrollEdgeEffectHidden(true, for: .horizontal)"}
 ---
 
 # Scroll edge visibility

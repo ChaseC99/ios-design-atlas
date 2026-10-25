@@ -14,6 +14,11 @@ ownsNavigation: false
 captureStyle: "screen"
 apis: ["mask", "blendMode", "overlay", "compositingGroup"]
 tags: ["gradient text", "multiply", "screen"]
+featuredOS: [27]
+captureVariants:
+  - {"id": "normal", "label": "Normal", "code": ".blendMode(.normal)"}
+  - {"id": "multiply", "label": "Multiply", "code": ".blendMode(.multiply)"}
+  - {"id": "screen", "label": "Screen", "code": ".blendMode(.screen)"}
 ---
 
 # Masks, blending, and overlays

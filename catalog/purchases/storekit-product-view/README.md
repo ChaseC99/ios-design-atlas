@@ -14,6 +14,11 @@ ownsNavigation: false
 captureStoreKit: true
 apis: ["ProductView", "Product.products(for:)", "productViewStyle", "onInAppPurchaseCompletion"]
 tags: ["StoreKit", "product", "price", "native purchase", "product styles"]
+featuredOS: [27]
+captureVariants:
+  - {"id": "compact", "label": "Compact", "code": ".productViewStyle(.compact)"}
+  - {"id": "regular", "label": "Regular", "code": ".productViewStyle(.regular)"}
+  - {"id": "large", "label": "Large", "code": ".productViewStyle(.large)"}
 ---
 
 # Native product views

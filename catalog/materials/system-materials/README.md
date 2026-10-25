@@ -13,6 +13,10 @@ captureNavigation: true
 captureStyle: "screen"
 apis: ["Material", "background"]
 tags: ["blur", "translucency", "thickness"]
+featuredOS: [27]
+captureVariants:
+  - {"id": "light", "label": "Light appearance", "code": ".environment(\\.colorScheme, .light)", "appearance": "light"}
+  - {"id": "dark", "label": "Dark appearance", "code": ".environment(\\.colorScheme, .dark)", "appearance": "dark"}
 ---
 
 # System materials

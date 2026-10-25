@@ -1,18 +1,26 @@
 import type { CollectionEntry } from 'astro:content';
 import type { ImageMetadata } from 'astro';
+import { selectCaptures } from './capture-selection';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 
 const markdown = createMarkdownProcessor();
 
 const images = import.meta.glob<ImageMetadata>('../../../catalog/**/captures/**/*.png', { eager: true, import: 'default' });
 const manifests = import.meta.glob<{ captures: Capture[] }>('../../../catalog/**/captures/manifest.json', { eager: true, import: 'default' });
+const videos = import.meta.glob<string>('../../../catalog/**/recordings/*.mp4', { eager: true, query: '?url', import: 'default' });
+const recordingManifests = import.meta.glob<{ recordings: Recording[] }>('../../../catalog/**/recordings/manifest.json', { eager: true, import: 'default' });
+export interface Recording {
+  file: string; label: string; code?: string; variant: string; durationSeconds: number;
+  device: string; os: string; osBuild: string; sdk: string; xcode: string;
+  sourceSHA256: string; videoSHA256: string; recordedAt: string; url?: string;
+}
 const sources = import.meta.glob<string>('../../../catalog/**/*.swift', { eager: true, query: '?raw', import: 'default' });
 export interface Capture {
   file: string; device: string; os: string; osBuild: string; state: string;
   appearance: string; textSize: string; locale: string; xcode: string; sdk: string;
   capturedAt: string; sourceSHA256: string; image?: ImageMetadata;
   framing?: 'screen' | 'isolated' | 'system'; environmentNotes?: string;
-  label?: string; sourceApplication?: string;
+  label?: string; sourceApplication?: string; variant?: string; code?: string;
   simulatorName?: string;
 }
 export async function details(entry: CollectionEntry<'catalog'>) {
@@ -27,12 +35,14 @@ export async function details(entry: CollectionEntry<'catalog'>) {
   })).sort((a, b) => a.os.localeCompare(b.os, undefined, { numeric: true }));
   const source = sources[`${directory}/${entry.data.swiftFile}`];
   if (!source) throw new Error(`Missing Swift source for ${entry.id}`);
+  const recordings = (recordingManifests[`${directory}/recordings/manifest.json`]?.recordings ?? []).map(recording => ({ ...recording, url: videos[`${directory}/recordings/${recording.file}`] }));
   const body = entry.body ?? '';
   const description = body.split(/\n\s*\n/).map(part => part.trim())
     .find(part => part && !/^(#|```|<!--)/.test(part)) ?? entry.data.summary;
   const snippet = body.match(/^```swift\s*\n([\s\S]*?)^```/m)?.[1].trim();
   const descriptionHTML = (await (await markdown).render(description)).code;
-  return { captures, source, description: description.replace(/`([^`]+)`/g, '$1'), descriptionHTML, snippet, catalogPath: directory.replace('../../../', '') };
+  const { featured, archived } = selectCaptures(captures, entry.data.featuredOS, entry.data.captureVariants?.map(v => v.id));
+  return { captures, featured, archived, recordings, source, description: description.replace(/`([^`]+)`/g, '$1'), descriptionHTML, snippet, catalogPath: directory.replace('../../../', '') };
 }
 export function collections(entries: CollectionEntry<'catalog'>[]) {
   return [...new Set(entries.map(entry => entry.data.category))].map(name => ({

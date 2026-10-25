@@ -19,6 +19,7 @@ struct CalendarEventEditorDemo: View {
             }
             Section {
                 Button("Review in Calendar", systemImage: "calendar") { presented = true }.buttonStyle(.borderedProminent)
+                    .accessibilityIdentifier("capture-open")
                 Text(status).font(.subheadline).foregroundStyle(.secondary)
             }
         }

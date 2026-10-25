@@ -7,7 +7,16 @@ struct AdaptiveMaterialFallbackDemo: View {
     @State private var previewOpaque = false
     @State private var previewFallback = false
     @State private var saved = false
+    @State private var previewHighContrast = false
     private var opaque: Bool { reduceTransparency || previewOpaque }
+    private var increasedContrast: Bool { contrast == .increased || previewHighContrast }
+
+    init() {
+        let variant = ProcessInfo.processInfo.environment["ATLAS_VARIANT"] ?? ""
+        _previewOpaque = State(initialValue: variant == "opaque-preview" || variant == "contrast-preview")
+        _previewFallback = State(initialValue: variant == "material-preview")
+        _previewHighContrast = State(initialValue: variant == "contrast-preview")
+    }
     var body: some View {
         ZStack {
             AdaptiveMaterialFallbackDemoBackdrop()
@@ -17,6 +26,7 @@ struct AdaptiveMaterialFallbackDemo: View {
                     VStack(alignment: .leading, spacing: 18) {
                         Toggle("Preview opaque surface", isOn: $previewOpaque)
                         Toggle("Preview material fallback", isOn: $previewFallback)
+                        Toggle("Preview increased contrast", isOn: $previewHighContrast)
                         LabeledContent("Reduce Transparency", value: reduceTransparency ? "On" : "Off")
                         LabeledContent("Contrast", value: contrast == .increased ? "Increased" : "Standard")
                     }.font(.subheadline).padding(24)
@@ -36,12 +46,12 @@ struct AdaptiveMaterialFallbackDemo: View {
     @ViewBuilder private var surface: some View {
         if opaque {
             control.background(Color(uiColor: .systemBackground), in: Capsule())
-                .overlay(Capsule().strokeBorder(Color.primary.opacity(contrast == .increased ? 0.6 : 0.15), lineWidth: contrast == .increased ? 2 : 1))
+                .overlay(Capsule().strokeBorder(Color.primary.opacity(increasedContrast ? 0.6 : 0.15), lineWidth: increasedContrast ? 2 : 1))
         } else if #available(iOS 26.0, *), !previewFallback {
             control.glassEffect(.regular.interactive())
         } else {
             control.background(.regularMaterial, in: Capsule())
-                .overlay(Capsule().strokeBorder(Color.primary.opacity(contrast == .increased ? 0.6 : 0.1), lineWidth: contrast == .increased ? 2 : 1))
+                .overlay(Capsule().strokeBorder(Color.primary.opacity(increasedContrast ? 0.6 : 0.1), lineWidth: increasedContrast ? 2 : 1))
         }
     }
 }

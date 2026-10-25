@@ -4,7 +4,7 @@ struct SemanticColorsContrastDemo: View {
     private let capturing = ProcessInfo.processInfo.arguments.contains("--capture")
     @Environment(\.colorScheme) private var inheritedScheme
     @Environment(\.colorSchemeContrast) private var inheritedContrast
-    @State private var dark = false
+    @State private var dark = ProcessInfo.processInfo.environment["ATLAS_VARIANT"] == "dark"
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 28) {

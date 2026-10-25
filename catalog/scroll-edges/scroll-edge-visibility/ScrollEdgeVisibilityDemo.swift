@@ -5,6 +5,12 @@ struct ScrollEdgeVisibilityDemo: View {
     private let capturing = ProcessInfo.processInfo.arguments.contains("--capture")
     @State private var hidden = false
     @State private var horizontal = false
+    init() {
+        let variant = ProcessInfo.processInfo.environment["ATLAS_VARIANT"] ?? ""
+        _hidden = State(initialValue: variant == "hidden" || variant == "horizontal-hidden")
+        _horizontal = State(initialValue: variant.hasPrefix("horizontal"))
+    }
+
     var body: some View {
         VStack(spacing: 0) {
             if !capturing {
@@ -19,6 +25,7 @@ struct ScrollEdgeVisibilityDemo: View {
                         ForEach(0..<16) { index in panel(index).frame(width: 230) }
                     }.padding(20)
                 }
+                .defaultScrollAnchor(capturing ? .center : .leading)
                 .scrollEdgeEffectStyle(.soft, for: .horizontal)
                 .scrollEdgeEffectHidden(hidden, for: .horizontal)
                 .safeAreaBar(edge: .leading) { Image(systemName: "chevron.left").padding() }
@@ -37,6 +44,7 @@ struct ScrollEdgeVisibilityDemo: View {
                         }
                     }.padding(.horizontal, 20)
                 }
+                .defaultScrollAnchor(capturing ? .center : .top)
                 .scrollEdgeEffectStyle(.soft, for: .vertical)
                 .scrollEdgeEffectHidden(hidden, for: .vertical)
                 .safeAreaBar(edge: .bottom) {

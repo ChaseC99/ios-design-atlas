@@ -14,6 +14,14 @@ ownsNavigation: false
 captureStoreKit: false
 apis: ["ContentUnavailableView", "ProgressView", "Picker", "Button"]
 tags: ["custom", "purchase states", "pending", "cancelled", "failed", "expired", "feature gating"]
+featuredOS: [27]
+captureVariants:
+  - {"id": "processing", "label": "Processing · simulated"}
+  - {"id": "cancelled", "label": "Cancelled · simulated"}
+  - {"id": "pending", "label": "Pending · simulated"}
+  - {"id": "failed", "label": "Failed · simulated"}
+  - {"id": "active", "label": "Active · simulated"}
+  - {"id": "expired", "label": "Expired · simulated"}
 ---
 
 # App purchase and access states

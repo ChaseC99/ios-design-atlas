@@ -13,11 +13,15 @@ apis: ["withAnimation", "animation", "spring", "easeInOut"]
 tags: ["spring", "timing", "implicit", "explicit", "interrupted", "reduce-motion"]
 captureNavigation: true
 captureStyle: "screen"
+featuredOS: [27]
+recordingVariants:
+  - {"id": "curves", "label": "Spring · ease in out · linear", "durationSeconds": 8, "versions": [27]}
+  - {"id": "reduced-motion", "label": "Reduce Motion · immediate changes", "durationSeconds": 8, "versions": [27]}
 ---
 
 # Springs and timing curves
 
-Animation interpolates a view between state changes. Springs and timing curves create different pacing, and a new target can interrupt an animation already in progress; use the app to compare motion because a still capture only shows a resting state.
+Animation interpolates a view between state changes. Springs and timing curves create different pacing, and a new target can interrupt an animation already in progress; the recordings compare synchronized spring, ease-in-out, and linear movement over the same distance.
 
 ## SwiftUI
 

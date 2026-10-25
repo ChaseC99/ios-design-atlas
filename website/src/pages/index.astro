@@ -21,7 +21,7 @@ const captureCount = items.reduce((total, item) => total + item.captures.length,
       <div class="collection-header"><div><p class="eyebrow">THE COLLECTIONS</p><h2 id="collection-title">Explore the details.</h2></div></div>
       <div class="filter-bar"><label class="collection-filter">Collection <select id="collection-filter"><option value="All">All examples</option>{categories.map(category => <option value={category}>{category}</option>)}</select></label><span id="result-count" aria-live="polite">{entries.length} examples</span></div>
       <div class="example-grid" id="example-grid">
-        {items.map(({ entry, captures }, index) => {
+        {items.map(({ entry, featured: captures }, index) => {
           const hero = captures.at(-1);
           return <article class="example-card" data-id={entry.id} data-category={entry.data.category} data-search={[entry.data.title, entry.data.summary, entry.data.category, ...entry.data.apis, ...entry.data.tags, entry.body].join(' ').toLowerCase()}>
             <a href={`/examples/${entry.id}/`} class="card-link">

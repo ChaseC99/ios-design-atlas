@@ -13,11 +13,17 @@ captureNavigation: true
 ownsNavigation: false
 apis: ["sheet", "popover", "controlSize", "buttonSizing", "buttonRepeatBehavior", "menuIndicator", "buttonBorderShape"]
 tags: ["iOS 27", "environment", "SDK behavior", "sheet", "popover", "control defaults"]
+featuredOS: [26, 27]
+captureVariants:
+  - {"id": "sheet-defaults", "label": "Sheet · inherited defaults", "versions": [26, 27], "action": "tap", "readyLabel": "Inside the sheet"}
+  - {"id": "sheet-explicit", "label": "Sheet · explicit local style", "code": ".controlSize(.large).buttonSizing(.flexible)", "versions": [27], "action": "tap", "readyLabel": "Explicit local style"}
+  - {"id": "popover-defaults", "label": "Popover · inherited defaults", "versions": [26, 27], "action": "tap", "readyLabel": "Apply the parent’s control style here"}
+  - {"id": "popover-explicit", "label": "Popover · explicit local style", "code": ".controlSize(.large).buttonSizing(.flexible)", "versions": [27], "action": "tap", "readyLabel": "Explicit local style"}
 ---
 
 # Control environments in presentations
 
-A presentation can establish different control defaults from the view that presents it.
+A presentation can establish different control defaults from the view that presents it. In the existing captures, the sheet inherits Large/Flexible on iOS 26.5 and resets to Regular/Automatic on iOS 27. The explicit-style variants apply the same modifiers inside the presentation.
 
 ## SwiftUI
 

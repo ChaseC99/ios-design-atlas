@@ -14,6 +14,10 @@ ownsNavigation: true
 captureStyle: "screen"
 apis: ["backgroundExtensionEffect", "NavigationSplitView"]
 tags: ["sidebar", "hero", "immersive"]
+featuredOS: [27]
+captureVariants:
+  - {"id": "enabled", "label": "Background extension \u00b7 enabled", "code": ".backgroundExtensionEffect(isEnabled: true)", "devices": ["ipad"]}
+  - {"id": "disabled", "label": "Background extension \u00b7 disabled", "code": ".backgroundExtensionEffect(isEnabled: false)", "devices": ["ipad"]}
 ---
 
 # Background extension

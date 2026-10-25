@@ -13,6 +13,14 @@ captureNavigation: true
 ownsNavigation: false
 apis: ["Chart", "LineMark", "PointMark", "RuleMark", "chartYScale", "ContentUnavailableView"]
 tags: ["empty data", "missing data", "sparse data", "negative values", "scale"]
+featuredOS: [27]
+captureVariants:
+  - {"id": "missing", "label": "Missing readings"}
+  - {"id": "sparse", "label": "One reading"}
+  - {"id": "empty", "label": "No readings"}
+  - {"id": "negative", "label": "Positive and negative"}
+  - {"id": "tiny", "label": "Tiny values"}
+  - {"id": "large", "label": "Large values"}
 ---
 
 # Chart data edge cases

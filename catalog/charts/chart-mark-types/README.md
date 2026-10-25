@@ -13,6 +13,12 @@ captureNavigation: true
 ownsNavigation: false
 apis: ["Chart", "BarMark", "LineMark", "AreaMark", "PointMark", "RuleMark", "AxisMarks"]
 tags: ["charts", "bar", "line", "area", "point", "axes", "annotations"]
+featuredOS: [27]
+captureVariants:
+  - {"id": "bars", "label": "Bars", "code": "BarMark(x: .value(\"Day\", day), y: .value(\"Minutes\", minutes))"}
+  - {"id": "line", "label": "Line", "code": "LineMark(x: .value(\"Day\", day), y: .value(\"Minutes\", minutes)).symbol(.circle).interpolationMethod(.monotone)"}
+  - {"id": "area", "label": "Area", "code": "AreaMark(x: .value(\"Day\", day), y: .value(\"Minutes\", minutes)).foregroundStyle(.teal.opacity(0.18))"}
+  - {"id": "points", "label": "Points", "code": "PointMark(x: .value(\"Day\", day), y: .value(\"Minutes\", minutes)).symbolSize(90)"}
 ---
 
 # Chart marks and axes

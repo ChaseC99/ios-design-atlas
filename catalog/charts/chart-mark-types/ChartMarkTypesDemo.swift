@@ -2,7 +2,7 @@ import SwiftUI
 import Charts
 
 struct ChartMarkTypesDemo: View {
-    @State private var style = "Bars"
+    @State private var style = ["bars": "Bars", "line": "Line", "area": "Area", "points": "Points"][ProcessInfo.processInfo.environment["ATLAS_VARIANT"] ?? ""] ?? "Bars"
     private let values = [32, 48, 41, 64, 52, 77, 58]
     private let days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
     private let isCapturing = ProcessInfo.processInfo.arguments.contains("--capture")

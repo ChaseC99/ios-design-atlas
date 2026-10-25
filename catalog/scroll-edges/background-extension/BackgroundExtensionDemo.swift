@@ -7,6 +7,11 @@ struct BackgroundExtensionDemo: View {
     @State private var selection: String? = "Coast"
     @State private var visibility: NavigationSplitViewVisibility = .all
     @State private var preferred: NavigationSplitViewColumn = .detail
+    init() {
+        let variant = ProcessInfo.processInfo.environment["ATLAS_VARIANT"] ?? ""
+        _enabled = State(initialValue: variant != "disabled")
+    }
+
     var body: some View {
         NavigationSplitView(columnVisibility: $visibility, preferredCompactColumn: $preferred) {
             List(["Coast", "Forest", "Desert"], id: \.self, selection: $selection) { place in
