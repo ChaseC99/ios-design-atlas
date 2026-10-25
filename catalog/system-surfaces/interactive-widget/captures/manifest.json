@@ -1,1 +1,20 @@
-{ "captures": [] }
+{
+  "captures": [
+    {
+      "device": "iPhone 18 Pro",
+      "os": "27.0",
+      "osBuild": "24A434",
+      "sdk": "iOS 27.1",
+      "xcode": "Xcode 27.1; Build version 27A9275",
+      "appearance": "light",
+      "textSize": "large",
+      "locale": "en_US",
+      "state": "Installed small widget; local counter at four after App Intent action",
+      "capturedAt": "2026-10-25T04:16:17.610Z",
+      "framing": "system",
+      "captureMethod": "simctl-system-surface",
+      "sourceSHA256": "c7011b5e449b4ff8ec1b167f5a680d820912ed05fcb140fa6d69d14506d12863",
+      "file": "ios-27-0-iphone-18-pro-system-1792901777610.png"
+    }
+  ]
+}

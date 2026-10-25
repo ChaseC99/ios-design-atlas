@@ -1,0 +1,58 @@
+{
+  "captures": [
+    {
+      "device": "iPhone 18 Pro",
+      "os": "27.0",
+      "osBuild": "24A434",
+      "sdk": "iOS 27.1",
+      "xcode": "Xcode 27.1; Build version 27A9275",
+      "appearance": "light",
+      "textSize": "large",
+      "locale": "en_US",
+      "state": "Active Lock Screen Live Activity; Harbor Station with three stops remaining",
+      "capturedAt": "2026-10-25T04:26:07.480Z",
+      "framing": "system",
+      "captureMethod": "simctl-system-surface",
+      "sourceSHA256": "08d6d70d708333c5b1a74ea4c61b5d66de09e31e6a4eed5a028179303095ef83",
+      "file": "ios-27-0-iphone-18-pro-system-1792902367480.png",
+      "label": "Active journey",
+      "sourceApplication": "com.chase.Atlas"
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "os": "27.0",
+      "osBuild": "24A434",
+      "sdk": "iOS 27.1",
+      "xcode": "Xcode 27.1; Build version 27A9275",
+      "appearance": "light",
+      "textSize": "large",
+      "locale": "en_US",
+      "state": "Stale Lock Screen Live Activity; waiting for an update",
+      "capturedAt": "2026-10-25T04:27:11.736Z",
+      "framing": "system",
+      "captureMethod": "simctl-system-surface",
+      "sourceSHA256": "08d6d70d708333c5b1a74ea4c61b5d66de09e31e6a4eed5a028179303095ef83",
+      "file": "ios-27-0-iphone-18-pro-system-1792902431736.png",
+      "label": "Stale activity",
+      "sourceApplication": "com.chase.Atlas"
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "os": "27.0",
+      "osBuild": "24A434",
+      "sdk": "iOS 27.1",
+      "xcode": "Xcode 27.1; Build version 27A9275",
+      "appearance": "light",
+      "textSize": "large",
+      "locale": "en_US",
+      "state": "Ended Lock Screen Live Activity; final arrival state retained",
+      "capturedAt": "2026-10-25T04:28:07.433Z",
+      "framing": "system",
+      "captureMethod": "simctl-system-surface",
+      "sourceSHA256": "08d6d70d708333c5b1a74ea4c61b5d66de09e31e6a4eed5a028179303095ef83",
+      "file": "ios-27-0-iphone-18-pro-system-1792902487433.png",
+      "label": "Completed journey",
+      "sourceApplication": "com.chase.Atlas"
+    }
+  ]
+}

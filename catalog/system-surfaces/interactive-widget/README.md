@@ -49,7 +49,11 @@ struct WidgetAction: View {
 ## Captures
 
 <!-- captures:start -->
-Native system-surface captures are pending. The in-app view is a content preview.
+### iPhone 18 Pro · iOS 27.0
+
+Installed small widget; local counter at four after App Intent action. light appearance; large text; en_US.
+
+![Interactive widgets on iPhone 18 Pro, iOS 27.0](captures/ios-27-0-iphone-18-pro-system-1792901777610.png)
 <!-- captures:end -->
 
 ## Full example

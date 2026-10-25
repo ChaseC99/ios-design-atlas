@@ -48,6 +48,8 @@ node scripts/capture-catalog.mjs --devices <simulator-UUIDs> \
 
 Comma-separate device UUIDs. The runner records runtime metadata and source hashes before building, exports attachments, and leaves import as a separate review step. Its environment JSON lets the importer reject captures if the source has changed since the run. Keep the catalog frozen while the runner is active.
 
+Simulator builds use ad-hoc signing (`CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=-`). No development certificate is needed. Keep signing enabled when installing manually: an unsigned build can display an App Intent widget's configuration editor while failing to render its timeline.
+
 You can also export attachments from an Xcode test run with `xcresulttool`:
 
 ```sh
@@ -86,3 +88,24 @@ Use `captureScroll: true` when the initial subject requires an actual upward scr
 Set `captureManual: true` with `captureManualReason` for system surfaces that cannot be truthfully recorded inside the app, such as installed widgets. The generated test skips them rather than treating an app preview as a Home Screen capture.
 
 StoreKit entries use `captureStoreKit: true` and the shared local fixture described in [the StoreKit guide](catalog/purchases/STOREKIT.md). Run those tests serially. The harness loads fictional product metadata and waits for `storekit-products-loaded`; it never taps purchase, restore, management, or redemption actions.
+
+### System surfaces
+
+Widgets, Live Activities, and Control Center controls need captures of the installed extension. Their in-app previews are not substitutes for system UI. Install the current Atlas build, open the surface on an Atlas test simulator, and record it:
+
+```sh
+node scripts/capture-system-surface.mjs \
+  --device <simulator-UUID> --entry live-activities \
+  --state 'Lock Screen; active fictional journey' \
+  --output work/live-activity-review
+```
+
+Review `capture.png` before importing its record:
+
+```sh
+node scripts/capture-system-surface.mjs --import work/live-activity-review/record.json
+```
+
+The script preserves the original PNG and records the simulator runtime, build toolchain, system appearance, text size, locale, scenario, source hash, and `simctl-system-surface` capture method. It rejects changed image/source hashes and duplicate imports. The recorder does not build or install the app; verify that the installed build matches the source before recording. Use separate records for active, stale, ended, or interactive states. A successful activity request or intent invocation does not establish that its visible result is correct.
+
+For Apple-app case studies, keep the observed system screen distinct from the accompanying original SwiftUI study. Pass `--source-app <bundle-id> --label 'Apple Settings'` when recording another app. The visible label identifies the subject; the source hash identifies the accompanying Atlas study, not Apple's implementation. Record the observed version and avoid claiming that a public-API adaptation reproduces private implementation details.

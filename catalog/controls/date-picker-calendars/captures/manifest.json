@@ -1,0 +1,49 @@
+{
+  "captures": [
+    {
+      "file": "ios-18-5-iphone-16-pro-default-1792902813.299.png",
+      "device": "iPhone 16 Pro",
+      "os": "18.5",
+      "osBuild": "22F77",
+      "sdk": "iOS 27.1",
+      "xcode": "Xcode 27.1; Build version 27A9275",
+      "appearance": "light",
+      "textSize": "Large",
+      "locale": "en_US",
+      "state": "default",
+      "capturedAt": "2026-10-25T04:33:33.299Z",
+      "framing": "screen",
+      "sourceSHA256": "686ea9680d0fc6d8715c6fa0cda6f31d844d665c557755c7fd092c670418f518"
+    },
+    {
+      "file": "ios-26-5-iphone-17-pro-default-1792902830.31.png",
+      "device": "iPhone 17 Pro",
+      "os": "26.5",
+      "osBuild": "23F77",
+      "sdk": "iOS 27.1",
+      "xcode": "Xcode 27.1; Build version 27A9275",
+      "appearance": "light",
+      "textSize": "Large",
+      "locale": "en_US",
+      "state": "default",
+      "capturedAt": "2026-10-25T04:33:50.310Z",
+      "framing": "screen",
+      "sourceSHA256": "686ea9680d0fc6d8715c6fa0cda6f31d844d665c557755c7fd092c670418f518"
+    },
+    {
+      "file": "ios-27-0-iphone-18-pro-default-1792902904.627.png",
+      "device": "iPhone 18 Pro",
+      "os": "27.0",
+      "osBuild": "24A434",
+      "sdk": "iOS 27.1",
+      "xcode": "Xcode 27.1; Build version 27A9275",
+      "appearance": "light",
+      "textSize": "Large",
+      "locale": "en_US",
+      "state": "default",
+      "capturedAt": "2026-10-25T04:35:04.627Z",
+      "framing": "screen",
+      "sourceSHA256": "686ea9680d0fc6d8715c6fa0cda6f31d844d665c557755c7fd092c670418f518"
+    }
+  ]
+}

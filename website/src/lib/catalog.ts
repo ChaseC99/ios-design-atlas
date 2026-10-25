@@ -11,7 +11,8 @@ export interface Capture {
   file: string; device: string; os: string; osBuild: string; state: string;
   appearance: string; textSize: string; locale: string; xcode: string; sdk: string;
   capturedAt: string; sourceSHA256: string; image?: ImageMetadata;
-  framing?: 'screen' | 'isolated'; environmentNotes?: string;
+  framing?: 'screen' | 'isolated' | 'system'; environmentNotes?: string;
+  label?: string; sourceApplication?: string;
   simulatorName?: string;
 }
 export async function details(entry: CollectionEntry<'catalog'>) {

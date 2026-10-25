@@ -188,6 +188,10 @@ final class CatalogCaptureTests: XCTestCase {
         try capture("navigation-destination-states", minimumMajor: 18, minimumMinor: 0, action: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, capturedVersions: [])
     }
 
+    func testCapture_navigation_back_button_labels() throws {
+        try capture("navigation-back-button-labels", minimumMajor: 18, minimumMinor: 0, action: "tap", readyLabel: nil, keyboard: false, scroll: false, storeKit: false, capturedVersions: [])
+    }
+
     func testCapture_standard_tabs() throws {
         try capture("standard-tabs", minimumMajor: 18, minimumMinor: 0, action: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, capturedVersions: [])
     }
@@ -282,6 +286,10 @@ final class CatalogCaptureTests: XCTestCase {
 
     func testCapture_pinned_headers_scroll_effects() throws {
         try capture("pinned-headers-scroll-effects", minimumMajor: 18, minimumMinor: 0, action: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, capturedVersions: [])
+    }
+
+    func testCapture_status_bar_scroll_to_top() throws {
+        throw XCTSkip("Use the normal app so the status bar remains visible; position both lists halfway down and tap the system status bar.")
     }
 
     func testCapture_scroll_edge_styles() throws {
@@ -476,6 +484,10 @@ final class CatalogCaptureTests: XCTestCase {
         try capture("rating-controls", minimumMajor: 18, minimumMinor: 0, action: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, capturedVersions: [])
     }
 
+    func testCapture_date_picker_calendars() throws {
+        try capture("date-picker-calendars", minimumMajor: 18, minimumMinor: 0, action: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, capturedVersions: [])
+    }
+
     func testCapture_text_field_styles() throws {
         try capture("text-field-styles", minimumMajor: 18, minimumMinor: 0, action: nil, readyLabel: nil, keyboard: true, scroll: false, storeKit: false, capturedVersions: [])
     }
@@ -510,6 +522,10 @@ final class CatalogCaptureTests: XCTestCase {
 
     func testCapture_keyboard_safe_area() throws {
         try capture("keyboard-safe-area", minimumMajor: 18, minimumMinor: 0, action: nil, readyLabel: nil, keyboard: true, scroll: false, storeKit: false, capturedVersions: [])
+    }
+
+    func testCapture_date_formatted_field() throws {
+        try capture("date-formatted-field", minimumMajor: 18, minimumMinor: 0, action: nil, readyLabel: nil, keyboard: true, scroll: false, storeKit: false, capturedVersions: [])
     }
 
     func testCapture_search_placement_activation() throws {
@@ -1082,6 +1098,30 @@ final class CatalogCaptureTests: XCTestCase {
 
     func testCapture_interactive_widget() throws {
         throw XCTSkip("Record the installed widget before and after a real App Intent action. The sample intent and counter live in the extension only; sharing data with the containing app would require an App Group and shared storage. This is a UI fixture, not hydration advice or health tracking.")
+    }
+
+    func testCapture_widget_configuration() throws {
+        throw XCTSkip("Install A place to pause on the Home Screen, then open Edit Widget. Record both the configuration sheet and its resulting widget. The app preview keeps independent temporary state.")
+    }
+
+    func testCapture_live_activities() throws {
+        throw XCTSkip("Record the real Lock Screen and Dynamic Island after starting the local sample. Capture the active, stale, and ended states separately; the app controller is not a system-surface capture.")
+    }
+
+    func testCapture_control_center_controls() throws {
+        throw XCTSkip("Install Sample lamp from the Control Center gallery. Capture both values and resize the control to compare its system layouts. This extension-local sample has no connection to real devices.")
+    }
+
+    func testCapture_local_notifications() throws {
+        throw XCTSkip("Capture the delivered system notification and its expanded attachment/actions, not only the app controls.")
+    }
+
+    func testCapture_app_shortcuts() throws {
+        throw XCTSkip("Capture the native Shortcuts action, Mood parameter selection, and result on a simulator with Shortcuts installed.")
+    }
+
+    func testCapture_spotlight_results() throws {
+        throw XCTSkip("Capture actual system search results after indexing, and verify that a result opens its matching story.")
     }
 
     func testCapture_expandable_trip_card() throws {

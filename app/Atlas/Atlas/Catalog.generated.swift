@@ -51,6 +51,7 @@ enum AtlasCatalog {
         AtlasEntry(id: "navigation-image-header", title: "Artwork beneath navigation", summary: "Full-bleed artwork can extend behind a transparent navigation bar.", category: "Navigation", family: "Bars", apis: ["toolbarBackground", "ignoresSafeArea", "ScrollView"], minimumOS: "18.0", captureNavigation: false, ownsNavigation: true),
         AtlasEntry(id: "navigation-scroll-restoration", title: "Returning to a scroll position", summary: "Keeping scroll state in the root view preserves a place when a detail screen closes.", category: "Navigation", family: "Stacks", apis: ["scrollPosition", "scrollTargetLayout", "NavigationLink"], minimumOS: "18.0", captureNavigation: false, ownsNavigation: true),
         AtlasEntry(id: "navigation-destination-states", title: "Destination states", summary: "Loading and unavailable views keep navigation usable when a destination has no content.", category: "Navigation", family: "Stacks", apis: ["ContentUnavailableView", "ProgressView", "task"], minimumOS: "18.0", captureNavigation: false, ownsNavigation: true),
+        AtlasEntry(id: "navigation-back-button-labels", title: "Navigation back-button labels", summary: "The preceding screen chooses whether the native back button shows its title, a generic label, or just the chevron.", category: "Navigation", family: "Bars", apis: ["backButtonDisplayMode", "backButtonTitle", "UINavigationController"], minimumOS: "18.0", captureNavigation: false, ownsNavigation: true),
         AtlasEntry(id: "standard-tabs", title: "Standard tabs", summary: "A tab bar switches between the main sections of an app.", category: "Tabs", family: "Tab bars", apis: ["TabView", "Tab", "badge"], minimumOS: "18.0", captureNavigation: false, ownsNavigation: true),
         AtlasEntry(id: "tab-navigation-stacks", title: "Independent tab stacks", summary: "Each tab can keep its own navigation path while the user switches sections.", category: "Tabs", family: "Tab bars", apis: ["TabView", "NavigationStack", "Binding"], minimumOS: "18.0", captureNavigation: false, ownsNavigation: true),
         AtlasEntry(id: "search-tab", title: "Search tabs", summary: "A dedicated search tab gives discovery its own place in the tab bar.", category: "Tabs", family: "Tab bars", apis: ["TabRole.search", "searchable", "ContentUnavailableView.search"], minimumOS: "18.0", captureNavigation: false, ownsNavigation: true),
@@ -75,6 +76,7 @@ enum AtlasCatalog {
         AtlasEntry(id: "scroll-bounce-indicators", title: "Bounce and scroll indicators", summary: "Choose how a short page behaves when it has little to scroll.", category: "Scrolling", family: "Behavior", apis: ["scrollBounceBehavior", "scrollIndicators", "scrollIndicatorsFlash"], minimumOS: "18.0", captureNavigation: true, ownsNavigation: false),
         AtlasEntry(id: "refresh-and-pagination", title: "Refresh and pagination", summary: "Refresh a collection and load the next page as its end approaches.", category: "Scrolling", family: "Loading", apis: ["refreshable", "task"], minimumOS: "18.0", captureNavigation: true, ownsNavigation: false),
         AtlasEntry(id: "pinned-headers-scroll-effects", title: "Pinned headers and scroll effects", summary: "Keep section context visible as cards enter and leave the viewport.", category: "Scrolling", family: "Effects", apis: ["LazyVStack", "scrollTransition"], minimumOS: "18.0", captureNavigation: true, ownsNavigation: false),
+        AtlasEntry(id: "status-bar-scroll-to-top", title: "Status bar scroll to top", summary: "A status bar tap returns the eligible scroll view to its top edge.", category: "Scrolling", family: "System gestures", apis: ["UIScrollView.scrollsToTop", "UITableView", "UIViewControllerRepresentable"], minimumOS: "18.0", captureNavigation: true, ownsNavigation: false),
         AtlasEntry(id: "scroll-edge-styles", title: "Scroll edge styles", summary: "Soft, hard, and automatic edges around native bars.", category: "Scroll edges", family: "Scroll edges", apis: ["scrollEdgeEffectStyle", "ScrollEdgeEffectStyle"], minimumOS: "26.0", captureNavigation: true, ownsNavigation: false),
         AtlasEntry(id: "scroll-edge-visibility", title: "Scroll edge visibility", summary: "Control which edges protect content beneath a bar.", category: "Scroll edges", family: "Scroll edges", apis: ["scrollEdgeEffectHidden", "safeAreaBar"], minimumOS: "26.0", captureNavigation: true, ownsNavigation: false),
         AtlasEntry(id: "safe-area-actions", title: "Persistent action areas", summary: "Keep an action visible without covering the last row.", category: "Scroll edges", family: "Safe areas", apis: ["safeAreaInset"], minimumOS: "18.0", captureNavigation: true, ownsNavigation: false),
@@ -123,6 +125,7 @@ enum AtlasCatalog {
         AtlasEntry(id: "color-pickers", title: "Color pickers", summary: "Choose a color and optional opacity.", category: "Controls", family: "Values", apis: ["ColorPicker", "supportsOpacity", "Color"], minimumOS: "18.0", captureNavigation: true, ownsNavigation: false),
         AtlasEntry(id: "choice-chips", title: "Single and multiple choices", summary: "Build compact selections with clear semantics.", category: "Controls", family: "Custom controls", apis: ["Button", "LazyVGrid", "accessibilityAddTraits"], minimumOS: "18.0", captureNavigation: true, ownsNavigation: false),
         AtlasEntry(id: "rating-controls", title: "Rating controls", summary: "Make a custom value accessible to touch and VoiceOver.", category: "Controls", family: "Custom controls", apis: ["accessibilityAdjustableAction", "accessibilityValue", "Button"], minimumOS: "18.0", captureNavigation: true, ownsNavigation: false),
+        AtlasEntry(id: "date-picker-calendars", title: "Date pickers in other calendars", summary: "A native date picker can display Gregorian, Hebrew, or Islamic calendar components while keeping the same selected instant.", category: "Controls", family: "Dates", apis: ["DatePicker", "Calendar", "EnvironmentValues.calendar"], minimumOS: "18.0", captureNavigation: true, ownsNavigation: false),
         AtlasEntry(id: "text-field-styles", title: "Text-field styles and labels", summary: "Persistent labels remain visible while a person enters text, and field styles establish the editing surface.", category: "Text input", family: "Fields", apis: ["TextField", "textFieldStyle", "textContentType"], minimumOS: "18.0", captureNavigation: true, ownsNavigation: false),
         AtlasEntry(id: "secure-field-visibility", title: "Password visibility", summary: "A secure field obscures a password while an explicit visibility control lets the person check their entry.", category: "Text input", family: "Fields", apis: ["SecureField", "FocusState", "textContentType"], minimumOS: "18.0", captureNavigation: true, ownsNavigation: false),
         AtlasEntry(id: "multiline-text-fields", title: "Multiline text fields", summary: "A vertical-axis text field grows through a range of lines before it begins scrolling.", category: "Text input", family: "Fields", apis: ["TextField", "lineLimit", "FocusState"], minimumOS: "18.0", captureNavigation: true, ownsNavigation: false),
@@ -132,6 +135,7 @@ enum AtlasCatalog {
         AtlasEntry(id: "formatted-text-input", title: "Formatted values and keyboard types", summary: "Value formatting and content types help the keyboard match the kind of information a field expects.", category: "Text input", family: "Keyboards", apis: ["TextField(value:format:)", "keyboardType", "textContentType"], minimumOS: "18.0", captureNavigation: true, ownsNavigation: false),
         AtlasEntry(id: "inline-form-validation", title: "Inline validation", summary: "Field-specific feedback explains what needs attention without discarding the person’s input.", category: "Text input", family: "Validation", apis: ["TextField", "FocusState", "disabled"], minimumOS: "18.0", captureNavigation: true, ownsNavigation: false),
         AtlasEntry(id: "keyboard-safe-area", title: "Keyboard-safe composers", summary: "A bottom safe-area inset keeps a composer above the keyboard while the conversation scrolls independently.", category: "Text input", family: "Keyboards", apis: ["safeAreaInset", "scrollDismissesKeyboard", "FocusState"], minimumOS: "18.0", captureNavigation: true, ownsNavigation: false),
+        AtlasEntry(id: "date-formatted-field", title: "Typed dates in text fields", summary: "A formatted text field parses text into a Date and keeps the last valid value when input cannot be parsed.", category: "Text input", family: "Formatting", apis: ["TextField(value:format:)", "Date.FormatStyle", "keyboardType"], minimumOS: "18.0", captureNavigation: true, ownsNavigation: false),
         AtlasEntry(id: "search-placement-activation", title: "Search placement and activation", summary: "A native search field can remain visible in the navigation bar and activate through a binding.", category: "Search", family: "Search fields", apis: ["searchable", "searchFocused", "SearchFieldPlacement"], minimumOS: "18.0", captureNavigation: true, ownsNavigation: false),
         AtlasEntry(id: "search-suggestions-history", title: "Suggestions and recent searches", summary: "Native search suggestions offer useful completions before and during text entry.", category: "Search", family: "Search fields", apis: ["searchSuggestions", "searchCompletion", "onSubmit"], minimumOS: "18.0", captureNavigation: true, ownsNavigation: false),
         AtlasEntry(id: "search-scopes", title: "Search scopes", summary: "Scopes narrow a query to a meaningful part of the same collection.", category: "Search", family: "Search fields", apis: ["searchScopes", "SearchScopeActivation", "searchable"], minimumOS: "18.0", captureNavigation: true, ownsNavigation: false),
@@ -275,6 +279,12 @@ enum AtlasCatalog {
         AtlasEntry(id: "purchase-state-gallery", title: "App purchase and access states", summary: "Explicit app-level states distinguish progress, cancellation, approval, errors, and access without imitating a system payment sheet.", category: "Purchases", family: "Purchases and subscriptions", apis: ["ContentUnavailableView", "ProgressView", "Picker", "Button"], minimumOS: "18.0", captureNavigation: true, ownsNavigation: false),
         AtlasEntry(id: "widget-families", title: "Widget families", summary: "A widget adapts the same timeline entry to Home Screen and Lock Screen families.", category: "System surfaces", family: "Widgets and activities", apis: ["Widget", "StaticConfiguration", "TimelineProvider", "widgetFamily"], minimumOS: "18.0", captureNavigation: true, ownsNavigation: false),
         AtlasEntry(id: "interactive-widget", title: "Interactive widgets", summary: "An App Intent button can update a widget without opening the containing app.", category: "System surfaces", family: "Widgets and activities", apis: ["AppIntent", "Button(intent:)", "WidgetCenter"], minimumOS: "18.0", captureNavigation: true, ownsNavigation: false),
+        AtlasEntry(id: "widget-configuration", title: "Widget configuration", summary: "Configurable widgets let each instance choose its own content using a system-provided editor.", category: "System surfaces", family: "Widgets and activities", apis: ["AppIntentConfiguration", "WidgetConfigurationIntent", "AppIntentTimelineProvider"], minimumOS: "18.0", captureNavigation: true, ownsNavigation: false),
+        AtlasEntry(id: "live-activities", title: "Live Activities and Dynamic Island", summary: "Live Activities keep a time-sensitive task visible on the Lock Screen and in the Dynamic Island.", category: "System surfaces", family: "Widgets and activities", apis: ["Activity", "ActivityConfiguration", "DynamicIsland", "ActivityContent"], minimumOS: "18.0", captureNavigation: true, ownsNavigation: false),
+        AtlasEntry(id: "control-center-controls", title: "Control Center controls", summary: "A ControlWidget exposes a small action or toggle in system surfaces such as Control Center.", category: "System surfaces", family: "Widgets and activities", apis: ["ControlWidget", "StaticControlConfiguration", "ControlWidgetToggle", "SetValueIntent"], minimumOS: "18.0", captureNavigation: true, ownsNavigation: false),
+        AtlasEntry(id: "local-notifications", title: "Local notifications and actions", summary: "Local notifications can show an attachment and offer actions without opening the app.", category: "System surfaces", family: "System integrations", apis: ["UNUserNotificationCenter", "UNNotificationCategory", "UNNotificationAttachment"], minimumOS: "18.0", captureNavigation: true, ownsNavigation: false),
+        AtlasEntry(id: "app-shortcuts", title: "App Shortcuts and parameters", summary: "App Shortcuts expose named actions, parameters, and results in Shortcuts, Siri, and other system entry points.", category: "System surfaces", family: "System integrations", apis: ["AppIntent", "AppShortcutsProvider", "ShortcutsLink", "SiriTipView"], minimumOS: "18.0", captureNavigation: true, ownsNavigation: false),
+        AtlasEntry(id: "spotlight-results", title: "Spotlight results and deep links", summary: "Indexed content can appear in system search and reopen the corresponding item inside the app.", category: "System surfaces", family: "System integrations", apis: ["CSSearchableItem", "CSSearchableIndex", "onContinueUserActivity"], minimumOS: "18.0", captureNavigation: true, ownsNavigation: false),
         AtlasEntry(id: "expandable-trip-card", title: "An expandable card", summary: "Reveal the useful details inside a compact trip card.", category: "Custom patterns", family: "Disclosure patterns", apis: ["Button", "withAnimation", "transition"], minimumOS: "18.0", captureNavigation: true, ownsNavigation: false),
         AtlasEntry(id: "floating-creation-tray", title: "A floating action tray", summary: "Expose a small set of creation actions above the content.", category: "Custom patterns", family: "Action patterns", apis: ["safeAreaInset", "transition", "Button"], minimumOS: "18.0", captureNavigation: true, ownsNavigation: false),
         AtlasEntry(id: "undo-notice", title: "An undo notice", summary: "Confirm an action while keeping its reversal close by.", category: "Custom patterns", family: "Feedback patterns", apis: ["safeAreaInset", "Task", "transition"], minimumOS: "18.0", captureNavigation: true, ownsNavigation: false),
@@ -385,6 +395,9 @@ enum AtlasCatalog {
         case "navigation-destination-states":
             if #available(iOS 18.0, *) { return AnyView(NavigationDestinationStatesDemo()) }
             else { return AnyView(ContentUnavailableView("Requires iOS 18.0", systemImage: "iphone", description: Text("Run this example on a newer simulator or device."))) }
+        case "navigation-back-button-labels":
+            if #available(iOS 18.0, *) { return AnyView(NavigationBackButtonsDemo()) }
+            else { return AnyView(ContentUnavailableView("Requires iOS 18.0", systemImage: "iphone", description: Text("Run this example on a newer simulator or device."))) }
         case "standard-tabs":
             if #available(iOS 18.0, *) { return AnyView(StandardTabsDemo()) }
             else { return AnyView(ContentUnavailableView("Requires iOS 18.0", systemImage: "iphone", description: Text("Run this example on a newer simulator or device."))) }
@@ -456,6 +469,9 @@ enum AtlasCatalog {
             else { return AnyView(ContentUnavailableView("Requires iOS 18.0", systemImage: "iphone", description: Text("Run this example on a newer simulator or device."))) }
         case "pinned-headers-scroll-effects":
             if #available(iOS 18.0, *) { return AnyView(PinnedHeadersScrollEffectsDemo()) }
+            else { return AnyView(ContentUnavailableView("Requires iOS 18.0", systemImage: "iphone", description: Text("Run this example on a newer simulator or device."))) }
+        case "status-bar-scroll-to-top":
+            if #available(iOS 18.0, *) { return AnyView(StatusBarScrollDemo()) }
             else { return AnyView(ContentUnavailableView("Requires iOS 18.0", systemImage: "iphone", description: Text("Run this example on a newer simulator or device."))) }
         case "scroll-edge-styles":
             if #available(iOS 26.0, *) { return AnyView(ScrollEdgeStylesDemo()) }
@@ -601,6 +617,9 @@ enum AtlasCatalog {
         case "rating-controls":
             if #available(iOS 18.0, *) { return AnyView(RatingControlsDemo()) }
             else { return AnyView(ContentUnavailableView("Requires iOS 18.0", systemImage: "iphone", description: Text("Run this example on a newer simulator or device."))) }
+        case "date-picker-calendars":
+            if #available(iOS 18.0, *) { return AnyView(DatePickerCalendarsDemo()) }
+            else { return AnyView(ContentUnavailableView("Requires iOS 18.0", systemImage: "iphone", description: Text("Run this example on a newer simulator or device."))) }
         case "text-field-styles":
             if #available(iOS 18.0, *) { return AnyView(TextFieldStylesDemo()) }
             else { return AnyView(ContentUnavailableView("Requires iOS 18.0", systemImage: "iphone", description: Text("Run this example on a newer simulator or device."))) }
@@ -627,6 +646,9 @@ enum AtlasCatalog {
             else { return AnyView(ContentUnavailableView("Requires iOS 18.0", systemImage: "iphone", description: Text("Run this example on a newer simulator or device."))) }
         case "keyboard-safe-area":
             if #available(iOS 18.0, *) { return AnyView(KeyboardSafeAreaDemo()) }
+            else { return AnyView(ContentUnavailableView("Requires iOS 18.0", systemImage: "iphone", description: Text("Run this example on a newer simulator or device."))) }
+        case "date-formatted-field":
+            if #available(iOS 18.0, *) { return AnyView(DateFormattedFieldDemo()) }
             else { return AnyView(ContentUnavailableView("Requires iOS 18.0", systemImage: "iphone", description: Text("Run this example on a newer simulator or device."))) }
         case "search-placement-activation":
             if #available(iOS 18.0, *) { return AnyView(SearchPlacementActivationDemo()) }
@@ -1056,6 +1078,24 @@ enum AtlasCatalog {
             else { return AnyView(ContentUnavailableView("Requires iOS 18.0", systemImage: "iphone", description: Text("Run this example on a newer simulator or device."))) }
         case "interactive-widget":
             if #available(iOS 18.0, *) { return AnyView(InteractiveWidgetDemo()) }
+            else { return AnyView(ContentUnavailableView("Requires iOS 18.0", systemImage: "iphone", description: Text("Run this example on a newer simulator or device."))) }
+        case "widget-configuration":
+            if #available(iOS 18.0, *) { return AnyView(ConfigurableWidgetDemo()) }
+            else { return AnyView(ContentUnavailableView("Requires iOS 18.0", systemImage: "iphone", description: Text("Run this example on a newer simulator or device."))) }
+        case "live-activities":
+            if #available(iOS 18.0, *) { return AnyView(LiveActivityDemo()) }
+            else { return AnyView(ContentUnavailableView("Requires iOS 18.0", systemImage: "iphone", description: Text("Run this example on a newer simulator or device."))) }
+        case "control-center-controls":
+            if #available(iOS 18.0, *) { return AnyView(ControlCenterDemo()) }
+            else { return AnyView(ContentUnavailableView("Requires iOS 18.0", systemImage: "iphone", description: Text("Run this example on a newer simulator or device."))) }
+        case "local-notifications":
+            if #available(iOS 18.0, *) { return AnyView(LocalNotificationsDemo()) }
+            else { return AnyView(ContentUnavailableView("Requires iOS 18.0", systemImage: "iphone", description: Text("Run this example on a newer simulator or device."))) }
+        case "app-shortcuts":
+            if #available(iOS 18.0, *) { return AnyView(AppShortcutsDemo()) }
+            else { return AnyView(ContentUnavailableView("Requires iOS 18.0", systemImage: "iphone", description: Text("Run this example on a newer simulator or device."))) }
+        case "spotlight-results":
+            if #available(iOS 18.0, *) { return AnyView(SpotlightResultsDemo()) }
             else { return AnyView(ContentUnavailableView("Requires iOS 18.0", systemImage: "iphone", description: Text("Run this example on a newer simulator or device."))) }
         case "expandable-trip-card":
             if #available(iOS 18.0, *) { return AnyView(ExpandableTripCardDemo()) }

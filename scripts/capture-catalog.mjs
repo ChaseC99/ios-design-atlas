@@ -31,10 +31,10 @@ if (!output.startsWith(`${path.join(root, 'work')}${path.sep}`)) throw new Error
 const derivedData = values['derived-data'] ? path.resolve(root, values['derived-data']) : path.join(output, 'DerivedData');
 if (!derivedData.startsWith(`${path.join(root, 'work')}${path.sep}`)) throw new Error('Keep the build cache under work/.');
 
-async function command(program, args, { allowFailure = false, quiet = false } = {}) {
+async function command(program, args, { allowFailure = false, quiet = false, timeoutMs = 0 } = {}) {
   let stdout = '', stderr = '';
   const exitCode = await new Promise((resolve, reject) => {
-    const child = spawn(program, args, { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
+    const child = spawn(program, args, { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], timeout: timeoutMs, killSignal: 'SIGKILL' });
     child.stdout.on('data', chunk => { stdout += chunk; if (!quiet) process.stdout.write(chunk); });
     child.stderr.on('data', chunk => { stderr += chunk; if (!quiet) process.stderr.write(chunk); });
     child.on('error', reject);
@@ -79,7 +79,8 @@ await writeFile(path.join(output, 'run.json'), `${JSON.stringify({ selectedIDs: 
 for (const { device } of devices) {
   if (device.state !== 'Booted') await command('xcrun', ['simctl', 'boot', device.udid], { quiet: true });
   await command('xcrun', ['simctl', 'bootstatus', device.udid, '-b'], { quiet: true });
-  await command('xcrun', ['simctl', 'status_bar', device.udid, 'override', '--time', '9:41', '--dataNetwork', 'wifi', '--wifiMode', 'active', '--wifiBars', '3', '--batteryState', 'charged', '--batteryLevel', '100'], { quiet: true });
+  const statusBar = await command('xcrun', ['simctl', 'status_bar', device.udid, 'override', '--time', '9:41', '--dataNetwork', 'wifi', '--wifiMode', 'active', '--wifiBars', '3', '--batteryState', 'charged', '--batteryLevel', '100'], { quiet: true, allowFailure: true, timeoutMs: 15000 });
+  if (statusBar.exitCode !== 0) console.warn(`Status-bar override unavailable on ${device.name}; review actual pixels. Continuing native captures.`);
 }
 const resultBundle = path.join(output, 'Results.xcresult');
 const args = ['-project', 'app/Atlas/Atlas.xcodeproj', '-scheme', 'Atlas',
@@ -88,7 +89,8 @@ const args = ['-project', 'app/Atlas/Atlas.xcodeproj', '-scheme', 'Atlas',
   '-maximum-concurrent-test-simulator-destinations', '1', '-collect-test-diagnostics', 'never'];
 for (const { device } of devices) args.push('-destination', `platform=iOS Simulator,id=${device.udid}`);
 for (const id of selectedIDs) args.push(`-only-testing:AtlasUITests/CatalogCaptureTests/testCapture_${id.replaceAll('-', '_')}`);
-args.push('test', 'CODE_SIGNING_ALLOWED=NO');
+// App Intents and other system services need valid simulator signatures too.
+args.push('test', 'CODE_SIGNING_ALLOWED=YES', 'CODE_SIGN_IDENTITY=-');
 const result = await command('xcodebuild', args, { allowFailure: true });
 await writeFile(path.join(output, 'xcodebuild.log'), result.stdout + result.stderr);
 const exported = await command('xcrun', ['xcresulttool', 'export', 'attachments', '--path', resultBundle, '--output-path', path.join(output, 'attachments')], { allowFailure: true });

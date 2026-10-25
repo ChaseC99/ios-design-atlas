@@ -49,7 +49,23 @@ struct ReadingWidget: Widget {
 ## Captures
 
 <!-- captures:start -->
-Native system-surface captures are pending. The in-app view is a content preview.
+### iPhone 18 Pro · iOS 27.0
+
+Native widget gallery; small Reading progress widget. light appearance; large text; en_US.
+
+![Widget families on iPhone 18 Pro, iOS 27.0](captures/ios-27-0-iphone-18-pro-system-1792901579022.png)
+
+### iPhone 18 Pro · iOS 27.0
+
+Native widget gallery; medium Reading progress widget. light appearance; large text; en_US.
+
+![Widget families on iPhone 18 Pro, iOS 27.0](captures/ios-27-0-iphone-18-pro-system-1792901694636.png)
+
+### iPhone 18 Pro · iOS 27.0
+
+Native widget gallery; large Reading progress widget. light appearance; large text; en_US.
+
+![Widget families on iPhone 18 Pro, iOS 27.0](captures/ios-27-0-iphone-18-pro-system-1792901710339.png)
 <!-- captures:end -->
 
 ## Full example

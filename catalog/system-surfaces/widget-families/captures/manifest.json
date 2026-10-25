@@ -1,1 +1,52 @@
-{ "captures": [] }
+{
+  "captures": [
+    {
+      "device": "iPhone 18 Pro",
+      "os": "27.0",
+      "osBuild": "24A434",
+      "sdk": "iOS 27.1",
+      "xcode": "Xcode 27.1; Build version 27A9275",
+      "appearance": "light",
+      "textSize": "large",
+      "locale": "en_US",
+      "state": "Native widget gallery; small Reading progress widget",
+      "capturedAt": "2026-10-25T04:12:59.022Z",
+      "framing": "system",
+      "captureMethod": "simctl-system-surface",
+      "sourceSHA256": "f1bf73659fc6bcf83fdef15f1ece2141614194522fc32bc049d9b0d74cb01a15",
+      "file": "ios-27-0-iphone-18-pro-system-1792901579022.png"
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "os": "27.0",
+      "osBuild": "24A434",
+      "sdk": "iOS 27.1",
+      "xcode": "Xcode 27.1; Build version 27A9275",
+      "appearance": "light",
+      "textSize": "large",
+      "locale": "en_US",
+      "state": "Native widget gallery; medium Reading progress widget",
+      "capturedAt": "2026-10-25T04:14:54.636Z",
+      "framing": "system",
+      "captureMethod": "simctl-system-surface",
+      "sourceSHA256": "f1bf73659fc6bcf83fdef15f1ece2141614194522fc32bc049d9b0d74cb01a15",
+      "file": "ios-27-0-iphone-18-pro-system-1792901694636.png"
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "os": "27.0",
+      "osBuild": "24A434",
+      "sdk": "iOS 27.1",
+      "xcode": "Xcode 27.1; Build version 27A9275",
+      "appearance": "light",
+      "textSize": "large",
+      "locale": "en_US",
+      "state": "Native widget gallery; large Reading progress widget",
+      "capturedAt": "2026-10-25T04:15:10.339Z",
+      "framing": "system",
+      "captureMethod": "simctl-system-surface",
+      "sourceSHA256": "f1bf73659fc6bcf83fdef15f1ece2141614194522fc32bc049d9b0d74cb01a15",
+      "file": "ios-27-0-iphone-18-pro-system-1792901710339.png"
+    }
+  ]
+}

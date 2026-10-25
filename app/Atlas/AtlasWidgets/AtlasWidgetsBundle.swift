@@ -6,5 +6,8 @@ struct AtlasWidgetsBundle: WidgetBundle {
     var body: some Widget {
         AtlasReadingWidget()
         AtlasWaterWidget()
+        AtlasDestinationWidget()
+        AtlasJourneyLiveActivity()
+        AtlasLampControl()
     }
 }

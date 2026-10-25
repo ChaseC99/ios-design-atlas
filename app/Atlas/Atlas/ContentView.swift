@@ -1,4 +1,5 @@
 import SwiftUI
+import CoreSpotlight
 
 struct ContentView: View {
     @State private var query = ""
@@ -25,6 +26,16 @@ struct ContentView: View {
     }
 
     var body: some View {
+        presentation.onContinueUserActivity(CSSearchableItemActionType) { activity in
+            if SpotlightResultsDemo.handle(activity) {
+                handledLaunch = true
+                standaloneID = nil
+                path = ["spotlight-results"]
+            }
+        }
+    }
+
+    @ViewBuilder private var presentation: some View {
         if ProcessInfo.processInfo.arguments.contains("--capture"), let entry = requestedEntry {
             Group {
                 if entry.captureNavigation {

@@ -1,0 +1,20 @@
+{
+  "captures": [
+    {
+      "device": "iPhone 18 Pro",
+      "os": "27.0",
+      "osBuild": "24A434",
+      "sdk": "iOS 27.1",
+      "xcode": "Xcode 27.1; Build version 27A9275",
+      "appearance": "light",
+      "textSize": "large",
+      "locale": "en_US",
+      "state": "Native Edit Widget sheet; Harbor destination and caption enabled",
+      "capturedAt": "2026-10-25T04:19:49.135Z",
+      "framing": "system",
+      "captureMethod": "simctl-system-surface",
+      "sourceSHA256": "38039de6989c146822e826b5ad94a3c7cae90a6a2be42da96adc3532deb350f8",
+      "file": "ios-27-0-iphone-18-pro-system-1792901989135.png"
+    }
+  ]
+}
