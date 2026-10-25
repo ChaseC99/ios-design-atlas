@@ -1,3 +1,19 @@
 {
-  "captures": []
+  "captures": [
+    {
+      "file": "ios-27-0-iphone-18-pro-default-1792771783.431.png",
+      "device": "iPhone 18 Pro",
+      "os": "27.0",
+      "osBuild": "24A434",
+      "sdk": "iOS 27.1",
+      "xcode": "Xcode 27.1; Build version 27A9275",
+      "appearance": "light",
+      "textSize": "Large",
+      "locale": "en_US",
+      "state": "default",
+      "capturedAt": "2026-10-23T16:09:43.431Z",
+      "framing": "screen",
+      "sourceSHA256": "8e131f90724300586cef8ab43ae1a9b0e7508c37ae803624b7c8d5497cd86f42"
+    }
+  ]
 }

@@ -53,6 +53,18 @@ struct BoundUIKitSlider: UIViewRepresentable {
 default. light appearance; Large text; en_US.
 
 ![Two-way UIKit bindings on iPhone 16 Pro, iOS 18.5](captures/ios-18-5-iphone-16-pro-default-1792771214.876.png)
+
+### iPhone 17 Pro · iOS 26.5
+
+default. light appearance; Large text; en_US.
+
+![Two-way UIKit bindings on iPhone 17 Pro, iOS 26.5](captures/ios-26-5-iphone-17-pro-default-1792772042.562.png)
+
+### iPhone 18 Pro · iOS 27.0
+
+default. light appearance; Large text; en_US.
+
+![Two-way UIKit bindings on iPhone 18 Pro, iOS 27.0](captures/ios-27-0-iphone-18-pro-default-1792772456.08.png)
 <!-- captures:end -->
 
 ## Example notes

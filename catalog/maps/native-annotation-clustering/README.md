@@ -58,6 +58,18 @@ struct ClusteringMap: UIViewRepresentable {
 default. light appearance; Large text; en_US.
 
 ![Native annotation clustering on iPhone 16 Pro, iOS 18.5](captures/ios-18-5-iphone-16-pro-default-1792770814.169.png)
+
+### iPhone 17 Pro · iOS 26.5
+
+default. light appearance; Large text; en_US.
+
+![Native annotation clustering on iPhone 17 Pro, iOS 26.5](captures/ios-26-5-iphone-17-pro-default-1792771685.746.png)
+
+### iPhone 18 Pro · iOS 27.0
+
+default. light appearance; Large text; en_US.
+
+![Native annotation clustering on iPhone 18 Pro, iOS 27.0](captures/ios-27-0-iphone-18-pro-default-1792771827.039.png)
 <!-- captures:end -->
 
 ## Full example

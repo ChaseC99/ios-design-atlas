@@ -29,6 +29,36 @@
       "capturedAt": "2026-10-23T15:25:13.437Z",
       "framing": "screen",
       "sourceSHA256": "9493b0fa3eaaa38e057a8e1507bbc99903a5231a725489718248e086e4abce13"
+    },
+    {
+      "file": "ios-26-5-iphone-17-pro-default-1792771780.822.png",
+      "device": "iPhone 17 Pro",
+      "os": "26.5",
+      "osBuild": "23F77",
+      "sdk": "iOS 27.1",
+      "xcode": "Xcode 27.1; Build version 27A9275",
+      "appearance": "light",
+      "textSize": "Large",
+      "locale": "en_US",
+      "state": "default",
+      "capturedAt": "2026-10-23T16:09:40.822Z",
+      "framing": "screen",
+      "sourceSHA256": "9493b0fa3eaaa38e057a8e1507bbc99903a5231a725489718248e086e4abce13"
+    },
+    {
+      "file": "ios-27-0-iphone-18-pro-default-1792771953.159.png",
+      "device": "iPhone 18 Pro",
+      "os": "27.0",
+      "osBuild": "24A434",
+      "sdk": "iOS 27.1",
+      "xcode": "Xcode 27.1; Build version 27A9275",
+      "appearance": "light",
+      "textSize": "Large",
+      "locale": "en_US",
+      "state": "default",
+      "capturedAt": "2026-10-23T16:12:33.159Z",
+      "framing": "screen",
+      "sourceSHA256": "9493b0fa3eaaa38e057a8e1507bbc99903a5231a725489718248e086e4abce13"
     }
   ]
 }
