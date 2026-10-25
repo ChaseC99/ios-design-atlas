@@ -39,6 +39,23 @@ for (const entry of catalog) {
     const { x, y, width, height } = entry.captureFocus;
     if (![x,y,width,height].every(Number.isFinite) || x < 0 || y < 0 || width <= 0 || height <= 0 || x + width > 1.001 || y + height > 1.001) fail('capture focus must fit inside normalized image bounds');
   }
+  const recordingIDs = new Set();
+  for (const variant of entry.recordingVariants ?? []) {
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(variant.id) || recordingIDs.has(variant.id)) fail('invalid or duplicate recording variant ID');
+    recordingIDs.add(variant.id);
+    if (!variant.label || !Number.isFinite(variant.durationSeconds) || variant.durationSeconds < 1 || variant.durationSeconds > 30) fail('invalid recording label or duration');
+  }
+  try {
+    const manifest = JSON.parse(await readFile(path.join(entry.directory, 'recordings/manifest.json'), 'utf8'));
+    for (const recording of manifest.recordings) {
+      for (const field of ['file', 'label', 'variant', 'device', 'os', 'osBuild', 'sdk', 'xcode', 'recordedAt', 'sourceSHA256', 'videoSHA256']) {
+        if (!recording[field]) fail(`recording missing ${field}`);
+      }
+      if (path.basename(recording.file) !== recording.file || !recording.file.endsWith('.mp4')) fail('invalid recording filename');
+      try { await access(path.join(entry.directory, 'recordings', recording.file)); }
+      catch { fail(`missing recording ${recording.file}`); }
+    }
+  } catch (error) { if (error.code !== 'ENOENT') fail(`invalid recordings: ${error.message}`); }
   try {
     const code = await readFile(path.join(entry.directory, entry.swiftFile), 'utf8');
     if (!code.includes(`struct ${entry.view}: View`)) fail('Swift view does not match metadata');
