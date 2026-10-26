@@ -40,7 +40,7 @@ const sourceURL = `${github}/blob/main/${catalogPath}/${entry.data.swiftFile}`;
           <div class:list={['capture-gallery', {'detail-comparison': entry.data.captureFocus && entry.data.captureFocus.height < 0.4}]}>{group.captures.map(capture =>
             <CaptureFigure capture={capture} title={entry.data.title} focus={entry.data.captureFocus} showOSLabel={comparesOSVersions} naturalSize={entry.data.featuredDevices?.includes('ipad') && capture.device.startsWith('iPad')} />
           )}</div>
-        </div>) : <p class="pending-notice">Capture coming soon.</p>}
+        </div>) : recordings.length === 0 && <p class="pending-notice">Capture coming soon.</p>}
         {archived.length > 0 && <details class="capture-archive"><summary>Other captures ({archived.length})</summary><div class="capture-gallery">{archived.map(capture => <CaptureFigure capture={capture} title={entry.data.title} />)}</div></details>}
 
       </section>

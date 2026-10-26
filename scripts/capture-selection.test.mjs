@@ -44,3 +44,20 @@ test('explicit device selection never falls back to an unrelated phone', () => {
  const mixed=[...phoneOnly,capture('older-ipad','18.5',{device:'iPad Pro'})];
  assert.deepEqual(selectCaptures(mixed,[27],[],['ipad']).featured.map(c=>c.file),['older-ipad']);
 });
+
+test('removed variants cannot suppress a usable same-device baseline', () => {
+ const all=[capture('baseline','27.0'),capture('removed','27.0',{variant:'old'})];
+ const result=selectCaptures(all,[27],['new']);
+ assert.deepEqual(result.featured.map(c=>c.file),['baseline']);
+ assert.deepEqual(result.archived.map(c=>c.file),['removed']);
+});
+test('runtime fallback considers only applicable variants', () => {
+ const all=[capture('baseline','18.5'),capture('removed','27.0',{variant:'old'})];
+ assert.deepEqual(selectCaptures(all,[27],['new']).featured.map(c=>c.file),['baseline']);
+});
+test('current source wins within an equivalent environment even if its capture is older', () => {
+ const all=[capture('current','27.0',{variant:'plain',sourceSHA256:'current'}),capture('newer-stale','27.0',{variant:'plain',sourceSHA256:'old',textSize:'Large',capturedAt:'2026-10-25T00:00:00Z'}),capture('dark-fallback','27.0',{variant:'plain',appearance:'dark',sourceSHA256:'old'})];
+ const result=selectCaptures(all,[27],['plain'],undefined,'current');
+ assert.deepEqual(result.featured.map(c=>c.file),['current','dark-fallback']);
+ assert.deepEqual(result.archived.map(c=>c.file),['newer-stale']);
+});

@@ -1,6 +1,7 @@
 import type { CollectionEntry } from 'astro:content';
 import type { ImageMetadata } from 'astro';
-import { selectCaptures } from './capture-selection';
+import { selectMedia } from './capture-selection';
+import { createHash } from 'node:crypto';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 
 const markdown = createMarkdownProcessor();
@@ -12,6 +13,7 @@ const recordingManifests = import.meta.glob<{ recordings: Recording[] }>('../../
 export interface Recording {
   file: string; label: string; code?: string; variant: string; durationSeconds: number;
   device: string; os: string; osBuild: string; sdk: string; xcode: string;
+  appearance: string; textSize: string; locale: string;
   sourceSHA256: string; videoSHA256: string; recordedAt: string; url?: string;
 }
 const sources = import.meta.glob<string>('../../../catalog/**/*.swift', { eager: true, query: '?raw', import: 'default' });
@@ -35,14 +37,22 @@ export async function details(entry: CollectionEntry<'catalog'>) {
   })).sort((a, b) => a.os.localeCompare(b.os, undefined, { numeric: true }));
   const source = sources[`${directory}/${entry.data.swiftFile}`];
   if (!source) throw new Error(`Missing Swift source for ${entry.id}`);
-  const recordings = (recordingManifests[`${directory}/recordings/manifest.json`]?.recordings ?? []).map(recording => ({ ...recording, url: videos[`${directory}/recordings/${recording.file}`] }));
+  const allRecordings = (recordingManifests[`${directory}/recordings/manifest.json`]?.recordings ?? []).map(recording => ({ ...recording, url: videos[`${directory}/recordings/${recording.file}`] }));
   const body = entry.body ?? '';
   const description = body.split(/\n\s*\n/).map(part => part.trim())
     .find(part => part && !/^(#|```|<!--)/.test(part)) ?? entry.data.summary;
   const snippet = body.match(/^```swift\s*\n([\s\S]*?)^```/m)?.[1].trim();
   const descriptionHTML = (await (await markdown).render(description)).code;
-  const { featured, archived } = selectCaptures(captures, entry.data.featuredOS, entry.data.captureVariants?.map(v => v.id), entry.data.featuredDevices);
-  return { captures, featured, archived, recordings, source, description: description.replace(/`([^`]+)`/g, '$1'), descriptionHTML, snippet, catalogPath: directory.replace('../../../', '') };
+  const currentSourceHash = createHash('sha256').update(source).digest('hex');
+  const { featured, archived, recordings, archivedRecordings } = selectMedia(captures, allRecordings, {
+    featuredOS: entry.data.featuredOS,
+    featuredDevices: entry.data.featuredDevices,
+    variantOrder: entry.data.captureVariants?.map(variant => variant.id),
+    recordingOrder: entry.data.recordingVariants?.map(variant => variant.id),
+    currentSourceHash,
+    recordingOnly: !!entry.data.recordingVariants?.length && !entry.data.captureVariants?.length,
+  });
+  return { captures, featured, archived, recordings, archivedRecordings, source, description: description.replace(/`([^`]+)`/g, '$1'), descriptionHTML, snippet, catalogPath: directory.replace('../../../', '') };
 }
 export function collections(entries: CollectionEntry<'catalog'>[]) {
   return [...new Set(entries.map(entry => entry.data.category))].map(name => ({
