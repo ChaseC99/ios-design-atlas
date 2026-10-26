@@ -24,7 +24,7 @@ const catalog = defineCollection({
       textSize: z.enum(['large', 'xxxLarge', 'accessibility3']).optional(),
       versions: z.array(z.number()).optional(),
       devices: z.array(z.enum(['iphone', 'ipad'])).optional(),
-      action: z.enum(['tap', 'longPress']).optional(), readyLabel: z.string().optional(),
+      action: z.enum(['tap', 'longPress']).optional(), readyLabel: z.string().optional(), actionLabel: z.string().min(1).optional(),
       keyboard: z.boolean().optional(), scroll: z.boolean().optional(),
       manual: z.boolean().optional(), manualReason: z.string().optional(),
     })).optional(),

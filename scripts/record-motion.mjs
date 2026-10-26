@@ -4,8 +4,51 @@ import { constants } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { parseArgs } from 'node:util';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { normalizeAppearance, normalizeTextSize } from './capture-system-surface.mjs';
 import { entries, root } from './catalog.mjs';
 
+function variantFor(entry, id) {
+  const variant = entry.recordingVariants?.find(item => item.id === id);
+  if (!variant || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(variant.id)) {
+    throw new Error('Choose a declared recordingVariants id from this entry.');
+  }
+  if (typeof variant.label !== 'string' || !variant.label.trim()) throw new Error('Recording variant requires a label.');
+  if (!Number.isFinite(variant.durationSeconds) || variant.durationSeconds < 1 || variant.durationSeconds > 30) {
+    throw new Error('Recording duration must be between 1 and 30 seconds.');
+  }
+  if (variant.versions !== undefined && (!Array.isArray(variant.versions) || !variant.versions.length || variant.versions.some(v => !Number.isInteger(v) || v < 18))) {
+    throw new Error('Recording versions must be an array of iOS major versions.');
+  }
+  if (variant.code !== undefined && typeof variant.code !== 'string') throw new Error('Recording code must be text.');
+  return variant;
+}
+
+export function validateMotionRecording(entry, item) {
+  const variant = variantFor(entry, item.variant);
+  if (item.label !== variant.label) throw new Error('Recording label must match the declared variant.');
+  if (item.code !== variant.code) throw new Error('Recording code must match the declared variant.');
+  if (typeof item.os !== 'string' || !/^\d+(?:\.\d+)*$/.test(item.os)
+      || !(variant.versions ?? [27]).includes(Number(item.os.split('.')[0]))) {
+    throw new Error('Recording variant is not requested for this iOS version.');
+  }
+  if (item.requestedDurationSeconds !== variant.durationSeconds) {
+    throw new Error('Requested recording duration must match the current declared variant.');
+  }
+  if (!Number.isFinite(item.durationSeconds) || item.durationSeconds <= 0
+      || Math.abs(item.durationSeconds - variant.durationSeconds) > 1) {
+    throw new Error('Actual recording duration must be within one second of the declared duration.');
+  }
+  if (normalizeAppearance(item.appearance) !== 'light') {
+    throw new Error('Effective recording appearance must be light.');
+  }
+  if (normalizeTextSize(item.textSize) !== 'large') {
+    throw new Error('Effective recording text size must be Large.');
+  }
+  return variant;
+}
+
+async function main() {
 const { values } = parseArgs({ options: {
   device: { type: 'string' }, entry: { type: 'string' }, variant: { type: 'string' },
   output: { type: 'string' }, import: { type: 'string' }, help: { type: 'boolean' },
@@ -59,22 +102,6 @@ async function reviewPath(value, existing = false) {
     }
   }
   return target;
-}
-
-function variantFor(entry, id) {
-  const variant = entry.recordingVariants?.find(item => item.id === id);
-  if (!variant || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(variant.id)) {
-    throw new Error('Choose a declared recordingVariants id from this entry.');
-  }
-  if (typeof variant.label !== 'string' || !variant.label.trim()) throw new Error('Recording variant requires a label.');
-  if (!Number.isFinite(variant.durationSeconds) || variant.durationSeconds < 1 || variant.durationSeconds > 30) {
-    throw new Error('Recording duration must be between 1 and 30 seconds.');
-  }
-  if (variant.versions !== undefined && (!Array.isArray(variant.versions) || !variant.versions.length || variant.versions.some(v => !Number.isInteger(v) || v < 18))) {
-    throw new Error('Recording versions must be an array of iOS major versions.');
-  }
-  if (variant.code !== undefined && typeof variant.code !== 'string') throw new Error('Recording code must be text.');
-  return variant;
 }
 
 // A finalized MP4 must contain media and a movie header, not just a partial ftyp.
@@ -165,13 +192,11 @@ if (values.import) {
   const entry = catalog.find(item => item.id === record.entry);
   if (!entry) throw new Error('Unknown catalog entry.');
   const item = record.recording;
-  variantFor(entry, item.variant);
   for (const field of ['device', 'os', 'osBuild', 'sdk', 'xcode', 'appearance', 'textSize', 'locale', 'label', 'variant', 'recordedAt', 'sourceSHA256', 'videoSHA256']) {
     if (typeof item[field] !== 'string' || !item[field]) throw new Error(`Missing ${field}.`);
   }
   if (!Number.isFinite(Date.parse(item.recordedAt)) || item.captureMethod !== 'simctl-video' || item.sourceApplication !== appID) throw new Error('Invalid recording metadata.');
-  if (!/^\d+(?:\.\d+)*$/.test(item.os) || !['light', 'dark'].includes(item.appearance)) throw new Error('Invalid recording environment.');
-  if (item.code !== undefined && typeof item.code !== 'string') throw new Error('Invalid recording code.');
+  validateMotionRecording(entry, item);
   if (hash(await readFile(path.join(entry.directory, entry.swiftFile))) !== item.sourceSHA256) throw new Error('Source changed; record the current build again.');
   const video = await reviewPath(path.join(path.dirname(recordPath), record.video), true);
   const bytes = await readFile(video);
@@ -227,13 +252,24 @@ if (values.import) {
   run('xcrun', ['simctl', 'launch', '--terminate-running-process', device.udid, appID, '--entry', entry.id, '--capture'], {
     env: { ...process.env, SIMCTL_CHILD_ATLAS_RECORDING: '1', SIMCTL_CHILD_ATLAS_VARIANT: variant.id, SIMCTL_CHILD_ATLAS_APPEARANCE: 'light', SIMCTL_CHILD_ATLAS_TEXT_SIZE: 'large' },
   });
+  // simctl launch returns before SwiftUI has rendered. Let the native launch
+  // transition finish; review still verifies that the first frame is complete.
+  await new Promise(resolve => setTimeout(resolve, 5000));
   recording.recordedAt = new Date().toISOString();
   const video = path.join(output, 'recording.mp4');
   await recordVideo(device.udid, video, variant.durationSeconds);
   const bytes = await readFile(video);
   recording.durationSeconds = videoDuration(bytes);
+  if (recording.durationSeconds < variant.durationSeconds - 1) throw new Error('Recording started too late; review and record the full sequence again.');
   recording.videoSHA256 = hash(bytes);
+  validateMotionRecording(entry, recording);
   if (hash(await readFile(path.join(entry.directory, entry.swiftFile))) !== sourceSHA256) throw new Error('Source changed while recording; record the current build again.');
   await writeFile(path.join(output, 'record.json'), `${JSON.stringify({ version: 1, entry: entry.id, video: 'recording.mp4', recording }, null, 2)}\n`, { flag: 'wx' });
   console.log(`Review ${path.relative(root, video)} before importing record.json. Nothing imported.`);
+}
+
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  await main();
 }

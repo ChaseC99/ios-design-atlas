@@ -16,8 +16,8 @@ apis: ["PhotosPicker", "PhotosPickerItem.loadTransferable"]
 tags: ["photos", "selection", "loading"]
 featuredOS: [27]
 captureVariants:
-  - {"id": "single", "label": "Choose one photo", "code": "PhotosPicker(selection: $single, matching: .images)", "action": "tap", "readyLabel": "Cancel"}
-  - {"id": "ordered-multiple", "manual": true, "manualReason": "Select the three local fixtures in the native picker before recording numbered selection badges.", "label": "Choose several · ordered", "code": "PhotosPicker(selection: $multiple, maxSelectionCount: 6, selectionBehavior: .ordered, matching: .images)", "action": "tap", "readyLabel": "Cancel"}
+  - {"id": "single", "label": "Choose one photo", "code": "PhotosPicker(selection: $single, matching: .images)", "action": "tap", "readyLabel": "photosView_content_scroll_view"}
+  - {"id": "ordered-multiple", "manual": true, "manualReason": "Select the three local fixtures in the native picker before recording numbered selection badges.", "label": "Choose several · ordered", "code": "PhotosPicker(selection: $multiple, maxSelectionCount: 6, selectionBehavior: .ordered, matching: .images)", "action": "tap", "readyLabel": "photosView_content_scroll_view"}
   - {"id": "selected-result", "label": "Loaded selection", "code": "try await item.loadTransferable(type: Data.self)", "manual": true, "manualReason": "Confirm a real native PhotosPicker selection and wait for all three fixture images to load."}
 ---
 

@@ -35,7 +35,7 @@ final class CatalogCaptureTests: XCTestCase {
         storeKitSession = session
     }
 
-    private func capture(_ id: String, minimumMajor: Int, minimumMinor: Int, action: String? = nil, readyLabel: String? = nil, keyboard: Bool = false, scroll: Bool = false, storeKit: Bool = false, capturedVersions: [Int] = [], variant: String = "default", appearance: String = "light", textSize: String = "large") throws {
+    private func capture(_ id: String, minimumMajor: Int, minimumMinor: Int, action: String? = nil, actionLabel: String? = nil, readyLabel: String? = nil, keyboard: Bool = false, scroll: Bool = false, storeKit: Bool = false, capturedVersions: [Int] = [], variant: String = "default", appearance: String = "light", textSize: String = "large") throws {
         let minimum = OperatingSystemVersion(majorVersion: minimumMajor, minorVersion: minimumMinor, patchVersion: 0)
         try XCTSkipUnless(ProcessInfo.processInfo.isOperatingSystemAtLeast(minimum), "Requires iOS \\(minimumMajor).\\(minimumMinor)")
         try XCTSkipIf(capturedVersions.contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion), "This source already has a verified iPhone capture on this OS generation")
@@ -47,13 +47,22 @@ final class CatalogCaptureTests: XCTestCase {
         app.launchEnvironment["ATLAS_TEXT_SIZE"] = textSize
         app.launch()
         defer { app.terminate() }
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10), "Atlas is not in the foreground")
         if storeKit {
             XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "storekit-products-loaded").firstMatch.waitForExistence(timeout: 30), "Local StoreKit products did not load")
         }
         if let action {
-            let trigger = app.descendants(matching: .any).matching(identifier: "capture-open").firstMatch
-            XCTAssertTrue(trigger.waitForExistence(timeout: 10), "Missing capture interaction")
-            if action == "longPress" { trigger.press(forDuration: 1) } else { trigger.tap() }
+            let triggers = app.descendants(matching: .any).matching(identifier: "capture-open")
+            let hittable = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+                triggers.allElementsBoundByIndex.contains { $0.isHittable }
+            }, object: nil)
+            XCTAssertEqual(XCTWaiter.wait(for: [hittable], timeout: 10), .completed, "Missing hittable capture interaction")
+            let trigger = try XCTUnwrap(triggers.allElementsBoundByIndex.first { $0.isHittable })
+            let target = actionLabel.map { label in
+                trigger.descendants(matching: .any).matching(NSPredicate(format: "label == %@", label)).firstMatch
+            } ?? trigger
+            XCTAssertTrue(target.isHittable, "Capture action target is not hittable")
+            if action == "longPress" { target.press(forDuration: 1) } else { target.tap() }
         }
         if ["alert-actions", "alert-text-fields"].contains(id) {
             XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 10), "Missing native alert")
@@ -85,7 +94,10 @@ final class CatalogCaptureTests: XCTestCase {
         }
         // Preserve native animations; record only after the transition settles.
         Thread.sleep(forTimeInterval: 1.5)
-        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        XCTAssertEqual(app.state, .runningForeground, "Another app interrupted the capture")
+        let screenshot = XCUIScreen.main.screenshot()
+        XCTAssertEqual(app.state, .runningForeground, "Another app interrupted the screenshot")
+        let attachment = XCTAttachment(screenshot: screenshot)
         attachment.name = "atlas--\\(id)--\\(variant)"
         attachment.lifetime = .keepAlways
         add(attachment)
@@ -102,7 +114,7 @@ ${catalog.map(entry => {
       const deviceCheck = variant.devices?.length === 1 ? ` && UIDevice.current.userInterfaceIdiom ${variant.devices[0] === 'ipad' ? '==' : '!='} .pad` : '';
       return `    func testCapture_${entry.id.replaceAll('-', '_')}__${variant.id.replaceAll('-', '_')}() throws {
         try XCTSkipUnless(${JSON.stringify(versions)}.contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion)${deviceCheck}, "Comparison scenario not requested for this device and runtime")
-        try capture(${quote(entry.id)}, minimumMajor: ${major}, minimumMinor: ${minor}, action: ${variant.action ? quote(variant.action) : entry.captureAction ? quote(entry.captureAction) : "nil"}, readyLabel: ${variant.readyLabel ? quote(variant.readyLabel) : entry.captureReadyLabel ? quote(entry.captureReadyLabel) : "nil"}, keyboard: ${variant.keyboard ?? entry.captureKeyboard ?? false}, scroll: ${variant.scroll ?? entry.captureScroll ?? false}, storeKit: ${entry.captureStoreKit ?? false}, variant: ${quote(variant.id)}, appearance: ${quote(variant.appearance ?? 'light')}, textSize: ${quote(variant.textSize ?? 'large')})
+        try capture(${quote(entry.id)}, minimumMajor: ${major}, minimumMinor: ${minor}, action: ${variant.action ? quote(variant.action) : entry.captureAction ? quote(entry.captureAction) : "nil"}, actionLabel: ${variant.actionLabel ? quote(variant.actionLabel) : "nil"}, readyLabel: ${variant.readyLabel ? quote(variant.readyLabel) : entry.captureReadyLabel ? quote(entry.captureReadyLabel) : "nil"}, keyboard: ${variant.keyboard ?? entry.captureKeyboard ?? false}, scroll: ${variant.scroll ?? entry.captureScroll ?? false}, storeKit: ${entry.captureStoreKit ?? false}, variant: ${quote(variant.id)}, appearance: ${quote(variant.appearance ?? 'light')}, textSize: ${quote(variant.textSize ?? 'large')})
     }`;
     }).join('\n\n');
   }

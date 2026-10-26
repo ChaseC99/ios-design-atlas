@@ -48,6 +48,8 @@ node scripts/capture-catalog.mjs --devices <simulator-UUIDs> \
 
 Comma-separate device UUIDs. The runner records runtime metadata and source hashes before building, exports attachments, and leaves import as a separate review step. Its environment JSON lets the importer reject captures if the source has changed since the run. Keep the catalog frozen while the runner is active.
 
+Use a uniquely named simulator dedicated to Atlas captures. Another project's test runner can take over a shared default simulator between readiness checks and screenshots. The harness checks that Atlas remains in the foreground, but every image still needs visual review before import. Do not interrupt another app to reclaim a shared device.
+
 Simulator builds use ad-hoc signing (`CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=-`). No development certificate is needed. Keep signing enabled when installing manually: an unsigned build can display an App Intent widget's configuration editor while failing to render its timeline.
 
 You can also export attachments from an Xcode test run with `xcresulttool`:

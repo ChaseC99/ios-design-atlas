@@ -73,7 +73,9 @@ struct SheetDetentsDemo: View {
                             Label(stop, systemImage: "mappin.circle").font(.headline)
                         }
                     }
-                    Button("Done") { isPresented = false }
+                    if !isCapturing {
+                        Button("Done") { isPresented = false }
+                    }
                 }.padding(28).frame(maxWidth: .infinity, alignment: .leading)
             }
             .presentationDetents([lowerDetent, .large], selection: $selected)

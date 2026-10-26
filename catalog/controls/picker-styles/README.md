@@ -25,6 +25,7 @@ captureVariants:
     label: "Menu · open"
     code: ".pickerStyle(.menu)"
     action: "tap"
+    actionLabel: "Relaxed"
     readyLabel: "Brisk"
   - id: "wheel"
     label: "Wheel"
