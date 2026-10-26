@@ -64,6 +64,12 @@ default. light appearance; Large text; en_US.
 Styles, sizes, and shapes. light appearance; Large text; en_US.
 
 ![Native button styles on iPhone 18 Pro, iOS 27.0](captures/ios-27-0-iphone-18-pro-specimen-1792987818.951.png)
+
+### iPhone 16 Pro · iOS 18.5
+
+Styles, sizes, and shapes. light appearance; Large text; en_US.
+
+![Native button styles on iPhone 16 Pro, iOS 18.5](captures/ios-18-5-iphone-16-pro-specimen-1792989096.383.png)
 <!-- captures:end -->
 
 ## Full example

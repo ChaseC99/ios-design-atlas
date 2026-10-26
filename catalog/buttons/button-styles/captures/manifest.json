@@ -61,6 +61,23 @@
       "label": "Styles, sizes, and shapes",
       "framing": "screen",
       "sourceSHA256": "166e5b98adee9715909e7c9edb97315655f4377b22da0eb2fef9dbfd838e6ec4"
+    },
+    {
+      "file": "ios-18-5-iphone-16-pro-specimen-1792989096.383.png",
+      "device": "iPhone 16 Pro",
+      "os": "18.5",
+      "osBuild": "22F77",
+      "sdk": "iOS 27.1",
+      "xcode": "Xcode 27.1; Build version 27A9275",
+      "appearance": "light",
+      "textSize": "Large",
+      "locale": "en_US",
+      "state": "Styles, sizes, and shapes",
+      "capturedAt": "2026-10-26T04:31:36.383Z",
+      "variant": "specimen",
+      "label": "Styles, sizes, and shapes",
+      "framing": "screen",
+      "sourceSHA256": "166e5b98adee9715909e7c9edb97315655f4377b22da0eb2fef9dbfd838e6ec4"
     }
   ]
 }

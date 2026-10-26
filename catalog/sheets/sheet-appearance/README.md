@@ -71,6 +71,12 @@ default. light appearance; Large text; en_US.
 default. light appearance; Large text; en_US.
 
 ![Sheet appearance on iPhone 16 Pro, iOS 18.5](captures/ios-18-5-iphone-16-pro-default-1792766721.548.png)
+
+### iPhone 16 Pro · iOS 18.5
+
+System background. light appearance; Large text; en_US.
+
+![Sheet appearance on iPhone 16 Pro, iOS 18.5](captures/ios-18-5-iphone-16-pro-system-1792989104.842.png)
 <!-- captures:end -->
 
 ## Full example

@@ -67,6 +67,12 @@ default. light appearance; Large text; en_US.
 default. light appearance; Large text; en_US.
 
 ![Sheet detents on iPhone 16 Pro, iOS 18.5](captures/ios-18-5-iphone-16-pro-default-1792766756.367.png)
+
+### iPhone 16 Pro · iOS 18.5
+
+Medium. light appearance; Large text; en_US.
+
+![Sheet detents on iPhone 16 Pro, iOS 18.5](captures/ios-18-5-iphone-16-pro-medium-1792989111.048.png)
 <!-- captures:end -->
 
 ## Full example

@@ -44,6 +44,24 @@
       "capturedAt": "2026-10-23T14:45:56.367Z",
       "framing": "screen",
       "sourceSHA256": "db6b1016edc7c82aebd1151396fdc0e19e2d5f0d65805431ce09426b7363b4c3"
+    },
+    {
+      "file": "ios-18-5-iphone-16-pro-medium-1792989111.048.png",
+      "device": "iPhone 16 Pro",
+      "os": "18.5",
+      "osBuild": "22F77",
+      "sdk": "iOS 27.1",
+      "xcode": "Xcode 27.1; Build version 27A9275",
+      "appearance": "light",
+      "textSize": "Large",
+      "locale": "en_US",
+      "state": "Medium",
+      "capturedAt": "2026-10-26T04:31:51.048Z",
+      "variant": "medium",
+      "label": "Medium",
+      "code": ".presentationDetents([.medium, .large])",
+      "framing": "screen",
+      "sourceSHA256": "d256d45566578a42a7f4c63a87ff5675d38d10308f17616ca4964b2e6783531d"
     }
   ]
 }
