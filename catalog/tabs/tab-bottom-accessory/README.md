@@ -71,6 +71,24 @@ default. light appearance; Large text; en_US.
 default. light appearance; Large text; en_US.
 
 ![Tab bottom accessories on iPhone 18 Pro, iOS 27.0](captures/ios-27-0-iphone-18-pro-default-1792768736.936.png)
+
+### iPhone 17 Pro · iOS 26.5
+
+Expanded accessory. light appearance; Large text; en_US.
+
+![Tab bottom accessories on iPhone 17 Pro, iOS 26.5](captures/ios-26-5-iphone-17-pro-expanded-1792988175.021.png)
+
+### iPhone 17 Pro · iOS 26.5
+
+Expanded accessory. light appearance; Large text; en_US.
+
+![Tab bottom accessories on iPhone 17 Pro, iOS 26.5](captures/ios-26-5-iphone-17-pro-expanded-1792988498.792.png)
+
+### iPhone 17 Pro · iOS 26.5
+
+Inline accessory after scrolling. light appearance; Large text; en_US.
+
+![Tab bottom accessories on iPhone 17 Pro, iOS 26.5](captures/ios-26-5-iphone-17-pro-inline-1792988511.076.png)
 <!-- captures:end -->
 
 ## Full example

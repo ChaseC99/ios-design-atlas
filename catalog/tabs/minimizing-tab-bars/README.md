@@ -62,6 +62,18 @@ default. light appearance; Large text; en_US.
 default. light appearance; Large text; en_US.
 
 ![Minimizing tab bars on iPhone 17 Pro, iOS 26.5](captures/ios-26-5-iphone-17-pro-default-1792765982.412.png)
+
+### iPhone 17 Pro · iOS 26.5
+
+Before scrolling. light appearance; Large text; en_US.
+
+![Minimizing tab bars on iPhone 17 Pro, iOS 26.5](captures/ios-26-5-iphone-17-pro-expanded-1792988101.812.png)
+
+### iPhone 17 Pro · iOS 26.5
+
+After scrolling down. light appearance; Large text; en_US.
+
+![Minimizing tab bars on iPhone 17 Pro, iOS 26.5](captures/ios-26-5-iphone-17-pro-minimized-1792988115.234.png)
 <!-- captures:end -->
 
 ## Full example

@@ -29,6 +29,42 @@
       "capturedAt": "2026-10-23T14:33:02.412Z",
       "framing": "screen",
       "sourceSHA256": "d9798144c49b82fc5c4a534839d106cfb9eb1aab7e8e6cd6e2d5ae9ffd185342"
+    },
+    {
+      "file": "ios-26-5-iphone-17-pro-expanded-1792988101.812.png",
+      "device": "iPhone 17 Pro",
+      "os": "26.5",
+      "osBuild": "23F77",
+      "sdk": "iOS 27.1",
+      "xcode": "Xcode 27.1; Build version 27A9275",
+      "appearance": "light",
+      "textSize": "Large",
+      "locale": "en_US",
+      "state": "Before scrolling",
+      "capturedAt": "2026-10-26T04:15:01.812Z",
+      "variant": "expanded",
+      "label": "Before scrolling",
+      "code": ".tabBarMinimizeBehavior(.onScrollDown)",
+      "framing": "screen",
+      "sourceSHA256": "0f55ff02d080d731c40e267f7b4f373d7c2d6bf6f45b20ffe2388420eafc18c7"
+    },
+    {
+      "file": "ios-26-5-iphone-17-pro-minimized-1792988115.234.png",
+      "device": "iPhone 17 Pro",
+      "os": "26.5",
+      "osBuild": "23F77",
+      "sdk": "iOS 27.1",
+      "xcode": "Xcode 27.1; Build version 27A9275",
+      "appearance": "light",
+      "textSize": "Large",
+      "locale": "en_US",
+      "state": "After scrolling down",
+      "capturedAt": "2026-10-26T04:15:15.234Z",
+      "variant": "minimized",
+      "label": "After scrolling down",
+      "code": ".tabBarMinimizeBehavior(.onScrollDown)",
+      "framing": "screen",
+      "sourceSHA256": "0f55ff02d080d731c40e267f7b4f373d7c2d6bf6f45b20ffe2388420eafc18c7"
     }
   ]
 }

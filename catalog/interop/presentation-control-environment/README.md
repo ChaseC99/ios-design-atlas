@@ -70,6 +70,18 @@ default. light appearance; Large text; en_US.
 default. light appearance; Large text; en_US.
 
 ![Control environments in presentations on iPhone 18 Pro, iOS 27.0](captures/ios-27-0-iphone-18-pro-default-1792771915.432.png)
+
+### iPhone 17 Pro · iOS 26.5
+
+Popover · inherited defaults. light appearance; Large text; en_US.
+
+![Control environments in presentations on iPhone 17 Pro, iOS 26.5](captures/ios-26-5-iphone-17-pro-popover-defaults-1792988483.699.png)
+
+### iPhone 17 Pro · iOS 26.5
+
+Sheet · inherited defaults. light appearance; Large text; en_US.
+
+![Control environments in presentations on iPhone 17 Pro, iOS 26.5](captures/ios-26-5-iphone-17-pro-sheet-defaults-1792988492.056.png)
 <!-- captures:end -->
 
 ## Example notes

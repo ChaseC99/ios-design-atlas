@@ -64,6 +64,24 @@ default. light appearance; Large text; en_US.
 default. light appearance; Large text; en_US.
 
 ![List styles on iPhone 18 Pro, iOS 27.0](captures/ios-27-0-iphone-18-pro-default-1792768079.867.png)
+
+### iPhone 18 Pro · iOS 27.0
+
+Grouped. light appearance; Large text; en_US.
+
+![List styles on iPhone 18 Pro, iOS 27.0](captures/ios-27-0-iphone-18-pro-grouped-1792987828.105.png)
+
+### iPhone 18 Pro · iOS 27.0
+
+Inset grouped. light appearance; Large text; en_US.
+
+![List styles on iPhone 18 Pro, iOS 27.0](captures/ios-27-0-iphone-18-pro-inset-grouped-1792987837.082.png)
+
+### iPhone 18 Pro · iOS 27.0
+
+Plain. light appearance; Large text; en_US.
+
+![List styles on iPhone 18 Pro, iOS 27.0](captures/ios-27-0-iphone-18-pro-plain-1792987846.446.png)
 <!-- captures:end -->
 
 ## Full example

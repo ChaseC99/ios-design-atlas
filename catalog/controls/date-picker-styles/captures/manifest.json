@@ -44,6 +44,24 @@
       "capturedAt": "2026-10-23T15:02:12.268Z",
       "framing": "screen",
       "sourceSHA256": "de085a509f21fa985d2f8998f7622705f85352d551044b52d866c7b0a4b5afea"
+    },
+    {
+      "file": "ios-26-5-iphone-17-pro-graphical-date-1792988093.073.png",
+      "device": "iPhone 17 Pro",
+      "os": "26.5",
+      "osBuild": "23F77",
+      "sdk": "iOS 27.1",
+      "xcode": "Xcode 27.1; Build version 27A9275",
+      "appearance": "light",
+      "textSize": "Large",
+      "locale": "en_US",
+      "state": "Graphical · date",
+      "capturedAt": "2026-10-26T04:14:53.073Z",
+      "variant": "graphical-date",
+      "label": "Graphical · date",
+      "code": ".datePickerStyle(.graphical)",
+      "framing": "screen",
+      "sourceSHA256": "69e2fb99e9b6b252bfb4004782efed8bb27396c8b6be0cb7695410f9952b8368"
     }
   ]
 }

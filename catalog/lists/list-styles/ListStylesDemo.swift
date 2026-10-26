@@ -15,7 +15,10 @@ struct ListStylesDemo: View {
             if !isCapturing {
                 Picker("Style", selection: $style) {
                     Text("Plain").tag(0); Text("Grouped").tag(1); Text("Inset").tag(2)
-                }.pickerStyle(.segmented).padding().background(.bar)
+                }
+                .pickerStyle(.segmented)
+                .padding()
+                .background(.bar, ignoresSafeAreaEdges: [])
             }
         }
         .navigationTitle("Collections")

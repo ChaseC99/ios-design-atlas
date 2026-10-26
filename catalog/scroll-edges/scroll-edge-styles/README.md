@@ -59,6 +59,54 @@ default. light appearance; Large text; en_US.
 default. light appearance; Large text; en_US.
 
 ![Scroll edge styles on iPhone 18 Pro, iOS 27.0](captures/ios-27-0-iphone-18-pro-default-1792768446.903.png)
+
+### iPhone 18 Pro · iOS 27.0
+
+Automatic. dark appearance; Large text; en_US.
+
+![Scroll edge styles on iPhone 18 Pro, iOS 27.0](captures/ios-27-0-iphone-18-pro-automatic-dark-1792987856.349.png)
+
+### iPhone 18 Pro · iOS 27.0
+
+Automatic. light appearance; Large text; en_US.
+
+![Scroll edge styles on iPhone 18 Pro, iOS 27.0](captures/ios-27-0-iphone-18-pro-automatic-light-1792987865.68.png)
+
+### iPhone 18 Pro · iOS 27.0
+
+Hard. dark appearance; Large text; en_US.
+
+![Scroll edge styles on iPhone 18 Pro, iOS 27.0](captures/ios-27-0-iphone-18-pro-hard-dark-1792987875.163.png)
+
+### iPhone 18 Pro · iOS 27.0
+
+Hard. light appearance; Large text; en_US.
+
+![Scroll edge styles on iPhone 18 Pro, iOS 27.0](captures/ios-27-0-iphone-18-pro-hard-light-1792987884.424.png)
+
+### iPhone 18 Pro · iOS 27.0
+
+Soft. dark appearance; Large text; en_US.
+
+![Scroll edge styles on iPhone 18 Pro, iOS 27.0](captures/ios-27-0-iphone-18-pro-soft-dark-1792987893.579.png)
+
+### iPhone 18 Pro · iOS 27.0
+
+Soft. light appearance; Large text; en_US.
+
+![Scroll edge styles on iPhone 18 Pro, iOS 27.0](captures/ios-27-0-iphone-18-pro-soft-light-1792987903.575.png)
+
+### iPhone 17 Pro · iOS 26.5
+
+Automatic. dark appearance; Large text; en_US.
+
+![Scroll edge styles on iPhone 17 Pro, iOS 26.5](captures/ios-26-5-iphone-17-pro-automatic-dark-1792988161.946.png)
+
+### iPhone 17 Pro · iOS 26.5
+
+Automatic. light appearance; Large text; en_US.
+
+![Scroll edge styles on iPhone 17 Pro, iOS 26.5](captures/ios-26-5-iphone-17-pro-automatic-light-1792988168.295.png)
 <!-- captures:end -->
 
 ## Full example

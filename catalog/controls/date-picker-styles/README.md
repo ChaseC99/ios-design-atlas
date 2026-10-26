@@ -71,6 +71,12 @@ default. light appearance; Large text; en_US.
 default. light appearance; Large text; en_US.
 
 ![Date and time pickers on iPhone 18 Pro, iOS 27.0](captures/ios-27-0-iphone-18-pro-default-1792767732.268.png)
+
+### iPhone 17 Pro · iOS 26.5
+
+Graphical · date. light appearance; Large text; en_US.
+
+![Date and time pickers on iPhone 17 Pro, iOS 26.5](captures/ios-26-5-iphone-17-pro-graphical-date-1792988093.073.png)
 <!-- captures:end -->
 
 ## Full example

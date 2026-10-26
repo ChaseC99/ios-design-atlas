@@ -44,6 +44,23 @@
       "capturedAt": "2026-10-23T15:00:15.911Z",
       "framing": "screen",
       "sourceSHA256": "6432a2a7fc837a9b4eaa9a27c1ae6f067f2a4e176b2685ebf53eb69a819e1b08"
+    },
+    {
+      "file": "ios-27-0-iphone-18-pro-specimen-1792987818.951.png",
+      "device": "iPhone 18 Pro",
+      "os": "27.0",
+      "osBuild": "24A434",
+      "sdk": "iOS 27.1",
+      "xcode": "Xcode 27.1; Build version 27A9275",
+      "appearance": "light",
+      "textSize": "Large",
+      "locale": "en_US",
+      "state": "Styles, sizes, and shapes",
+      "capturedAt": "2026-10-26T04:10:18.951Z",
+      "variant": "specimen",
+      "label": "Styles, sizes, and shapes",
+      "framing": "screen",
+      "sourceSHA256": "166e5b98adee9715909e7c9edb97315655f4377b22da0eb2fef9dbfd838e6ec4"
     }
   ]
 }
