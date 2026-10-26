@@ -25,6 +25,7 @@ const catalog = defineCollection({
       devices: z.array(z.enum(['iphone', 'ipad'])).optional(),
       action: z.enum(['tap', 'longPress']).optional(), readyLabel: z.string().optional(),
       keyboard: z.boolean().optional(), scroll: z.boolean().optional(),
+      manual: z.boolean().optional(), manualReason: z.string().optional(),
     })).optional(),
     captureManual: z.boolean().optional(), captureManualReason: z.string().optional(), captureStoreKit: z.boolean().optional(),
     captureAction: z.enum(['tap', 'longPress']).optional(), captureReadyLabel: z.string().optional(), captureKeyboard: z.boolean().optional(), captureScroll: z.boolean().optional(),

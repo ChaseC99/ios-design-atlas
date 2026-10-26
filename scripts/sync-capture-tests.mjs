@@ -58,12 +58,15 @@ final class CatalogCaptureTests: XCTestCase {
         if ["alert-actions", "alert-text-fields"].contains(id) {
             XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 10), "Missing native alert")
         } else if let readyLabel {
-            XCTAssertTrue(app.buttons[readyLabel].waitForExistence(timeout: 12), "Missing system action")
+            let presentedElement = app.descendants(matching: .any)
+                .matching(NSPredicate(format: "label == %@ OR identifier == %@", readyLabel, readyLabel)).firstMatch
+            XCTAssertTrue(presentedElement.waitForExistence(timeout: 12), "Missing native presentation element")
         } else {
             XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "capture-ready").firstMatch.waitForExistence(timeout: 12), "Capture content did not appear for \\(id)")
         }
         if scroll {
-            let scrollView = app.scrollViews.firstMatch
+            let scrollView = app.scrollViews.firstMatch.exists ? app.scrollViews.firstMatch
+                : app.collectionViews.firstMatch.exists ? app.collectionViews.firstMatch : app.tables.firstMatch
             XCTAssertTrue(scrollView.waitForExistence(timeout: 5), "Missing scroll view")
             scrollView.swipeUp()
         }
@@ -92,6 +95,9 @@ ${catalog.map(entry => {
   const [major, minor = 0] = entry.demoMinIOS.split('.').map(Number);
   if (entry.captureVariants?.length && !entry.captureManual) {
     return entry.captureVariants.map(variant => {
+      if (variant.manual) return `    func testCapture_${entry.id.replaceAll('-', '_')}__${variant.id.replaceAll('-', '_')}() throws {
+        throw XCTSkip(${quote(variant.manualReason ?? 'Requires a reviewed native interaction')})
+    }`;
       const versions = variant.versions ?? [27];
       const deviceCheck = variant.devices?.length === 1 ? ` && UIDevice.current.userInterfaceIdiom ${variant.devices[0] === 'ipad' ? '==' : '!='} .pad` : '';
       return `    func testCapture_${entry.id.replaceAll('-', '_')}__${variant.id.replaceAll('-', '_')}() throws {

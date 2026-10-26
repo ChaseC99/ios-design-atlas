@@ -46,12 +46,15 @@ final class CatalogCaptureTests: XCTestCase {
         if ["alert-actions", "alert-text-fields"].contains(id) {
             XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 10), "Missing native alert")
         } else if let readyLabel {
-            XCTAssertTrue(app.buttons[readyLabel].waitForExistence(timeout: 12), "Missing system action")
+            let presentedElement = app.descendants(matching: .any)
+                .matching(NSPredicate(format: "label == %@ OR identifier == %@", readyLabel, readyLabel)).firstMatch
+            XCTAssertTrue(presentedElement.waitForExistence(timeout: 12), "Missing native presentation element")
         } else {
             XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "capture-ready").firstMatch.waitForExistence(timeout: 12), "Capture content did not appear for \(id)")
         }
         if scroll {
-            let scrollView = app.scrollViews.firstMatch
+            let scrollView = app.scrollViews.firstMatch.exists ? app.scrollViews.firstMatch
+                : app.collectionViews.firstMatch.exists ? app.collectionViews.firstMatch : app.tables.firstMatch
             XCTAssertTrue(scrollView.waitForExistence(timeout: 5), "Missing scroll view")
             scrollView.swipeUp()
         }
@@ -1321,8 +1324,11 @@ final class CatalogCaptureTests: XCTestCase {
     }
 
     func testCapture_system_photo_selection__ordered_multiple() throws {
-        try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion), "Comparison scenario not requested for this device and runtime")
-        try capture("system-photo-selection", minimumMajor: 18, minimumMinor: 0, action: "tap", readyLabel: "Cancel", keyboard: false, scroll: false, storeKit: false, variant: "ordered-multiple", appearance: "light", textSize: "large")
+        throw XCTSkip("Select the three local fixtures in the native picker before recording numbered selection badges.")
+    }
+
+    func testCapture_system_photo_selection__selected_result() throws {
+        throw XCTSkip("Confirm a real native PhotosPicker selection and wait for all three fixture images to load.")
     }
 
     func testCapture_artwork_gallery_transition() throws {

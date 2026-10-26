@@ -17,7 +17,8 @@ tags: ["photos", "selection", "loading"]
 featuredOS: [27]
 captureVariants:
   - {"id": "single", "label": "Choose one photo", "code": "PhotosPicker(selection: $single, matching: .images)", "action": "tap", "readyLabel": "Cancel"}
-  - {"id": "ordered-multiple", "label": "Choose several · ordered", "code": "PhotosPicker(selection: $multiple, maxSelectionCount: 6, selectionBehavior: .ordered, matching: .images)", "action": "tap", "readyLabel": "Cancel"}
+  - {"id": "ordered-multiple", "manual": true, "manualReason": "Select the three local fixtures in the native picker before recording numbered selection badges.", "label": "Choose several · ordered", "code": "PhotosPicker(selection: $multiple, maxSelectionCount: 6, selectionBehavior: .ordered, matching: .images)", "action": "tap", "readyLabel": "Cancel"}
+  - {"id": "selected-result", "label": "Loaded selection", "code": "try await item.loadTransferable(type: Data.self)", "manual": true, "manualReason": "Confirm a real native PhotosPicker selection and wait for all three fixture images to load."}
 ---
 
 # System photo selection
@@ -73,6 +74,18 @@ default. light appearance; Large text; en_US.
 default. light appearance; Large text; en_US.
 
 ![System photo selection on iPhone 18 Pro, iOS 27.0](captures/ios-27-0-iphone-18-pro-default-1792772253.436.png)
+
+### iPhone 18 Pro · iOS 27.0
+
+Native ordered PhotosPicker with three original local artworks selected: harbor first, forest second, mountains third; before confirming Done.. light appearance; large text; en_US.
+
+![System photo selection on iPhone 18 Pro, iOS 27.0](captures/ios-27-0-iphone-18-pro-system-1792988653603.png)
+
+### iPhone 18 Pro · iOS 27.0
+
+Three original local artwork images successfully loaded from native PhotosPicker in selection order: harbor, forest, mountains; visible status is 3 images selected.. light appearance; large text; en_US.
+
+![System photo selection on iPhone 18 Pro, iOS 27.0](captures/ios-27-0-iphone-18-pro-system-1792988733880.png)
 <!-- captures:end -->
 
 ## Full example

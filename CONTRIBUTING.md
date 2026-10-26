@@ -131,6 +131,10 @@ The standalone view reads `ProcessInfo.processInfo.environment["ATLAS_VARIANT"]`
 
 The runner freezes variant labels, modifiers, appearance, and text size alongside source hashes in its environment metadata. The importer preserves those descriptions in the capture manifest. Review pixels before import, including native popups and offscreen content. `featuredOS` is an editorial choice after visual review, never automatic proof that versions behave identically. The gallery preserves excluded and earlier captures under “Other captures.”
 
+For a variant that requires a reviewed native interaction, set `manual: true` and `manualReason`. Its generated test skips that scenario. Record the actual surface with `capture-system-surface.mjs --variant <variant-id> --appearance light --text-size large` so the capture keeps the same setting label and modifier as automatic variants. Declare the effective app settings after checking them, including local overrides; these flags do not change the app. For example, select real photo fixtures before recording an ordered picker or its loaded result.
+
+Run `node scripts/comparison-status.mjs` to see which declared comparisons still need captures from the current source. Use `--json` for the exact missing variant, runtime, and device combinations. Older images remain useful historical evidence but do not complete a current-source comparison.
+
 Optional `captureFocus: {x: 0, y: 0, width: 1, height: 0.28}` uses normalized image bounds for a close-up. It changes website framing only; clicking opens the original complete PNG. Use matching bounds across a comparison and retain enough context to identify the native surface.
 
 ### Motion recordings

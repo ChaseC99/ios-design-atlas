@@ -44,6 +44,46 @@
       "capturedAt": "2026-10-23T16:17:33.436Z",
       "framing": "screen",
       "sourceSHA256": "089438dfb8fdaf23dad46f6982dafe88918330327450d3ea6639b38d2600daf4"
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "os": "27.0",
+      "osBuild": "24A434",
+      "sdk": "iOS 27.1",
+      "xcode": "Xcode 27.1; Build version 27A9275",
+      "appearance": "light",
+      "textSize": "large",
+      "locale": "en_US",
+      "state": "Native ordered PhotosPicker with three original local artworks selected: harbor first, forest second, mountains third; before confirming Done.",
+      "capturedAt": "2026-10-26T04:24:13.603Z",
+      "framing": "system",
+      "variant": "ordered-multiple",
+      "label": "Choose several · ordered",
+      "code": "PhotosPicker(selection: $multiple, maxSelectionCount: 6, selectionBehavior: .ordered, matching: .images)",
+      "sourceApplication": "com.chase.Atlas",
+      "captureMethod": "simctl-system-surface",
+      "sourceSHA256": "26bc3a3e49bd055af7db31f89effaf4e0552003ef447a2912126fb340811d796",
+      "file": "ios-27-0-iphone-18-pro-system-1792988653603.png"
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "os": "27.0",
+      "osBuild": "24A434",
+      "sdk": "iOS 27.1",
+      "xcode": "Xcode 27.1; Build version 27A9275",
+      "appearance": "light",
+      "textSize": "large",
+      "locale": "en_US",
+      "state": "Three original local artwork images successfully loaded from native PhotosPicker in selection order: harbor, forest, mountains; visible status is 3 images selected.",
+      "capturedAt": "2026-10-26T04:25:33.880Z",
+      "framing": "system",
+      "variant": "selected-result",
+      "label": "Loaded selection",
+      "code": "try await item.loadTransferable(type: Data.self)",
+      "sourceApplication": "com.chase.Atlas",
+      "captureMethod": "simctl-system-surface",
+      "sourceSHA256": "26bc3a3e49bd055af7db31f89effaf4e0552003ef447a2912126fb340811d796",
+      "file": "ios-27-0-iphone-18-pro-system-1792988733880.png"
     }
   ]
 }

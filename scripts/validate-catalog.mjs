@@ -30,6 +30,7 @@ for (const entry of catalog) {
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(variant.id) || variantIDs.has(variant.id)) fail('invalid or duplicate capture variant ID');
     variantIDs.add(variant.id);
     if (!variant.label) fail(`missing variant label: ${variant.id}`);
+    if (variant.manual && !variant.manualReason) fail(`manual variant requires a reason: ${variant.id}`);
     if (variant.appearance && !['light', 'dark'].includes(variant.appearance)) fail('invalid variant appearance');
     if (variant.textSize && !['large', 'xxxLarge', 'accessibility3'].includes(variant.textSize)) fail('invalid variant text size');
     if (variant.devices?.some(device => !['iphone', 'ipad'].includes(device))) fail('invalid variant device');
