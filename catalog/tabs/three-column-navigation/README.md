@@ -14,6 +14,7 @@ ownsNavigation: true
 apis: ["NavigationSplitView", "navigationSplitViewColumnWidth", "navigationSplitViewStyle"]
 tags: ["three columns", "sidebar", "content", "detail"]
 featuredOS: [27]
+featuredDevices: [ipad]
 captureVariants:
   - {"id": "all-columns", "label": "Three columns", "code": "visibility = .all", "devices": ["ipad"]}
   - {"id": "double-column", "label": "Content and detail", "code": "visibility = .doubleColumn", "devices": ["ipad"]}
@@ -86,6 +87,24 @@ default. light appearance; Large text; en_US.
 Valid portrait adaptation showing content list and intentional empty detail. Sidebar is collapsed; does not establish three simultaneously visible columns.. light appearance; Large text; en_US.
 
 ![Three-column navigation on iPad Pro 11-inch (M5), iOS 27.0](captures/ios-27-0-ipad-pro-11-inch-m5-default-1792768623.634.png)
+
+### iPad Pro 11-inch (M5) · iOS 27.0
+
+Landscape iPad at 1210 by 834 points; Notes sidebar, Field notes content list and Quiet corners detail all visible together with the same note selected.. light appearance; large text; en_US.
+
+![Three-column navigation on iPad Pro 11-inch (M5), iOS 27.0](captures/ios-27-0-ipad-pro-11-inch-m5-system-1792989225871.png)
+
+### iPad Pro 11-inch (M5) · iOS 27.0
+
+Landscape iPad with Field notes content column and selected Quiet corners detail visible; the Notes sidebar is hidden. light appearance; large text; en_US.
+
+![Three-column navigation on iPad Pro 11-inch (M5), iOS 27.0](captures/ios-27-0-ipad-pro-11-inch-m5-system-1792989368434.png)
+
+### iPad Pro 11-inch (M5) · iOS 27.0
+
+Landscape iPad displaying only the selected Quiet corners detail; both Notes sidebar and Field notes content column are hidden. light appearance; large text; en_US.
+
+![Three-column navigation on iPad Pro 11-inch (M5), iOS 27.0](captures/ios-27-0-ipad-pro-11-inch-m5-system-1792989401735.png)
 <!-- captures:end -->
 
 ## Full example

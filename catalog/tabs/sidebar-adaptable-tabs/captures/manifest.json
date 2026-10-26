@@ -77,6 +77,48 @@
       "environmentNotes": "Portrait iPad simulator; adaptive containers may collapse or overlay columns. No hardware input was simulated.",
       "framing": "screen",
       "sourceSHA256": "e67df16599033be824b2fd65667377ba7d671d4b2c7fe16e72f224a3a216ffca"
+    },
+    {
+      "device": "iPad Pro 11-inch (M5)",
+      "os": "27.0",
+      "osBuild": "24A434",
+      "sdk": "iOS 27.1",
+      "xcode": "Xcode 27.1; Build version 27A9275",
+      "appearance": "light",
+      "textSize": "large",
+      "environmentNotes": "Effective app settings explicitly declared for this capture: light appearance; large text.",
+      "locale": "en_US",
+      "state": "Landscape iPad with Library selected in the floating top tab bar; Favorites and Collections remain visible alongside Library content",
+      "capturedAt": "2026-10-26T04:37:14.890Z",
+      "framing": "system",
+      "variant": "top-tabs",
+      "label": "Top tab bar",
+      "code": ".defaultAdaptableTabBarPlacement(.tabBar)",
+      "sourceApplication": "com.chase.Atlas",
+      "captureMethod": "simctl-system-surface",
+      "sourceSHA256": "7d1b77785155adcf76675327a4a24a6661319b03ce883a58c98ecb86a454d02f",
+      "file": "ios-27-0-ipad-pro-11-inch-m5-system-1792989434890.png"
+    },
+    {
+      "device": "iPad Pro 11-inch (M5)",
+      "os": "27.0",
+      "osBuild": "24A434",
+      "sdk": "iOS 27.1",
+      "xcode": "Xcode 27.1; Build version 27A9275",
+      "appearance": "light",
+      "textSize": "large",
+      "environmentNotes": "Effective app settings explicitly declared for this capture: light appearance; large text.",
+      "locale": "en_US",
+      "state": "Landscape iPad with Library selected in the sidebar; Favorites and expanded Collections containing Travel, Ideas, and Recipes are visible beside Library content",
+      "capturedAt": "2026-10-26T04:37:51.987Z",
+      "framing": "system",
+      "variant": "sidebar",
+      "label": "Sidebar",
+      "code": ".defaultAdaptableTabBarPlacement(.sidebar)",
+      "sourceApplication": "com.chase.Atlas",
+      "captureMethod": "simctl-system-surface",
+      "sourceSHA256": "7d1b77785155adcf76675327a4a24a6661319b03ce883a58c98ecb86a454d02f",
+      "file": "ios-27-0-ipad-pro-11-inch-m5-system-1792989471987.png"
     }
   ]
 }

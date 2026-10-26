@@ -14,6 +14,7 @@ ownsNavigation: true
 apis: ["sidebarAdaptable", "TabSection", "tabViewCustomization"]
 tags: ["iPad", "customization", "sidebar", "sections"]
 featuredOS: [27]
+featuredDevices: [ipad]
 captureVariants:
   - {"id": "top-tabs", "label": "Top tab bar", "code": ".defaultAdaptableTabBarPlacement(.tabBar)", "devices": ["ipad"]}
   - {"id": "sidebar", "label": "Sidebar", "code": ".defaultAdaptableTabBarPlacement(.sidebar)", "devices": ["ipad"]}
@@ -82,6 +83,18 @@ default. light appearance; Large text; en_US.
 Valid top-tab presentation in portrait; the sidebar is not opened, so this does not establish sidebar appearance/customization.. light appearance; Large text; en_US.
 
 ![Tabs that become a sidebar on iPad Pro 11-inch (M5), iOS 27.0](captures/ios-27-0-ipad-pro-11-inch-m5-default-1792768614.22.png)
+
+### iPad Pro 11-inch (M5) · iOS 27.0
+
+Landscape iPad with Library selected in the floating top tab bar; Favorites and Collections remain visible alongside Library content. light appearance; large text; en_US.
+
+![Tabs that become a sidebar on iPad Pro 11-inch (M5), iOS 27.0](captures/ios-27-0-ipad-pro-11-inch-m5-system-1792989434890.png)
+
+### iPad Pro 11-inch (M5) · iOS 27.0
+
+Landscape iPad with Library selected in the sidebar; Favorites and expanded Collections containing Travel, Ideas, and Recipes are visible beside Library content. light appearance; large text; en_US.
+
+![Tabs that become a sidebar on iPad Pro 11-inch (M5), iOS 27.0](captures/ios-27-0-ipad-pro-11-inch-m5-system-1792989471987.png)
 <!-- captures:end -->
 
 ## Full example

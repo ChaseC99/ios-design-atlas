@@ -30,3 +30,17 @@ test('removed variant definitions go to the archive', () => {
  const all=[capture('removed','27.0',{variant:'old'}),capture('current','27.0',{variant:'new'})];
  assert.deepEqual(selectCaptures(all,[27],['new']).featured.map(c=>c.file),['current']);
 });
+
+test('explicit iPad curation archives legacy phone captures without discarding evidence', () => {
+ const all=[capture('phone-default','27.0'),capture('ipad-default','27.0',{device:'iPad Pro'}),capture('ipad-enabled','27.0',{device:'iPad Pro',variant:'enabled'}),capture('ipad-disabled','27.0',{device:'iPad Pro',variant:'disabled'})];
+ const result=selectCaptures(all,[27],['enabled','disabled'],['ipad']);
+ assert.deepEqual(result.featured.map(c=>c.file),['ipad-enabled','ipad-disabled']);
+ assert.deepEqual(result.archived.map(c=>c.file),['phone-default','ipad-default']);
+ assert.equal(result.featured.length+result.archived.length,all.length);
+});
+test('explicit device selection never falls back to an unrelated phone', () => {
+ const phoneOnly=[capture('phone','27.0')];
+ assert.deepEqual(selectCaptures(phoneOnly,[27],[],['ipad']),{featured:[],archived:phoneOnly});
+ const mixed=[...phoneOnly,capture('older-ipad','18.5',{device:'iPad Pro'})];
+ assert.deepEqual(selectCaptures(mixed,[27],[],['ipad']).featured.map(c=>c.file),['older-ipad']);
+});

@@ -3,10 +3,14 @@ export interface SelectableCapture {
   file: string; os: string; device: string; capturedAt: string;
   state?: string; label?: string; variant?: string; appearance: string; textSize: string; locale: string;
 }
-export function selectCaptures<T extends SelectableCapture>(captures: T[], featuredOS?: number[], variantOrder: string[] = []) {
-  if (!featuredOS && !variantOrder.length) return { featured: captures, archived: [] as T[] };
-  const preferred = captures.filter(c => !featuredOS || featuredOS.includes(Number(c.os.split('.')[0])));
-  const available = preferred.length ? preferred : captures;
+export function selectCaptures<T extends SelectableCapture>(captures: T[], featuredOS?: number[], variantOrder: string[] = [], featuredDevices?: ('iphone' | 'ipad')[]) {
+  if (!featuredOS && !variantOrder.length && !featuredDevices) return { featured: captures, archived: [] as T[] };
+  const eligible = featuredDevices ? captures.filter(c => featuredDevices.some(device =>
+    device === 'ipad' ? c.device.startsWith('iPad') : c.device.startsWith('iPhone')
+  )) : captures;
+  const preferred = eligible.filter(c => !featuredOS || featuredOS.includes(Number(c.os.split('.')[0])));
+  // Runtime fallback stays within the explicitly requested device families.
+  const available = preferred.length ? preferred : eligible;
   const deviceKey = (c: T) => `${c.os}:${c.device}`;
   const withVariants = new Set(available.filter(c => c.variant).map(deviceKey));
   const newest = new Map<string, T>();

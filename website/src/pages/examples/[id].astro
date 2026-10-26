@@ -11,6 +11,7 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { featured: captures, archived, recordings, source, description, descriptionHTML, snippet, catalogPath } = await details(entry);
 const appearanceGroups = [...new Set(captures.map(c => c.appearance))].map(appearance => ({ appearance, captures: captures.filter(c => c.appearance === appearance) }));
+const comparesOSVersions = new Set(captures.map(capture => capture.os)).size > 1;
 const sourceURL = `${github}/blob/main/${catalogPath}/${entry.data.swiftFile}`;
 ---
 <Layout title={entry.data.title} description={description} active={entry.id}>
@@ -37,7 +38,7 @@ const sourceURL = `${github}/blob/main/${catalogPath}/${entry.data.swiftFile}`;
         {captures.length ? appearanceGroups.map(group => <div class="appearance-group">
           {appearanceGroups.length > 1 && <h2>{group.appearance === 'dark' ? 'Dark' : 'Light'}</h2>}
           <div class:list={['capture-gallery', {'detail-comparison': entry.data.captureFocus && entry.data.captureFocus.height < 0.4}]}>{group.captures.map(capture =>
-            <CaptureFigure capture={capture} title={entry.data.title} focus={entry.data.captureFocus} />
+            <CaptureFigure capture={capture} title={entry.data.title} focus={entry.data.captureFocus} showOSLabel={comparesOSVersions} naturalSize={entry.data.featuredDevices?.includes('ipad') && capture.device.startsWith('iPad')} />
           )}</div>
         </div>) : <p class="pending-notice">Capture coming soon.</p>}
         {archived.length > 0 && <details class="capture-archive"><summary>Other captures ({archived.length})</summary><div class="capture-gallery">{archived.map(capture => <CaptureFigure capture={capture} title={entry.data.title} />)}</div></details>}

@@ -15,6 +15,7 @@ const catalog = defineCollection({
     captureState: z.string().optional(), captureEnvironmentNotes: z.string().optional(),
     recordingVariants: z.array(z.object({id:z.string(), label:z.string(), durationSeconds:z.number(), code:z.string().optional(), versions:z.array(z.number()).optional()})).optional(),
     featuredOS: z.array(z.number()).optional(),
+    featuredDevices: z.array(z.enum(['iphone', 'ipad'])).nonempty().optional(),
     comparisonNote: z.string().optional(),
     captureFocus: z.object({ x: z.number(), y: z.number(), width: z.number(), height: z.number() }).optional(),
     captureVariants: z.array(z.object({

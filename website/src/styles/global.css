@@ -69,10 +69,23 @@
 .entry-summary a { text-decoration: underline; text-underline-offset: 3px; }
 
 /* A setting is the subject; runtime details stay secondary. Original pixels remain linked. */
-.capture-setting{padding:0 0 12px;min-height:42px}.capture-setting h3{font-size:15px;letter-spacing:-.2px;margin:0 0 6px}.capture-setting code{font-size:11px;line-height:1.6;overflow-wrap:anywhere;color:var(--muted)}.capture-environment{font-size:11px;color:var(--muted);margin-top:7px}.capture-figure.focused-capture .capture-image-link{position:relative;overflow:hidden;display:block;padding:0;border-radius:10px;background:var(--paper)}.capture-figure.focused-capture .capture-image-link img{position:absolute;height:auto;border-radius:0;margin:0}.comparison-note{font-size:13px;line-height:1.7;color:var(--muted);margin-bottom:20px;max-width:70ch}.capture-archive{margin-top:28px;border-top:1px solid var(--line);padding-top:18px}.capture-archive>summary{font-size:12px;color:var(--muted);cursor:pointer}.capture-archive>.capture-gallery{margin-top:20px}.capture-archive .capture-image-link img{max-height:450px;width:auto;margin:auto}.capture-gallery{align-items:start}
+.capture-setting{padding:0 0 12px;min-height:42px}.capture-os-label{display:block;margin-bottom:8px;color:var(--muted);font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}.capture-setting h3{font-size:15px;letter-spacing:-.2px;margin:0 0 6px}.capture-setting code{font-size:11px;line-height:1.6;overflow-wrap:anywhere;color:var(--muted)}.capture-environment{font-size:11px;color:var(--muted);margin-top:7px}.capture-figure.focused-capture .capture-image-link{position:relative;overflow:hidden;display:block;padding:0;border-radius:10px;background:var(--paper)}.capture-figure.focused-capture .capture-image-link img{position:absolute;height:auto;border-radius:0;margin:0}.comparison-note{font-size:13px;line-height:1.7;color:var(--muted);margin-bottom:20px;max-width:70ch}.capture-archive{margin-top:28px;border-top:1px solid var(--line);padding-top:18px}.capture-archive>summary{font-size:12px;color:var(--muted);cursor:pointer}.capture-archive>.capture-gallery{margin-top:20px}.capture-archive .capture-image-link img{max-height:450px;width:auto;margin:auto}.capture-gallery{align-items:start}
 
 .capture-figure.focused-capture .capture-image-link{height:auto;min-height:0}.capture-figure.focused-capture .capture-image-link img{max-height:none;object-fit:initial}
 
 .recording-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px;margin:0 0 32px}.recording-figure{margin:0;min-width:0}.recording-figure video{display:block;width:100%;max-height:630px;background:#eceee6;border-radius:12px}.recording-figure figcaption{margin-top:12px}.recording-figure details{font-size:11px;color:var(--muted);margin-top:12px}.recording-figure dl{overflow-wrap:anywhere}.recording-figure dd{margin:0 0 10px}
 
 .appearance-group+.appearance-group{margin-top:32px}.appearance-group>h2{font-size:18px;margin-bottom:18px;letter-spacing:-.4px}.capture-gallery.detail-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.entry-minimal .detail-comparison>.capture-figure{max-width:none}@media(max-width:700px){.capture-gallery.detail-comparison{grid-template-columns:1fr}}
+
+/* Wide iPad comparisons retain their native proportions; archived captures keep their existing frames. */
+.entry-minimal .capture-figure.wide-capture{flex-basis:100%;max-width:none}.entry-minimal .wide-capture>.capture-image-link{height:auto;min-height:0;padding:0}.entry-minimal .wide-capture .capture-image-link img{width:100%;height:auto;max-height:none;object-fit:contain}
+
+/* Share each featured row's setting, image, and caption tracks so wrapped code cannot stagger screenshots. */
+.entry-minimal .appearance-group>.capture-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));column-gap:24px;row-gap:0}
+.entry-minimal .appearance-group>.capture-gallery>.capture-figure{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0;align-self:stretch}
+.entry-minimal .appearance-group>.capture-gallery>.capture-figure>.capture-setting{grid-row:1}
+.entry-minimal .appearance-group>.capture-gallery>.capture-figure>.capture-image-link{grid-row:2;align-self:start}
+.entry-minimal .appearance-group>.capture-gallery>.capture-figure>figcaption{grid-row:3;padding-bottom:24px}
+.entry-minimal .appearance-group>.capture-gallery>.wide-capture{grid-column:1/-1}
+.entry-minimal .appearance-group>.capture-gallery.detail-comparison{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:700px){.entry-minimal .appearance-group>.capture-gallery.detail-comparison{grid-template-columns:1fr}}

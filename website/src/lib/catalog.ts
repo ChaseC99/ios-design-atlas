@@ -41,7 +41,7 @@ export async function details(entry: CollectionEntry<'catalog'>) {
     .find(part => part && !/^(#|```|<!--)/.test(part)) ?? entry.data.summary;
   const snippet = body.match(/^```swift\s*\n([\s\S]*?)^```/m)?.[1].trim();
   const descriptionHTML = (await (await markdown).render(description)).code;
-  const { featured, archived } = selectCaptures(captures, entry.data.featuredOS, entry.data.captureVariants?.map(v => v.id));
+  const { featured, archived } = selectCaptures(captures, entry.data.featuredOS, entry.data.captureVariants?.map(v => v.id), entry.data.featuredDevices);
   return { captures, featured, archived, recordings, source, description: description.replace(/`([^`]+)`/g, '$1'), descriptionHTML, snippet, catalogPath: directory.replace('../../../', '') };
 }
 export function collections(entries: CollectionEntry<'catalog'>[]) {

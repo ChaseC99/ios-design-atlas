@@ -15,6 +15,7 @@ captureStyle: "screen"
 apis: ["backgroundExtensionEffect", "NavigationSplitView"]
 tags: ["sidebar", "hero", "immersive"]
 featuredOS: [27]
+featuredDevices: [ipad]
 captureVariants:
   - {"id": "enabled", "label": "Background extension \u00b7 enabled", "code": ".backgroundExtensionEffect(isEnabled: true)", "devices": ["ipad"]}
   - {"id": "disabled", "label": "Background extension \u00b7 disabled", "code": ".backgroundExtensionEffect(isEnabled: false)", "devices": ["ipad"]}
@@ -70,6 +71,18 @@ default. light appearance; Large text; en_US.
 Original artwork visibly extends behind the sidebar. This is the first inspected regular-width evidence for the sidebar background extension.. light appearance; Large text; en_US.
 
 ![Background extension on iPad Pro 11-inch (M5), iOS 27.0](captures/ios-27-0-ipad-pro-11-inch-m5-default-1792768495.346.png)
+
+### iPad Pro 11-inch (M5) · iOS 27.0
+
+Landscape iPad; Coast selected; colored hero visibly extends as a blurred reflection beneath the Places sidebar.. light appearance; large text; en_US.
+
+![Background extension on iPad Pro 11-inch (M5), iOS 27.0](captures/ios-27-0-ipad-pro-11-inch-m5-system-1792989125497.png)
+
+### iPad Pro 11-inch (M5) · iOS 27.0
+
+Landscape iPad; Coast selected; background extension disabled and Places sidebar remains neutral instead of reflecting the colored hero.. light appearance; large text; en_US.
+
+![Background extension on iPad Pro 11-inch (M5), iOS 27.0](captures/ios-27-0-ipad-pro-11-inch-m5-system-1792989166933.png)
 <!-- captures:end -->
 
 ## Full example

@@ -3,20 +3,26 @@ import { Image } from 'astro:assets';
 import type { Capture } from '../lib/catalog';
 interface Props {
   capture: Capture; title: string;
+  showOSLabel?: boolean;
+  naturalSize?: boolean;
   focus?: { x: number; y: number; width: number; height: number };
 }
-const { capture, title, focus } = Astro.props;
+const { capture, title, focus, showOSLabel = false, naturalSize = false } = Astro.props;
 const image = capture.image;
+const wide = naturalSize && !focus && image && image.width > image.height;
 const ratio = focus && image ? (image.width * focus.width) / (image.height * focus.height) : undefined;
 const position = focus ? `width:${100 / focus.width}%;max-width:none;left:${-100 * focus.x / focus.width}%;top:${-100 * focus.y / focus.height}%;` : undefined;
 ---
-<figure class:list={['capture-figure', { isolated: capture.framing === 'isolated', 'focused-capture': !!focus }]}>
-  {(capture.label || capture.code) && <div class="capture-setting">{capture.label && <h3>{capture.label}</h3>}{capture.code && <code>{capture.code}</code>}</div>}
+<figure class:list={['capture-figure', { isolated: capture.framing === 'isolated', 'focused-capture': !!focus, 'wide-capture': wide }]}>
+  {(capture.label || capture.code || showOSLabel) && <div class="capture-setting">
+    {showOSLabel && <span class="capture-os-label">iOS {capture.os}</span>}
+    {capture.label && <h3>{capture.label}</h3>}{capture.code && <code>{capture.code}</code>}
+  </div>}
   <a class="capture-image-link" style={ratio ? `aspect-ratio:${ratio}` : undefined} href={image?.src} target="_blank" aria-label={`Open full capture: ${capture.label ?? title}, ${capture.device}, iOS ${capture.os}`}>
     {image && <Image src={image} alt={`${capture.label ? `${capture.label}: ` : ''}${title} on ${capture.device}, iOS ${capture.os}`} width={1200} format="png" style={position} />}
   </a>
   <figcaption>
-    <div class="capture-caption"><strong>iOS {capture.os}</strong><span>{capture.device}</span></div>
+    <div class="capture-caption">{!showOSLabel && <strong>iOS {capture.os}</strong>}<span>{capture.device}</span></div>
     {capture.variant && <p class="capture-environment">{capture.appearance === 'dark' ? 'Dark' : 'Light'}{capture.textSize !== 'large' && capture.textSize !== 'Large' ? ` · ${capture.textSize === 'accessibility3' ? 'Accessibility 3' : capture.textSize === 'xxxLarge' ? 'XXXL' : capture.textSize}` : ''}</p>}
     <details><summary>Details</summary><dl><dt>State</dt><dd>{capture.state}</dd>{capture.environmentNotes && <><dt>Environment overrides</dt><dd>{capture.environmentNotes}</dd></>}{capture.simulatorName && <><dt>Simulator name</dt><dd>{capture.simulatorName}</dd></>}{capture.sourceApplication && <><dt>Application</dt><dd>{capture.sourceApplication}</dd></>}<dt>OS build</dt><dd>{capture.osBuild}</dd><dt>Build SDK</dt><dd>{capture.sdk}</dd><dt>Xcode</dt><dd>{capture.xcode}</dd><dt>Appearance</dt><dd>{capture.appearance}</dd><dt>Text size</dt><dd>{capture.textSize}</dd><dt>Locale</dt><dd>{capture.locale}</dd><dt>Recorded</dt><dd>{capture.capturedAt.slice(0, 10)}</dd><dt>Source SHA-256</dt><dd class="hash">{capture.sourceSHA256}</dd></dl></details>
   </figcaption>
