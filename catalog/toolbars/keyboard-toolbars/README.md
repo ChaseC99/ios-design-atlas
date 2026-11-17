@@ -12,6 +12,7 @@ view: "KeyboardToolbarsDemo"
 captureNavigation: true
 ownsNavigation: false
 captureStyle: "screen"
+captureKeyboard: true
 apis: ["ToolbarItemPlacement.keyboard", "FocusState"]
 tags: ["keyboard", "next", "previous", "focus"]
 ---
@@ -61,6 +62,18 @@ default. light appearance; Large text; en_US.
 default. light appearance; Large text; en_US.
 
 ![Keyboard toolbars on iPhone 18 Pro, iOS 27.0](captures/ios-27-0-iphone-18-pro-default-1792767989.307.png)
+
+### iPhone 18 Pro · iOS 27.0
+
+default. light appearance; Large text; en_US.
+
+![Keyboard toolbars on iPhone 18 Pro, iOS 27.0](captures/ios-27-0-atlas-comparison-studio-27-default-1794859471.42.png)
+
+### iPhone Duo · iOS 27.1
+
+default. light appearance; Large text; en_US.
+
+![Keyboard toolbars on iPhone Duo, iOS 27.1](captures/ios-27-1-atlas-iphone-duo-default-1794865201.475.png)
 <!-- captures:end -->
 
 ## Full example

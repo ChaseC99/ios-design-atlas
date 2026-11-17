@@ -16,6 +16,23 @@
       "environmentNotes": "Duo simulator in its initial closed posture. The hinge example reported 0 degrees; no pose change was simulated.",
       "framing": "screen",
       "sourceSHA256": "bad859ad6446f53cb26b556f09ca40912579cd14851703dbea5e48c299b5c14c"
+    },
+    {
+      "file": "ios-27-1-atlas-iphone-duo-default-1794865353.613.png",
+      "device": "iPhone Duo",
+      "os": "27.1",
+      "osBuild": "24A94425",
+      "simulatorName": "Atlas iPhone Duo",
+      "sdk": "iOS 27.2",
+      "xcode": "Xcode 27.2; Build version 27B52",
+      "appearance": "light",
+      "textSize": "Large",
+      "locale": "en_US",
+      "state": "default",
+      "capturedAt": "2026-11-16T21:42:33.613Z",
+      "framing": "screen",
+      "displayMask": "simulator-black",
+      "sourceSHA256": "bad859ad6446f53cb26b556f09ca40912579cd14851703dbea5e48c299b5c14c"
     }
   ]
 }

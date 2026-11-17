@@ -46,7 +46,8 @@ struct ContentView: View {
             }
             .preferredColorScheme(ProcessInfo.processInfo.environment["ATLAS_APPEARANCE"] == "dark" ? .dark : .light)
             .dynamicTypeSize(captureTextSize)
-            .statusBarHidden()
+            // The Duo's clock and indicators run down the edge beside its camera.
+            .statusBarHidden(ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] != "iPhone19,4")
         } else if let standaloneID {
             VStack(spacing: 0) {
                 HStack {

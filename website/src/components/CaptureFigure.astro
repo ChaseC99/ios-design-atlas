@@ -7,13 +7,15 @@ interface Props {
   naturalSize?: boolean;
   focus?: { x: number; y: number; width: number; height: number };
 }
-const { capture, title, focus, showOSLabel = false, naturalSize = false } = Astro.props;
+const { capture, title, focus: requestedFocus, showOSLabel = false, naturalSize = false } = Astro.props;
 const image = capture.image;
+const isDuo = capture.device === 'iPhone Duo';
+const focus = isDuo ? undefined : requestedFocus;
 const wide = naturalSize && !focus && image && image.width > image.height;
 const ratio = focus && image ? (image.width * focus.width) / (image.height * focus.height) : undefined;
 const position = focus ? `width:${100 / focus.width}%;max-width:none;left:${-100 * focus.x / focus.width}%;top:${-100 * focus.y / focus.height}%;` : undefined;
 ---
-<figure class:list={['capture-figure', { isolated: capture.framing === 'isolated', 'focused-capture': !!focus, 'wide-capture': wide }]}>
+<figure id={`capture-${capture.file}`} class:list={['capture-figure', { 'duo-capture': isDuo, isolated: !isDuo && capture.framing === 'isolated', 'focused-capture': !!focus, 'wide-capture': wide }]}>
   {(capture.label || capture.code || showOSLabel) && <div class="capture-setting">
     {showOSLabel && <span class="capture-os-label">iOS {capture.os}</span>}
     {capture.label && <h3>{capture.label}</h3>}{capture.code && <code>{capture.code}</code>}

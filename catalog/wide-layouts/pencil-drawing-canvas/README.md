@@ -63,12 +63,6 @@ default. light appearance; Large text; en_US.
 
 ![A native drawing canvas on iPhone 17 Pro, iOS 26.5](captures/ios-26-5-iphone-17-pro-default-1792766125.946.png)
 
-### iPhone Duo · iOS 27.1
-
-default. light appearance; Large text; en_US.
-
-![A native drawing canvas on iPhone Duo, iOS 27.1](captures/ios-27-1-atlas-iphone-duo-default-1792767876.276.png)
-
 ### iPad Pro 11-inch (M5) · iOS 27.0
 
 Original seeded drawing and editing controls visible. Does not establish actual Pencil pressure or drawing behavior.. light appearance; Large text; en_US.
@@ -80,6 +74,12 @@ Original seeded drawing and editing controls visible. Does not establish actual 
 default. light appearance; Large text; en_US.
 
 ![A native drawing canvas on iPhone 18 Pro, iOS 27.0](captures/ios-27-0-iphone-18-pro-default-1792768266.35.png)
+
+### iPhone Duo · iOS 27.1
+
+default. light appearance; Large text; en_US.
+
+![A native drawing canvas on iPhone Duo, iOS 27.1](captures/ios-27-1-atlas-iphone-duo-default-1794865305.391.png)
 <!-- captures:end -->
 
 ## Full example

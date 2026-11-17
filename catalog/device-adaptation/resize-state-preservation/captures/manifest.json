@@ -61,6 +61,23 @@
       "capturedAt": "2026-10-23T15:12:56.677Z",
       "framing": "screen",
       "sourceSHA256": "d4efe006f67e0dea18cb9e421ba3f95c13aa67ad2d529dc14835b16a7ee3f290"
+    },
+    {
+      "file": "ios-27-1-atlas-iphone-duo-default-1794865365.702.png",
+      "device": "iPhone Duo",
+      "os": "27.1",
+      "osBuild": "24A94425",
+      "simulatorName": "Atlas iPhone Duo",
+      "sdk": "iOS 27.2",
+      "xcode": "Xcode 27.2; Build version 27B52",
+      "appearance": "light",
+      "textSize": "Large",
+      "locale": "en_US",
+      "state": "default",
+      "capturedAt": "2026-11-16T21:42:45.702Z",
+      "framing": "screen",
+      "displayMask": "simulator-black",
+      "sourceSHA256": "d4efe006f67e0dea18cb9e421ba3f95c13aa67ad2d529dc14835b16a7ee3f290"
     }
   ]
 }

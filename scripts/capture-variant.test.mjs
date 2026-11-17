@@ -7,6 +7,8 @@ import {
   validateVariantCapture,
 } from './capture-system-surface.mjs';
 
+import { publishableCapture } from '../website/src/lib/capture-display.mjs';
+
 const variant = {
   id: 'selected-result', label: 'Loaded selection', code: 'loadTransferable()',
   versions: [27], devices: ['iphone'], appearance: 'light', textSize: 'large',
@@ -96,4 +98,15 @@ test('equivalent aliases do not produce a false override warning', () => {
 test('preserves legacy system capture behavior when no variant or override is declared', () => {
   assert.deepEqual(effectiveEnvironment({}, 'dark', 'ExtraLarge'), { appearance: 'dark', textSize: 'ExtraLarge' });
   assert.doesNotThrow(() => validateVariantCapture(entry, { state: 'Native system surface', label: 'Custom legacy label' }));
+});
+
+test('Duo evidence must come from a Duo and include the native display mask for publication', () => {
+  const forDuo = { captureVariants: [{ ...variant, devices: ['duo'] }] };
+  assert.throws(() => validateVariantCapture(forDuo, capture), /device/);
+  const duo = { ...capture, device: 'iPhone Duo' };
+  assert.doesNotThrow(() => validateVariantCapture(forDuo, duo));
+  assert.equal(publishableCapture(duo), false);
+  assert.equal(publishableCapture({ ...duo, displayMask: 'simulator-black' }), true);
+  assert.equal(publishableCapture({ ...duo, displayMask: 'simulator-alpha' }), true);
+  assert.equal(publishableCapture(capture), true);
 });

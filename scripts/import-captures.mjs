@@ -1,9 +1,10 @@
+import { publishableCapture } from '../website/src/lib/capture-display.mjs';
 import { readFile, writeFile, copyFile, access } from 'node:fs/promises';
 import { constants } from 'node:fs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
-import { entries } from './catalog.mjs';
+import { entries, isRGBAPNG } from './catalog.mjs';
 
 const { values } = parseArgs({ options: {
   export: { type: 'string' }, metadata: { type: 'string' }, entries: { type: 'string' }, help: { type: 'boolean' },
@@ -37,6 +38,10 @@ for (const id of selected) if (!catalog.some(entry => entry.id === id)) throw ne
 const environment = JSON.parse(await readFile(values.metadata, 'utf8'));
 for (const field of ['device', 'os', 'osBuild', 'sdk', 'xcode', 'appearance', 'textSize', 'locale']) {
   if (typeof environment[field] !== 'string' || !environment[field].trim()) throw new Error(`Missing metadata: ${field}`);
+}
+const isDuo = (environment.deviceModel ?? environment.device) === 'iPhone Duo';
+if (isDuo && !['simulator-alpha', 'simulator-black'].includes(environment.displayMask)) {
+  throw new Error('Use the native masked Duo capture runner before importing a new Duo screenshot.');
 }
 const manifest = JSON.parse(await readFile(path.join(values.export, 'manifest.json'), 'utf8'));
 const attachments = manifest.flatMap(test => test.attachments);
@@ -73,14 +78,20 @@ for (const entry of catalog.filter(entry => selected.has(entry.id))) {
       ...(variant ? { variant: variant.id, label: variant.label, ...(variant.code ? { code: variant.code } : {}) } : {}),
       ...([environment.environmentNotes, entry.captureEnvironmentNotes].some(Boolean) ? { environmentNotes: [environment.environmentNotes, entry.captureEnvironmentNotes].filter(Boolean).join(' ') } : {}),
       framing: environment.framing ?? entry.captureStyle ?? 'screen',
+      ...(environment.displayMask ? { displayMask: environment.displayMask } : {}),
       sourceSHA256,
     };
     const existing = captures.find(item => item.file === file);
     if (existing) {
-      if (JSON.stringify(existing) !== JSON.stringify(capture) || digest(await readFile(destination)) !== digest(png)) {
+      const original = isDuo && existing.displayMask === 'simulator-black'
+        ? path.join(entry.directory, 'captures', 'originals', file) : destination;
+      if (JSON.stringify(existing) !== JSON.stringify(capture) || digest(await readFile(original)) !== digest(png)) {
         throw new Error(`Refusing to overwrite a different capture: ${destination}`);
       }
       continue;
+    }
+    if (isDuo && (environment.displayMask !== 'simulator-alpha' || !isRGBAPNG(png))) {
+      throw new Error('New Duo screenshots require the native transparent display mask. Run the current capture runner.');
     }
     try {
       await access(destination);
@@ -89,7 +100,7 @@ for (const entry of catalog.filter(entry => selected.has(entry.id))) {
     captures.push(capture);
     plan.push({ sourcePath, destination });
   }
-  const images = captures.map(capture => `### ${capture.device} · iOS ${capture.os}\n\n${capture.state}. ${capture.appearance} appearance; ${capture.textSize} text; ${capture.locale}.\n\n![${entry.title} on ${capture.device}, iOS ${capture.os}](captures/${capture.file})`).join('\n\n');
+  const images = captures.filter(publishableCapture).map(capture => `### ${capture.device} · iOS ${capture.os}\n\n${capture.state}. ${capture.appearance} appearance; ${capture.textSize} text; ${capture.locale}.\n\n![${entry.title} on ${capture.device}, iOS ${capture.os}](captures/${capture.file})`).join('\n\n');
   if (!/<!-- captures:start -->[\s\S]*?<!-- captures:end -->/.test(entry.markdown)) throw new Error(`Missing capture markers: ${entry.id}`);
   plan.push({ entry, captures, markdown: entry.markdown.replace(/<!-- captures:start -->[\s\S]*?<!-- captures:end -->/, `<!-- captures:start -->\n${images}\n<!-- captures:end -->`) });
 }

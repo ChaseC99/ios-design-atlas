@@ -55,12 +55,6 @@ default. light appearance; Large text; en_US.
 
 ![A grid that uses the window on iPhone 17 Pro, iOS 26.5](captures/ios-26-5-iphone-17-pro-default-1792765302.722.png)
 
-### iPhone Duo · iOS 27.1
-
-default. light appearance; Large text; en_US.
-
-![A grid that uses the window on iPhone Duo, iOS 27.1](captures/ios-27-1-atlas-iphone-duo-default-1792767836.268.png)
-
 ### iPad Pro 11-inch (M5) · iOS 27.0
 
 Four-column artwork grid fits with readable labels; demonstrates this portrait width only.. light appearance; Large text; en_US.
@@ -72,6 +66,12 @@ Four-column artwork grid fits with readable labels; demonstrates this portrait w
 default. light appearance; Large text; en_US.
 
 ![A grid that uses the window on iPhone 18 Pro, iOS 27.0](captures/ios-27-0-iphone-18-pro-default-1792767538.621.png)
+
+### iPhone Duo · iOS 27.1
+
+default. light appearance; Large text; en_US.
+
+![A grid that uses the window on iPhone Duo, iOS 27.1](captures/ios-27-1-atlas-iphone-duo-default-1794865069.95.png)
 <!-- captures:end -->
 
 ## Full example

@@ -17,6 +17,7 @@ tags: ["sidebar", "hero", "immersive"]
 featuredOS: [27]
 featuredDevices: [ipad]
 captureVariants:
+  - {id: duo-closed, label: "Closed iPhone Duo", devices: [duo], versions: [27]}
   - {"id": "enabled", "label": "Background extension \u00b7 enabled", "code": ".backgroundExtensionEffect(isEnabled: true)", "devices": ["ipad"]}
   - {"id": "disabled", "label": "Background extension \u00b7 disabled", "code": ".backgroundExtensionEffect(isEnabled: false)", "devices": ["ipad"]}
 ---
@@ -60,12 +61,6 @@ default. light appearance; Large text; en_US.
 
 ![Background extension on iPhone 17 Pro, iOS 26.5](captures/ios-26-5-iphone-17-pro-default-1792765353.98.png)
 
-### iPhone Duo · iOS 27.1
-
-default. light appearance; Large text; en_US.
-
-![Background extension on iPhone Duo, iOS 27.1](captures/ios-27-1-atlas-iphone-duo-default-1792767847.883.png)
-
 ### iPad Pro 11-inch (M5) · iOS 27.0
 
 Original artwork visibly extends behind the sidebar. This is the first inspected regular-width evidence for the sidebar background extension.. light appearance; Large text; en_US.
@@ -83,6 +78,12 @@ Landscape iPad; Coast selected; colored hero visibly extends as a blurred reflec
 Landscape iPad; Coast selected; background extension disabled and Places sidebar remains neutral instead of reflecting the colored hero.. light appearance; large text; en_US.
 
 ![Background extension on iPad Pro 11-inch (M5), iOS 27.0](captures/ios-27-0-ipad-pro-11-inch-m5-system-1792989166933.png)
+
+### iPhone Duo · iOS 27.1
+
+Closed iPhone Duo. light appearance; Large text; en_US.
+
+![Background extension on iPhone Duo, iOS 27.1](captures/ios-27-1-atlas-iphone-duo-duo-closed-1794865790.084.png)
 <!-- captures:end -->
 
 ## Full example

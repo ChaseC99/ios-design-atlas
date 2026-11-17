@@ -13,12 +13,12 @@ captureNavigation: true
 ownsNavigation: false
 captureStyle: "screen"
 apis: ["matchedGeometryEffect", "Namespace", "Picker"]
-tags: ["custom", "Sarun", "segmented control"]
+tags: ["custom", "segmented control"]
 ---
 
 # A sliding selection indicator
 
-An original selection indicator inspired by Sarun’s [A first look at matchedGeometryEffect](https://sarunw.com/posts/a-first-look-at-matchedgeometryeffect/) (1 July 2020). Use a native segmented `Picker` when standard styling fits; this sample customizes the geometry and keeps button accessibility.
+A shared geometry namespace animates the selection capsule between custom segments. Use a native segmented `Picker` when standard styling fits; this sample customizes the geometry and keeps button accessibility.
 
 ## SwiftUI
 

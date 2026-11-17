@@ -1,7 +1,12 @@
 ---
 id: "text-spacing-baselines"
 title: "Spacing and baselines"
-summary: "Align mixed type sizes and give prose room to breathe."
+summary: "Give the same three lines of type 0 or 12 extra points between baselines."
+oneChange: true
+captureVariants:
+  - {"id": "normal", "label": "No extra space", "code": ".lineSpacing(0)", "versions": [18, 26, 27]}
+  - {"id": "loose", "label": "12 pt extra space", "code": ".lineSpacing(12)", "versions": [18, 26, 27]}
+captureFocus: {"x": 0.19, "y": 0.15, "width": 0.66, "height": 0.16}
 category: "Typography"
 family: "Layout"
 order: 1505
@@ -18,27 +23,29 @@ tags: ["baseline", "leading", "letter spacing"]
 
 # Spacing and baselines
 
-Baseline alignment keeps mixed text sizes on a common line, while tracking, kerning, and line spacing control the rhythm of text.
+Compare the three lines of the same 24-point serif text. Adding 12 points of line spacing opens each of the two gaps. The letterforms stay the same size; the mint background shows how much taller the text becomes.
 
 ## SwiftUI
 
 ```swift
 import SwiftUI
 
-struct SharedBaseline: View {
+struct HerbNote: View {
+    let gap: CGFloat // Try 0, then 12.
     var body: some View {
-        VStack(alignment: .leading, spacing: 24) {
-            Text("FIELD NOTES").font(.caption).tracking(2)
-            HStack(alignment: .firstTextBaseline) {
-                Text("24").font(.system(size: 64, weight: .light))
-                Text("moments").font(.title3)
-            }
-            Text("Leave a little space between one thought and the next.")
-                .lineSpacing(6)
-        }.padding()
+        Text("After the rain,\nthe garden smells\nlike rosemary.")
+            .font(.system(size: 24, design: .serif))
+            .lineSpacing(gap)
+            .background(.teal.opacity(0.12))
     }
 }
 ```
+
+## Usage guide
+
+### Why does one line look too high?
+
+Compare [default and doubled line height on the same label](../label-line-height/README.md).
 
 ## Captures
 
@@ -60,6 +67,54 @@ default. light appearance; Large text; en_US.
 default. light appearance; Large text; en_US.
 
 ![Spacing and baselines on iPhone 18 Pro, iOS 27.0](captures/ios-27-0-iphone-18-pro-default-1792768770.898.png)
+
+### iPhone 18 Pro · iOS 27.0
+
+12 pt extra space. light appearance; Large text; en_US.
+
+![Spacing and baselines on iPhone 18 Pro, iOS 27.0](captures/ios-27-0-atlas-comparison-studio-27-loose-1794865410.579.png)
+
+### iPhone 18 Pro · iOS 27.0
+
+No extra space. light appearance; Large text; en_US.
+
+![Spacing and baselines on iPhone 18 Pro, iOS 27.0](captures/ios-27-0-atlas-comparison-studio-27-normal-1794865430.579.png)
+
+### iPhone Duo · iOS 27.1
+
+12 pt extra space. light appearance; Large text; en_US.
+
+![Spacing and baselines on iPhone Duo, iOS 27.1](captures/ios-27-1-atlas-iphone-duo-loose-1794865724.985.png)
+
+### iPhone Duo · iOS 27.1
+
+No extra space. light appearance; Large text; en_US.
+
+![Spacing and baselines on iPhone Duo, iOS 27.1](captures/ios-27-1-atlas-iphone-duo-normal-1794865735.725.png)
+
+### iPhone 17 Pro · iOS 26.5
+
+12 pt extra space. light appearance; Large text; en_US.
+
+![Spacing and baselines on iPhone 17 Pro, iOS 26.5](captures/ios-26-5-atlas-comparison-studio-26-loose-1794866068.911.png)
+
+### iPhone 17 Pro · iOS 26.5
+
+No extra space. light appearance; Large text; en_US.
+
+![Spacing and baselines on iPhone 17 Pro, iOS 26.5](captures/ios-26-5-atlas-comparison-studio-26-normal-1794866077.934.png)
+
+### iPhone 16 Pro · iOS 18.2
+
+12 pt extra space. light appearance; Large text; en_US.
+
+![Spacing and baselines on iPhone 16 Pro, iOS 18.2](captures/ios-18-2-atlas-swift-configurations-18-2-loose-1794866059.812.png)
+
+### iPhone 16 Pro · iOS 18.2
+
+No extra space. light appearance; Large text; en_US.
+
+![Spacing and baselines on iPhone 16 Pro, iOS 18.2](captures/ios-18-2-atlas-swift-configurations-18-2-normal-1794866093.215.png)
 <!-- captures:end -->
 
 ## Full example

@@ -13,22 +13,35 @@ const captureCount = items.reduce((total, item) => total + item.captures.length,
     <section class="intro">
       <p class="eyebrow"><span class="section-dot"></span> THE NATIVE INTERFACE, DOCUMENTED</p>
       <h1>Small details.<br /><span>Better interfaces.</span></h1>
-      <p class="intro-copy">Explore how iOS looks, moves, and adapts.<br class="desktop-break" /> Real SwiftUI examples, with the code and captures to match.</p>
+      <p class="intro-copy">See what changes when you add a modifier, move a button, or adjust a value.<br class="desktop-break" /> <a class="intro-examples-link" href="?collection=one-change#collection-title">Explore the one-change examples →</a></p>
       <div class="intro-stats"><span><strong>{entries.length.toString().padStart(2, '0')}</strong> runnable examples</span><span><strong>{captureCount.toString().padStart(2, '0')}</strong> simulator captures</span><span>SwiftUI · iOS 18+</span></div>
       <div class="intro-index" aria-hidden="true"><span>ATLAS / 001</span><div class="atlas-glyph">⊞</div><span>OPEN REFERENCE SERIES</span></div>
     </section>
     <section class="collection" aria-labelledby="collection-title">
       <div class="collection-header"><div><p class="eyebrow">THE COLLECTIONS</p><h2 id="collection-title">Explore the details.</h2></div></div>
-      <div class="filter-bar"><label class="collection-filter">Collection <select id="collection-filter"><option value="All">All examples</option>{categories.map(category => <option value={category}>{category}</option>)}</select></label><span id="result-count" aria-live="polite">{entries.length} examples</span></div>
+      <div class="filter-bar"><label class="collection-filter">Collection <select id="collection-filter"><option value="All">All examples</option><option value="one-change">One-change examples</option>{categories.map(category => <option value={category}>{category}</option>)}</select></label><span id="result-count" aria-live="polite">{entries.length} examples</span></div>
       <div class="example-grid" id="example-grid">
-        {items.map(({ entry, featured: captures }, index) => {
-          const hero = captures.at(-1);
-          return <article class="example-card" data-id={entry.id} data-category={entry.data.category} data-search={[entry.data.title, entry.data.summary, entry.data.category, ...entry.data.apis, ...entry.data.tags, entry.body].join(' ').toLowerCase()}>
-            <a href={`/examples/${entry.id}/`} class="card-link">
-              <div class:list={['card-preview', `tone-${(entry.data.order - 1) % 4}`, { 'isolated-capture': hero?.framing === 'isolated' }]}>
+        {items.map(({ entry, galleries, initialVersion }, index) => {
+          const release = galleries.find(group => group.version === initialVersion);
+          const gallery = release?.featured ?? [];
+          const clip = release?.recordings[0];
+          const first = gallery.find(c => c.variant && c.image);
+          const second = first && gallery.find(c => c.image && c.variant && c.variant !== first.variant && c.device === first.device && c.os === first.os && c.appearance === first.appearance);
+          const pair = !entry.data.compareVersions && first && second ? [first, second] : [];
+          const hero = pair[0] ?? gallery.at(-1) ?? (!clip && !release?.awaitingComparison ? release?.archived.at(-1) : undefined);
+          const focus = entry.data.captureFocus;
+          const closeup = pair.length && first?.device !== 'iPhone Duo' && focus && focus.height < 0.3 ? focus : undefined;
+          return <article class="example-card" data-id={entry.id} data-category={entry.data.category} data-one-change={entry.data.oneChange || undefined} data-search={[entry.data.title, entry.data.summary, entry.data.category, ...entry.data.apis, ...entry.data.tags, entry.body].join(' ').toLowerCase()}>
+            <a href={`${import.meta.env.BASE_URL}examples/${entry.id}/`} class="card-link">
+              <div class:list={['card-preview', `tone-${(entry.data.order - 1) % 4}`, { 'duo-preview': hero?.device === 'iPhone Duo', 'paired-preview': pair.length > 0, 'preview-closeups': closeup, 'isolated-capture': !pair.length && hero?.device !== 'iPhone Duo' && hero?.framing === 'isolated' }]}>
                 <span class="preview-index">{String(index + 1).padStart(2, '0')}</span>
-                {hero?.image ? <Image src={hero.image} alt={`${entry.data.title} on ${hero.device}, iOS ${hero.os}`} width={600} format="webp" class="capture-thumbnail" /> : <div class="capture-pending"><span aria-hidden="true">▧</span><span>Capture pending</span><small>Runnable in the example app</small></div>}
-                <span class="preview-platform">{hero ? `iOS ${hero.os}` : 'SwiftUI'}</span>
+                {pair.length ? pair.map(c => <figure style={closeup ? { '--crop-ratio': c.image!.width * closeup.width / (c.image!.height * closeup.height) } : undefined}>
+                  {closeup ? <span class="preview-crop" style={{ aspectRatio: c.image!.width * closeup.width / (c.image!.height * closeup.height) }}>
+                    <Image src={c.image!} alt={`${c.label} on ${c.device}, iOS ${c.os}`} width={600} format="webp" style={{width: `${100 / closeup.width}%`, left: `${-100 * closeup.x / closeup.width}%`, top: `${-100 * closeup.y / closeup.height}%`}} />
+                  </span> : <Image src={c.image!} alt={`${c.label} on ${c.device}, iOS ${c.os}`} width={360} format="webp" class="capture-thumbnail" />}
+                  <figcaption>{c.label}</figcaption>
+                </figure>) : hero?.image ? <Image src={hero.image} alt={`${entry.data.title} on ${hero.device}, iOS ${hero.os}`} width={600} format="webp" class="capture-thumbnail" /> : clip ? <video class="capture-thumbnail" muted playsinline preload="metadata" aria-label={clip.label} src={`${clip.url}#t=1`}></video> : <div class="capture-pending"><span aria-hidden="true">▧</span><span>Capture pending</span><small>Runnable in the example app</small></div>}
+                <span class="preview-platform">{hero || clip ? `iOS ${hero?.os ?? clip?.os}` : 'SwiftUI'}</span>
               </div>
               <div class="card-content"><div class="card-meta">{entry.data.family}<span aria-hidden="true">↗</span></div><h3>{entry.data.title}</h3><p>{entry.data.summary}</p><code>{entry.data.apis[0]}</code></div>
             </a>
@@ -58,7 +71,7 @@ const captureCount = items.reduce((total, item) => total + item.captures.length,
     // Pagefind serves full-document search in production; local matching also works in dev.
     if (query && import.meta.env.PROD) {
       try {
-        const moduleURL = '/pagefind/pagefind.js';
+        const moduleURL = `${import.meta.env.BASE_URL}pagefind/pagefind.js`;
         pagefindPromise ??= import(/* @vite-ignore */ moduleURL);
         const pagefind = await pagefindPromise;
         const result = await pagefind.search(query);
@@ -70,7 +83,8 @@ const captureCount = items.reduce((total, item) => total + item.captures.length,
     let count = 0;
     for (const card of cards) {
       const textMatch = words.every(word => card.dataset.search!.includes(word));
-      const visible = (filter.value === 'All' || card.dataset.category === filter.value) && (!query || textMatch || matches?.has(card.dataset.id!));
+      const inCollection = filter.value === 'All' || (filter.value === 'one-change' ? card.hasAttribute('data-one-change') : card.dataset.category === filter.value);
+      const visible = inCollection && (!query || textMatch || matches?.has(card.dataset.id!));
       card.hidden = !visible; if (visible) count++;
     }
     document.querySelector('#result-count')!.textContent = `${count} ${count === 1 ? 'example' : 'examples'}`;

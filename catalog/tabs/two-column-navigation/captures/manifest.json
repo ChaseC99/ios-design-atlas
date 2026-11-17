@@ -77,6 +77,23 @@
       "environmentNotes": "Portrait iPad simulator; adaptive containers may collapse or overlay columns. No hardware input was simulated.",
       "framing": "screen",
       "sourceSHA256": "5acbea1314434fd4034a5bc0001b0331e0fdecabadb333efba47c523ce45f023"
+    },
+    {
+      "file": "ios-27-1-atlas-iphone-duo-default-1794865562.934.png",
+      "device": "iPhone Duo",
+      "os": "27.1",
+      "osBuild": "24A94425",
+      "simulatorName": "Atlas iPhone Duo",
+      "sdk": "iOS 27.2",
+      "xcode": "Xcode 27.2; Build version 27B52",
+      "appearance": "light",
+      "textSize": "Large",
+      "locale": "en_US",
+      "state": "default",
+      "capturedAt": "2026-11-16T21:46:02.934Z",
+      "framing": "screen",
+      "displayMask": "simulator-black",
+      "sourceSHA256": "5acbea1314434fd4034a5bc0001b0331e0fdecabadb333efba47c523ce45f023"
     }
   ]
 }

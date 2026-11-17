@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { entries } from './catalog.mjs';
-import { normalizeAppearance, normalizeTextSize } from './capture-system-surface.mjs';
+import { matchesVariantDevice, normalizeAppearance, normalizeTextSize } from './capture-system-surface.mjs';
 
 const expected = [];
 for (const entry of await entries()) {
@@ -10,7 +10,7 @@ for (const entry of await entries()) {
   const sourceHash = createHash('sha256').update(await readFile(path.join(entry.directory, entry.swiftFile))).digest('hex');
   for (const variant of entry.captureVariants ?? []) {
     for (const os of variant.versions ?? [27]) for (const device of variant.devices ?? ['iphone']) {
-      const match = entry.captures.find(c => c.variant === variant.id && Number(c.os.split('.')[0]) === os && (device === 'ipad' ? c.device.includes('iPad') : c.device.includes('iPhone')) && c.sourceSHA256 === sourceHash && normalizeAppearance(c.appearance) === normalizeAppearance(variant.appearance ?? 'light') && normalizeTextSize(c.textSize) === normalizeTextSize(variant.textSize ?? 'large'));
+      const match = entry.captures.find(c => c.variant === variant.id && Number(c.os.split('.')[0]) === os && matchesVariantDevice(c.device, device) && c.sourceSHA256 === sourceHash && normalizeAppearance(c.appearance) === normalizeAppearance(variant.appearance ?? 'light') && normalizeTextSize(c.textSize) === normalizeTextSize(variant.textSize ?? 'large'));
       expected.push({ entry: entry.id, variant: variant.id, os, device, type: 'image', captured: !!match });
     }
   }

@@ -2,7 +2,7 @@ import SwiftUI
 
 struct ContentSymbolTransitionsDemo: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var count = 12
+    @State private var count = 19
     @State private var favorite = false
     @State private var bounces = 0
     @State private var previewReducedMotion = false
@@ -10,14 +10,23 @@ struct ContentSymbolTransitionsDemo: View {
     var body: some View {
         Form {
             Section("A changing number") {
-                HStack(alignment: .firstTextBaseline, spacing: 10) {
-                    Text(count, format: .number).font(.system(size: 52, weight: .semibold, design: .rounded)).monospacedDigit()
-                        .contentTransition(.numericText(value: Double(count)))
-                    Text("saved ideas").foregroundStyle(.secondary)
-                }.padding(.vertical, 12)
+                HStack(spacing: 32) {
+                    VStack(alignment: .leading) {
+                        Text("Default").font(.caption)
+                        Text(count, format: .number)
+                    }
+                    VStack(alignment: .leading) {
+                        Text("Numeric").font(.caption)
+                        Text(count, format: .number)
+                            .contentTransition(.numericText(value: Double(count)))
+                    }
+                }
+                .font(.system(size: 52, weight: .semibold, design: .rounded))
+                .monospacedDigit()
+                .padding(.vertical, 12)
                 HStack {
                     Button("Add one") { withAnimation(reducesMotion ? nil : .snappy) { count += 1 } }
-                    Button("Reset") { withAnimation(reducesMotion ? nil : .snappy) { count = 12 } }
+                    Button("Reset") { withAnimation(reducesMotion ? nil : .snappy) { count = 19 } }
                 }.buttonStyle(.bordered)
             }
             Section("A changing symbol") {
@@ -41,6 +50,13 @@ struct ContentSymbolTransitionsDemo: View {
         .navigationTitle("Text and symbol changes")
         .navigationBarTitleDisplayMode(.inline)
         .accessibilityIdentifier("capture-ready")
+        .task {
+            guard ProcessInfo.processInfo.environment["ATLAS_RECORDING"] == "1" else { return }
+            while !Task.isCancelled {
+                do { try await Task.sleep(for: .seconds(1.4)) } catch { return }
+                withAnimation(reducesMotion ? nil : .snappy) { count = count == 19 ? 20 : 19 }
+            }
+        }
     }
 
 }

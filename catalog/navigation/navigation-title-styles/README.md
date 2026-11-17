@@ -47,6 +47,12 @@ struct JournalTitles: View {
 }
 ```
 
+## Usage guide
+
+### What happens when the toolbar gets crowded?
+
+Compare [two and three buttons beside the same inline title](../inline-title-toolbar-space/README.md).
+
 ## Captures
 
 <!-- captures:start -->

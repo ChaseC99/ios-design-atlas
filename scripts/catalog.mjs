@@ -18,3 +18,9 @@ export async function entries() {
   }));
   return result.sort((a, b) => a.order - b.order);
 }
+
+// Simulator emits 8-bit RGBA PNGs when its transparent display mask is enabled.
+export function isRGBAPNG(bytes) {
+  return bytes.length >= 33 && bytes.subarray(0, 8).toString('hex') === '89504e470d0a1a0a'
+    && bytes.toString('ascii', 12, 16) === 'IHDR' && bytes[24] === 8 && bytes[25] === 6;
+}

@@ -9,6 +9,13 @@ struct NumbersDatesTimersDemo: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 32) {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Format 0.42").font(.headline)
+                    let locale = Locale(identifier: "en_US")
+                    LabeledContent(".number", value: 0.42.formatted(.number.locale(locale)))
+                    LabeledContent(".percent", value: 0.42.formatted(.percent.locale(locale)))
+                    Text("Locale · en_US").font(.caption).foregroundStyle(.secondary)
+                }
                 Text("THE LONG WAY HOME").font(.caption2).tracking(2).foregroundStyle(.secondary)
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
                     Text(distance, format: .number.precision(.fractionLength(1)))

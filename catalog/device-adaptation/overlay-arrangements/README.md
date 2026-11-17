@@ -50,7 +50,7 @@ struct AdaptiveOverlay: View {
 
 default. light appearance; Large text; en_US.
 
-![Native overlay arrangements on iPhone Duo, iOS 27.1](captures/ios-27-1-atlas-iphone-duo-default-1792765941.2.png)
+![Native overlay arrangements on iPhone Duo, iOS 27.1](captures/ios-27-1-atlas-iphone-duo-default-1794865290.406.png)
 <!-- captures:end -->
 
 ## Full example

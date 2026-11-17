@@ -16,6 +16,7 @@ tags: ["three columns", "sidebar", "content", "detail"]
 featuredOS: [27]
 featuredDevices: [ipad]
 captureVariants:
+  - {id: duo-closed, label: "Closed iPhone Duo", devices: [duo], versions: [27]}
   - {"id": "all-columns", "label": "Three columns", "code": "visibility = .all", "devices": ["ipad"]}
   - {"id": "double-column", "label": "Content and detail", "code": "visibility = .doubleColumn", "devices": ["ipad"]}
   - {"id": "detail-only", "label": "Detail only", "code": "visibility = .detailOnly", "devices": ["ipad"]}
@@ -76,12 +77,6 @@ default. light appearance; Large text; en_US.
 
 ![Three-column navigation on iPhone 17 Pro, iOS 26.5](captures/ios-26-5-iphone-17-pro-default-1792766644.29.png)
 
-### iPhone Duo · iOS 27.1
-
-default. light appearance; Large text; en_US.
-
-![Three-column navigation on iPhone Duo, iOS 27.1](captures/ios-27-1-atlas-iphone-duo-default-1792767940.843.png)
-
 ### iPad Pro 11-inch (M5) · iOS 27.0
 
 Valid portrait adaptation showing content list and intentional empty detail. Sidebar is collapsed; does not establish three simultaneously visible columns.. light appearance; Large text; en_US.
@@ -105,6 +100,12 @@ Landscape iPad with Field notes content column and selected Quiet corners detail
 Landscape iPad displaying only the selected Quiet corners detail; both Notes sidebar and Field notes content column are hidden. light appearance; large text; en_US.
 
 ![Three-column navigation on iPad Pro 11-inch (M5), iOS 27.0](captures/ios-27-0-ipad-pro-11-inch-m5-system-1792989401735.png)
+
+### iPhone Duo · iOS 27.1
+
+Closed iPhone Duo. light appearance; Large text; en_US.
+
+![Three-column navigation on iPhone Duo, iOS 27.1](captures/ios-27-1-atlas-iphone-duo-duo-closed-1794865819.098.png)
 <!-- captures:end -->
 
 ## Full example

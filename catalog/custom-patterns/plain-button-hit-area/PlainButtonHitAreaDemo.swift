@@ -1,8 +1,5 @@
 import SwiftUI
 
-// Concept inspiration: Sarun Wongpatcharapakorn, “SwiftUI Plain Button Style cannot tap on an Empty space” (2023-06-26).
-// https://sarunw.com/posts/swiftui-plain-button-style-cannot-tap/
-// Original catalog implementation; no article text or sample code is reproduced.
 struct PlainButtonHitAreaDemo: View {
     @State private var contentTaps = 0
     @State private var rectangleTaps = 0

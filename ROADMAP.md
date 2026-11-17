@@ -14,6 +14,39 @@ This checklist preserves the original scope. Bullets can be grouped into focused
 
 Capture provenance lives beside each example. A missing capture is displayed as pending, and unsupported OS versions are never represented by fabricated screenshots. Static captures document appearance; motion and gesture behavior need a real interaction check.
 
+## Focused Swift examples
+
+The catalog should connect a small Swift change to a visible, reproducible result. Develop each example from an interface question, with original implementation, content, and captures. [Atlas toolbar groups](catalog/toolbars/toolbar-groups/README.md#visual-examples) demonstrates this format with labeled configurations.
+
+### Example design
+
+Start with a question a developer can recognize before they know the API name. Keep the device, text, artwork, and state fixed. Change one expression, put its value next to the result, and tell the reader where to look. A spacer makes a gap, a line-height multiplier changes the bounds around a word, a transition makes the digits roll. Crop geometry closely enough to see it. Show motion with a recording the reader can replay.
+
+### Site review and implementation checklist
+
+The example pages expose named configurations so readers can see what changes without opening the full source. The following checklist records the implemented comparisons and site behavior:
+
+- [x] **Choose a runtime, then compare configurations.** The example page opens on one generation with its clips, stills, and archives together. Readers can switch among recorded generations or share a link such as `?ios=26`. The home page links directly to the one-change collection; its cards preview two named settings from the same device when available. [Scroll edge styles](catalog/scroll-edges/scroll-edge-styles/README.md), [runtime control baseline](catalog/interop/runtime-control-baseline/README.md), and [presentation environments](catalog/interop/presentation-control-environment/README.md) explicitly compare releases and keep them side by side.
+- [x] **How do I make the digits roll?** The same animated update takes two counters between 19 and 20; only the second gets `.numericText(value:)`. Use the recording to compare the glyphs during the transition. [Atlas counter](catalog/animation/content-and-symbol-transitions/README.md)
+- [x] **Why does a one-line label look too high?** Compare default and doubled line height for one- and two-line labels. Mint bounds and a baseline mark show where the additional height goes. [Atlas line height](catalog/typography/label-line-height/README.md)
+- [x] **What does a glass button style give me?** Compare two working Save buttons on identical artwork. A native recording shows each press on iOS 27. Look at the label color and the padding around the word with `.buttonStyle(.glass)` versus `.glassEffect()`. [Atlas glass buttons](catalog/buttons/glass-button-style-effect/README.md)
+- [x] **Can a card swipe outside a list?** A single card in a stack uses `.swipeActionsContainer()`. Swipe to reveal Archive, then restore the card after archiving. [Atlas standalone card](catalog/lists/standalone-swipe-actions/README.md)
+- [x] **Why did the navigation title move?** Toggle a third trailing action in the same navigation bar. Compare the alignment of “Notebook” on the selected device; the button count is an observation at that width, not a universal threshold. [Atlas inline title](catalog/navigation/inline-title-toolbar-space/README.md)
+- [x] **When do glass shapes join?** Three controls stay 12 points apart. Compare container spacing of 0 and 48 points and look at the gaps between the glass surfaces. [Atlas glass containers](catalog/materials/glass-containers/README.md)
+- [x] **Where did Done go?** Four iPhone Duo captures show Edit before and after tapping it, first with automatic placement and then with `.axisBehavior(.horizontalOnly)`. The checkmark stays beside the title only in the second pair. [Atlas Edit/Done](catalog/toolbars/edit-done-toolbar-axis/README.md)
+- [x] **How do I show 0.42 as 42%?** Keep the input and US English locale fixed, then change `.number` to `.percent`. The captured output sits beside a copyable recipe. [Atlas number formats](catalog/typography/numbers-dates-timers/README.md)
+
+### Comparisons within existing entries
+
+Each comparison identifies both the setting being changed and the content held fixed. These four entries make those constraints visible:
+
+| Existing example | Change to try | Where to look |
+| --- | --- | --- |
+| [Concentric shapes](catalog/visuals/concentric-shapes/README.md) | Change only the inner padding from 8 to 28 pt. | The outer curve stays fixed while the inner corner tightens. |
+| [Spacing and baselines](catalog/typography/text-spacing-baselines/README.md) | Give the same three lines of 24 pt type 0 or 12 pt of extra line spacing. | The two gaps grow; the glyphs keep their size. |
+| [Toolbar action roles](catalog/toolbars/toolbar-action-roles/README.md) | Leave Save in the confirmation slot and add a confirm button role. | Look at the treatment of the action before changing the form. |
+| [Content and indicator margins](catalog/scroll-edges/scroll-content-margins/README.md) | Compare a 0 pt scroll-content inset with 32 pt. On Duo, compare the 0 pt baseline with the system container guide. | The orange panel marks both edges. The status area and toolbar show which edge is occupied on Duo. |
+
 ## Original scope
 
 1. **Sheets and modal presentation**
@@ -606,7 +639,7 @@ Capture provenance lives beside each example. A missing capture is displayed as 
 
 34. **Community discoveries and custom interface patterns**
 
-   - Small discoveries from Sarun and other developers.
+   - Independently implemented studies of lesser-known interface behavior.
    - Lesser-known modifiers with visible effects.
    - Before-and-after examples showing a single modifier.
    - Native-looking custom bottom sheets.
@@ -623,7 +656,7 @@ Capture provenance lives beside each example. A missing capture is displayed as 
    - Shader-based effects and custom rendering.
    - Comparisons between a custom pattern and the closest system component.
 
-   Each discovery should retain its original source and attribution. [Sarun’s blog](https://sarunw.com/) is a useful ongoing source.
+   Develop original demonstrations with project-owned code, content, and captures. Link API references to Apple documentation and verify observations in the runnable example.
 
 35. **Version differences, interoperability, and regressions**
 

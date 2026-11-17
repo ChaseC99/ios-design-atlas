@@ -1,0 +1,60 @@
+{
+  "captures": [
+    {
+      "file": "ios-27-0-atlas-comparison-studio-27-closed-1794862271.778.png",
+      "device": "iPhone 18 Pro",
+      "os": "27.0",
+      "osBuild": "24A434",
+      "simulatorName": "Atlas Comparison Studio 27",
+      "sdk": "iOS 27.2",
+      "xcode": "Xcode 27.2; Build version 27B52",
+      "appearance": "light",
+      "textSize": "Large",
+      "locale": "en_US",
+      "state": "Card at rest",
+      "capturedAt": "2026-11-16T20:51:11.778Z",
+      "variant": "closed",
+      "label": "Card at rest",
+      "code": ".swipeActionsContainer()",
+      "framing": "screen",
+      "sourceSHA256": "821cb5c74802fe633525d9d5b9a1397431b59f20a9b4bc09baa0792379439194"
+    },
+    {
+      "file": "ios-27-0-atlas-comparison-studio-27-open-1794862289.578.png",
+      "device": "iPhone 18 Pro",
+      "os": "27.0",
+      "osBuild": "24A434",
+      "simulatorName": "Atlas Comparison Studio 27",
+      "sdk": "iOS 27.2",
+      "xcode": "Xcode 27.2; Build version 27B52",
+      "appearance": "light",
+      "textSize": "Large",
+      "locale": "en_US",
+      "state": "Swipe left",
+      "capturedAt": "2026-11-16T20:51:29.578Z",
+      "variant": "open",
+      "label": "Swipe left",
+      "code": ".swipeActions(edge: .trailing)",
+      "framing": "screen",
+      "sourceSHA256": "821cb5c74802fe633525d9d5b9a1397431b59f20a9b4bc09baa0792379439194"
+    },
+    {
+      "file": "ios-27-0-atlas-comparison-studio-27-archived-1794863435.555.png",
+      "device": "iPhone 18 Pro",
+      "os": "27.0",
+      "osBuild": "24A434",
+      "simulatorName": "Atlas Comparison Studio 27",
+      "sdk": "iOS 27.2",
+      "xcode": "Xcode 27.2; Build version 27B52",
+      "appearance": "light",
+      "textSize": "Large",
+      "locale": "en_US",
+      "state": "Tap Archive",
+      "capturedAt": "2026-11-16T21:10:35.555Z",
+      "variant": "archived",
+      "label": "Tap Archive",
+      "framing": "screen",
+      "sourceSHA256": "821cb5c74802fe633525d9d5b9a1397431b59f20a9b4bc09baa0792379439194"
+    }
+  ]
+}

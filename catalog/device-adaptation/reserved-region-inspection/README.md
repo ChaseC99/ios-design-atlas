@@ -52,7 +52,7 @@ struct DivisionRegions: View {
 
 default. light appearance; Large text; en_US.
 
-![Reserved regions on iPhone Duo, iOS 27.1](captures/ios-27-1-atlas-iphone-duo-default-1792765951.461.png)
+![Reserved regions on iPhone Duo, iOS 27.1](captures/ios-27-1-atlas-iphone-duo-default-1794865353.613.png)
 <!-- captures:end -->
 
 ## Full example

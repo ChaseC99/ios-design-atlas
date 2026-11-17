@@ -1,8 +1,5 @@
 import SwiftUI
 
-// Concept inspiration: Sarun Wongpatcharapakorn, “A first look at matchedGeometryEffect” (2020-07-01).
-// https://sarunw.com/posts/a-first-look-at-matchedgeometryeffect/
-// Original catalog implementation; this is not a reproduction of the article's sample.
 struct SlidingSelectionIndicatorDemo: View {
     @Namespace private var selection
     @Environment(\.accessibilityReduceMotion) private var reduceMotion

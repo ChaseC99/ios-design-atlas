@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { getCollection } from 'astro:content';
-import CaptureFigure from '../../components/CaptureFigure.astro';
+import { getCollection, render } from 'astro:content';
+import ExampleMedia from '../../components/ExampleMedia.astro';
 import { Code } from 'astro:components';
 import { details, github } from '../../lib/catalog';
 
@@ -9,47 +9,79 @@ export async function getStaticPaths() {
   return (await getCollection('catalog')).map(entry => ({ params: { id: entry.id }, props: { entry } }));
 }
 const { entry } = Astro.props;
-const { featured: captures, archived, recordings, source, description, descriptionHTML, snippet, catalogPath } = await details(entry);
-const appearanceGroups = [...new Set(captures.map(c => c.appearance))].map(appearance => ({ appearance, captures: captures.filter(c => c.appearance === appearance) }));
-const comparesOSVersions = new Set(captures.map(capture => capture.os)).size > 1;
+const { Content, headings } = await render(entry);
+const guideStart = headings.findIndex(heading => heading.depth === 2 && heading.text === 'Usage guide');
+const hasGuide = guideStart >= 0;
+const hasVisuals = headings.some(heading => heading.depth === 2 && heading.text === 'Visual examples');
+const topics = hasVisuals ? headings.slice(1, hasGuide ? guideStart + 1 : undefined)
+  : hasGuide ? headings.filter(heading => heading.depth === 3) : [];
+const { featured, archived, recordings, galleries, initialVersion, source, description, descriptionHTML, snippet, catalogPath } = await details(entry);
+const compareVersions = entry.data.compareVersions;
+const panels = compareVersions
+  ? [{ version: undefined, featured, archived, recordings, awaitingComparison: false }]
+  : galleries;
+const switchable = !compareVersions && galleries.length > 1;
+const visualVersion = entry.data.visualExamplesOS;
+const visualTopicSlugs = new Set(headings.slice(1, guideStart >= 0 ? guideStart : undefined).map(topic => topic.slug));
+// Native radio controls switch the server-rendered gallery even before JavaScript loads.
+const panelStyles = switchable ? galleries.map(({ version }) => {
+  const active = `.entry-page:has(#ios-${version}:checked)`;
+  const rules = [`${active} [data-ios]:not([data-ios="${version}"]) { display: none; }`];
+  if (hasVisuals && visualVersion && visualVersion !== version) {
+    rules.push(`${active} .visual-examples, ${active} [data-visual-topic] { display: none; }`);
+  }
+  return rules.join('\n');
+}).join('\n') : '';
 const sourceURL = `${github}/blob/main/${catalogPath}/${entry.data.swiftFile}`;
+const base = import.meta.env.BASE_URL;
 ---
 <Layout title={entry.data.title} description={description} active={entry.id}>
+  {panelStyles && <style is:inline set:html={panelStyles} />}
   <article class="entry-page entry-minimal" data-pagefind-body>
     <span hidden data-pagefind-meta="entry-id">{entry.id}</span>
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Catalog</a><span>/</span><a href={`/?collection=${encodeURIComponent(entry.data.category)}`}>{entry.data.category}</a><span>/</span><span>{entry.data.family}</span></nav>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href={base}>Catalog</a><span>/</span><a href={`${base}?collection=${encodeURIComponent(entry.data.category)}`}>{entry.data.category}</a><span>/</span><span>{entry.data.family}</span></nav>
     <header class="entry-header">
       <h1 data-pagefind-meta="title">{entry.data.title}</h1>
       <div class="entry-summary" set:html={descriptionHTML} />
       {Number(entry.data.demoMinIOS) > 18 && <p class="availability">iOS {entry.data.demoMinIOS}+</p>}
+      {topics.length > 0 && <nav class="guide-topics" aria-label="Guide topics">
+        {topics.map(topic => <a href={`#${topic.slug}`} data-visual-topic={hasVisuals && visualTopicSlugs.has(topic.slug) ? true : undefined}>{topic.text}</a>)}
+      </nav>}
     </header>
 
-    {recordings.length > 0 && <section class="recording-gallery" aria-label="Motion comparisons">
-      {recordings.map(recording => <figure class="recording-figure">
-        <div class="capture-setting"><h3>{recording.label}</h3>{recording.code && <code>{recording.code}</code>}</div>
-        <video controls muted loop playsinline preload="metadata" aria-label={recording.label} src={recording.url}>Your browser does not support this video. <a href={recording.url}>Open recording</a>.</video>
-        <figcaption><div class="capture-caption"><strong>iOS {recording.os}</strong><span>{recording.device}</span></div><details><summary>Details</summary><dl><dt>OS build</dt><dd>{recording.osBuild}</dd><dt>Build SDK</dt><dd>{recording.sdk}</dd><dt>Xcode</dt><dd>{recording.xcode}</dd><dt>Recorded</dt><dd>{recording.recordedAt.slice(0,10)}</dd><dt>Source SHA-256</dt><dd class="hash">{recording.sourceSHA256}</dd></dl></details></figcaption>
-      </figure>)}
-    </section>}
+    {switchable && <fieldset class="runtime-switch">
+      <legend>iOS version</legend>
+      <div>{galleries.map(({ version }) => <label>
+        <input type="radio" name="ios" id={`ios-${version}`} value={version} checked={version === initialVersion} />
+        <span>iOS {version}</span>
+      </label>)}</div>
+    </fieldset>}
 
-    <div class:list={['example-showcase', { 'has-snippet': snippet, 'multiple-captures': captures.length > 1 }]}>
-      <section id="captures" class="capture-section" aria-label="Captures">
+    <div class="example-body">
+    <div class:list={['example-showcase', { 'has-snippet': snippet, 'multiple-captures': panels.some(p => p.featured.length > 1) || hasVisuals }]}>
+      <section id="captures" class="capture-section" aria-label="Examples">
         {entry.data.comparisonNote && <p class="comparison-note">{entry.data.comparisonNote}</p>}
-        {captures.length ? appearanceGroups.map(group => <div class="appearance-group">
-          {appearanceGroups.length > 1 && <h2>{group.appearance === 'dark' ? 'Dark' : 'Light'}</h2>}
-          <div class:list={['capture-gallery', {'detail-comparison': entry.data.captureFocus && entry.data.captureFocus.height < 0.4}]}>{group.captures.map(capture =>
-            <CaptureFigure capture={capture} title={entry.data.title} focus={entry.data.captureFocus} showOSLabel={comparesOSVersions} naturalSize={entry.data.featuredDevices?.includes('ipad') && capture.device.startsWith('iPad')} />
-          )}</div>
-        </div>) : recordings.length === 0 && <p class="pending-notice">Capture coming soon.</p>}
-        {archived.length > 0 && <details class="capture-archive"><summary>Other captures ({archived.length})</summary><div class="capture-gallery">{archived.map(capture => <CaptureFigure capture={capture} title={entry.data.title} />)}</div></details>}
-
+        {panels.map(panel => {
+          const hasOriginals = hasVisuals && panel.version === visualVersion;
+          const Container = hasOriginals ? 'details' : 'div';
+          return <Container data-ios={panel.version} class:list={[{ 'visual-originals': hasOriginals }]}>
+            {hasOriginals && <summary>Full-screen captures</summary>}
+            {panel.awaitingComparison && <p class="pending-notice">This configuration has not been captured on iOS {panel.version} yet. Earlier captures are available below.</p>}
+            <ExampleMedia captures={panel.featured} archived={panel.archived} recordings={panel.recordings}
+              title={entry.data.title} focus={entry.data.captureFocus} compareVersions={compareVersions} groupByDevice={entry.data.oneChange && !compareVersions}
+              featureIPad={entry.data.featuredDevices?.includes('ipad')} awaitingComparison={panel.awaitingComparison} />
+          </Container>;
+        })}
+        {!panels.length && <p class="pending-notice">Capture coming soon.</p>}
       </section>
-
       {snippet && <section class="snippet-section" aria-labelledby="snippet-title">
         <div class="snippet-heading"><h2 id="snippet-title">SwiftUI</h2><button type="button" class="copy-snippet" aria-label="Copy Swift example" data-copy-snippet>Copy</button></div>
         <div class="snippet-code"><Code code={snippet} lang="swift" theme="github-light" /></div>
         <span class="visually-hidden" role="status" data-copy-status></span>
       </section>}
+    </div>
+
+    {(hasGuide || hasVisuals) && <Content />}
     </div>
 
     <section id="swift-source" class="source-section" aria-label="Full example">
@@ -58,6 +90,35 @@ const sourceURL = `${github}/blob/main/${catalogPath}/${entry.data.swiftFile}`;
   </article>
 </Layout>
 <script>
+  const versions = [...document.querySelectorAll<HTMLInputElement>('.runtime-switch input')];
+  function syncLocation() {
+    const target = document.getElementById(location.hash.slice(1));
+    const requested = target?.closest<HTMLElement>('[data-ios]')?.dataset.ios
+      ?? (target?.closest('.visual-examples') ? document.querySelector<HTMLElement>('.visual-originals')?.dataset.ios : undefined)
+      ?? new URL(location.href).searchParams.get('ios');
+    const selected = versions.find(input => input.value === requested)
+      ?? versions.find(input => input.defaultChecked);
+    if (selected) selected.checked = true;
+    if (target) {
+      for (let node = target.parentElement; node; node = node.parentElement) {
+        if (node instanceof HTMLDetailsElement) node.open = true;
+      }
+      target.scrollIntoView();
+    }
+  }
+  syncLocation();
+  window.addEventListener('hashchange', syncLocation);
+  window.addEventListener('popstate', syncLocation);
+  for (const input of versions) {
+    input.addEventListener('change', () => {
+      const url = new URL(location.href);
+      url.searchParams.set('ios', input.value);
+      url.hash = '';
+      history.replaceState(null, '', url);
+      document.querySelectorAll('video').forEach(video => { if (!video.checkVisibility()) video.pause(); });
+    });
+  }
+
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy-snippet]')) {
     button.addEventListener('click', async () => {
       const section = button.closest('.snippet-section')!;

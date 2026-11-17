@@ -6,6 +6,28 @@ final class AtlasBehaviorTests: XCTestCase {
         continueAfterFailure = false
     }
 
+    func testBothGlassButtonsPerformTheSameAction() throws {
+        guard #available(iOS 26.0, *) else { throw XCTSkip("Glass buttons require iOS 26") }
+        // A recording session launches the example itself. Wait for that launch
+        // so the two physical presses can be recorded with simulator provenance.
+        let app: XCUIApplication
+        if ProcessInfo.processInfo.environment["ATLAS_RECORD_GLASS_PRESSES"] == "1" {
+            app = XCUIApplication()
+            print("Waiting for the glass button recording")
+            XCTAssertTrue(app.wait(for: .runningForeground, timeout: 90))
+            XCTAssertTrue(app.staticTexts["Ready"].waitForExistence(timeout: 30))
+            Thread.sleep(forTimeInterval: 7)
+        } else {
+            app = launch("glass-button-style-effect")
+        }
+        let buttons = app.buttons.matching(NSPredicate(format: "label == %@", "Save"))
+        XCTAssertEqual(buttons.count, 2)
+        buttons.element(boundBy: 0).press(forDuration: 1.2)
+        XCTAssertTrue(app.staticTexts["Saved"].waitForExistence(timeout: 5))
+        buttons.element(boundBy: 1).press(forDuration: 1.2)
+        XCTAssertTrue(app.staticTexts["Ready"].waitForExistence(timeout: 5))
+    }
+
     func testSheetDetentExpansionAndCollapseChangeContent() {
         let app = launch("sheet-detents")
         defer { app.terminate() }

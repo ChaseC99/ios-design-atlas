@@ -1,3 +1,4 @@
+import { publishableCapture } from '../website/src/lib/capture-display.mjs';
 import { execFileSync } from 'node:child_process';
 import { readFile, writeFile, mkdir, copyFile } from 'node:fs/promises';
 import { constants } from 'node:fs';
@@ -5,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { parseArgs } from 'node:util';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { entries, root } from './catalog.mjs';
+import { entries, isRGBAPNG, root } from './catalog.mjs';
 
 export const normalizeAppearance = value => typeof value === 'string' ? value.trim().toLowerCase() : '';
 export function normalizeTextSize(value) {
@@ -15,6 +16,9 @@ export function normalizeTextSize(value) {
   if (['xxxlarge', 'extraextraextralarge', 'uictcontentsizecategoryxxxl'].includes(compact)) return 'xxxLarge';
   if (['accessibility3', 'accessibilityextralarge', 'uictcontentsizecategoryaccessibilityxl'].includes(compact)) return 'accessibility3';
   return compact;
+}
+export function matchesVariantDevice(model, family) {
+  return family === 'duo' ? model === 'iPhone Duo' : family === 'iphone' ? model?.startsWith('iPhone') : family === 'ipad' && model?.startsWith('iPad');
 }
 export function validateVariantCapture(entry, capture) {
   if (capture.variant === undefined) return;
@@ -26,7 +30,7 @@ export function validateVariantCapture(entry, capture) {
     throw new Error('Variant is not requested for this iOS version.');
   }
   const family = capture.device?.startsWith('iPad') ? 'ipad' : capture.device?.startsWith('iPhone') ? 'iphone' : undefined;
-  if (!family || (variant.devices && !variant.devices.includes(family))) throw new Error('Variant is not requested for this device.');
+  if (!family || (variant.devices && !variant.devices.some(f => matchesVariantDevice(capture.device, f)))) throw new Error('Variant is not requested for this device.');
   if (normalizeAppearance(capture.appearance) !== normalizeAppearance(variant.appearance ?? 'light')) throw new Error('Effective appearance does not match the declared variant.');
   if (normalizeTextSize(capture.textSize) !== normalizeTextSize(variant.textSize ?? 'large')) throw new Error('Effective text size does not match the declared variant.');
 }
@@ -97,8 +101,11 @@ if (values.import) {
   const file = `ios-${slug(record.capture.os)}-${slug(record.capture.device)}-system-${Date.parse(record.capture.capturedAt)}.png`;
   const capture = { ...record.capture, file };
   if (entry.captures.some(item => item.file === file)) throw new Error('This capture is already imported.');
+  if (capture.device === 'iPhone Duo' && (capture.displayMask !== 'simulator-alpha' || !isRGBAPNG(png))) {
+    throw new Error('Record the Duo screen with the native transparent display mask before importing.');
+  }
   const captures = [...entry.captures, capture];
-  const images = captures.map(item => `### ${item.device} · iOS ${item.os}\n\n${item.state}. ${item.appearance} appearance; ${item.textSize} text; ${item.locale}.\n\n![${entry.title} on ${item.device}, iOS ${item.os}](captures/${item.file})`).join('\n\n');
+  const images = captures.filter(publishableCapture).map(item => `### ${item.device} · iOS ${item.os}\n\n${item.state}. ${item.appearance} appearance; ${item.textSize} text; ${item.locale}.\n\n![${entry.title} on ${item.device}, iOS ${item.os}](captures/${item.file})`).join('\n\n');
   const marker = /<!-- captures:start -->[\s\S]*?<!-- captures:end -->/;
   if (!marker.test(entry.markdown)) throw new Error('Missing capture markers');
   await copyFile(pngPath, path.join(entry.directory, 'captures', file), constants.COPYFILE_EXCL);
@@ -124,7 +131,7 @@ if (values.import) {
   if (!device?.isAvailable || device.state !== 'Booted' || !runtime) throw new Error('Select an available, booted simulator.');
   const deviceModel = inventory.devicetypes.find(item => item.identifier === device.deviceTypeIdentifier)?.name ?? device.name;
   const capture = {
-    device: deviceModel, ...(device.name !== deviceModel ? { simulatorName: device.name } : {}),
+    device: deviceModel, ...(deviceModel === 'iPhone Duo' ? { displayMask: 'simulator-alpha' } : {}), ...(device.name !== deviceModel ? { simulatorName: device.name } : {}),
     os: runtime.version, osBuild: runtime.buildversion,
     sdk: `iOS ${run('xcrun', ['--sdk', 'iphonesimulator', '--show-sdk-version'])}`,
     xcode: run('xcodebuild', ['-version']).replaceAll('\n', '; '),
@@ -143,7 +150,7 @@ if (values.import) {
   await mkdir(path.dirname(output), { recursive: true });
   await mkdir(output);
   const image = path.join(output, 'capture.png');
-  run('xcrun', ['simctl', 'io', device.udid, 'screenshot', image]);
+  run('xcrun', ['simctl', 'io', device.udid, 'screenshot', ...(deviceModel === 'iPhone Duo' ? ['--display=primary', '--mask=alpha'] : []), image]);
   const record = { version: 1, entry: entry.id, image: 'capture.png', imageSHA256: hash(await readFile(image)), capture };
   await writeFile(path.join(output, 'record.json'), `${JSON.stringify(record, null, 2)}\n`);
   console.log(`Review ${path.relative(root, image)} before importing record.json. Nothing imported.`);

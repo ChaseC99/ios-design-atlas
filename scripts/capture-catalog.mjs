@@ -1,5 +1,5 @@
 import { spawn } from 'node:child_process';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile, rename } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
@@ -31,11 +31,19 @@ if (!output.startsWith(`${path.join(root, 'work')}${path.sep}`)) throw new Error
 const derivedData = values['derived-data'] ? path.resolve(root, values['derived-data']) : path.join(output, 'DerivedData');
 if (!derivedData.startsWith(`${path.join(root, 'work')}${path.sep}`)) throw new Error('Keep the build cache under work/.');
 
-async function command(program, args, { allowFailure = false, quiet = false, timeoutMs = 0 } = {}) {
+async function command(program, args, { allowFailure = false, quiet = false, timeoutMs = 0, onLine, env = process.env } = {}) {
   let stdout = '', stderr = '';
   const exitCode = await new Promise((resolve, reject) => {
-    const child = spawn(program, args, { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], timeout: timeoutMs, killSignal: 'SIGKILL' });
-    child.stdout.on('data', chunk => { stdout += chunk; if (!quiet) process.stdout.write(chunk); });
+    const child = spawn(program, args, { cwd: root, env, stdio: ['ignore', 'pipe', 'pipe'], timeout: timeoutMs, killSignal: 'SIGKILL' });
+    let pendingLine = '';
+    child.stdout.on('data', chunk => {
+      stdout += chunk; if (!quiet) process.stdout.write(chunk);
+      if (onLine) {
+        const lines = (pendingLine + chunk).split('\n');
+        pendingLine = lines.pop();
+        for (const line of lines) onLine(line);
+      }
+    });
     child.stderr.on('data', chunk => { stderr += chunk; if (!quiet) process.stderr.write(chunk); });
     child.on('error', reject);
     child.on('close', resolve);
@@ -75,6 +83,7 @@ for (const { device, runtime } of devices) {
     os: runtime.version, osBuild: runtime.buildversion,
     sdk: `iOS ${sdk}`, xcode, appearance: 'light', textSize: 'Large', locale: 'en_US',
     sourceHashes, captureVariants, states: {},
+    ...(device.deviceTypeIdentifier.endsWith('.iPhone-Duo') ? { displayMask: 'simulator-alpha' } : {}),
   }, null, 2)}\n`);
 }
 await writeFile(path.join(output, 'run.json'), `${JSON.stringify({ selectedIDs: [...selectedIDs], devices: devices.map(item => item.device.udid), sourceHashes }, null, 2)}\n`);
@@ -96,7 +105,23 @@ for (const entry of catalog.filter(item => selectedIDs.has(item.id))) {
 }
 // App Intents and other system services need valid simulator signatures too.
 args.push('test', 'CODE_SIGNING_ALLOWED=YES', 'CODE_SIGN_IDENTITY=-');
-const result = await command('xcodebuild', args, { allowFailure: true });
+// Request a native masked frame while XCTest holds the actual interaction on screen.
+const duoIDs = new Set(devices.filter(({device}) => device.deviceTypeIdentifier.endsWith('.iPhone-Duo')).map(({device}) => device.udid));
+const uuid = '[0-9A-Fa-f]{8}-(?:[0-9A-Fa-f]{4}-){3}[0-9A-Fa-f]{12}';
+const frameLine = new RegExp('^ATLAS_DUO_FRAME (' + uuid + ') (' + uuid + ')$');
+async function maskedFrame(device, token) {
+  const data = (await command('xcrun', ['simctl', 'get_app_container', device, 'com.chase.AtlasUITests.xctrunner', 'data'], {quiet: true, timeoutMs: 12000})).stdout.trim();
+  const frame = path.join(data, 'tmp', 'atlas-' + token);
+  await command('xcrun', ['simctl', 'io', device, 'screenshot', '--display=primary', '--mask=alpha', frame + '.part.png'], {quiet: true, timeoutMs: 20000});
+  await rename(frame + '.part.png', frame + '.png');
+}
+const result = await command('xcodebuild', args, { allowFailure: true,
+  env: {...process.env, TEST_RUNNER_ATLAS_MASKED_DUO: '1'},
+  onLine(line) {
+    const match = frameLine.exec(line.trim());
+    if (match && duoIDs.has(match[1])) maskedFrame(match[1], match[2]).catch(error => console.error('Duo capture failed:', error.message));
+  },
+});
 await writeFile(path.join(output, 'xcodebuild.log'), result.stdout + result.stderr);
 const exported = await command('xcrun', ['xcresulttool', 'export', 'attachments', '--path', resultBundle, '--output-path', path.join(output, 'attachments')], { allowFailure: true });
 console.log(`Review evidence in ${path.relative(root, output)}. Import only verified images using the matching environment JSON.`);

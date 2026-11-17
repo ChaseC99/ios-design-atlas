@@ -50,7 +50,7 @@ struct LiveHingeAngle: View {
 
 default. light appearance; Large text; en_US.
 
-![Live hinge observation on iPhone Duo, iOS 27.1](captures/ios-27-1-atlas-iphone-duo-default-1792765928.559.png)
+![Live hinge observation on iPhone Duo, iOS 27.1](captures/ios-27-1-atlas-iphone-duo-default-1794865178.925.png)
 <!-- captures:end -->
 
 ## Full example

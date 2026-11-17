@@ -16,6 +16,7 @@ tags: ["iPad", "customization", "sidebar", "sections"]
 featuredOS: [27]
 featuredDevices: [ipad]
 captureVariants:
+  - {id: duo-closed, label: "Closed iPhone Duo", devices: [duo], versions: [27]}
   - {"id": "top-tabs", "label": "Top tab bar", "code": ".defaultAdaptableTabBarPlacement(.tabBar)", "devices": ["ipad"]}
   - {"id": "sidebar", "label": "Sidebar", "code": ".defaultAdaptableTabBarPlacement(.sidebar)", "devices": ["ipad"]}
 ---
@@ -72,12 +73,6 @@ default. light appearance; Large text; en_US.
 
 ![Tabs that become a sidebar on iPhone 17 Pro, iOS 26.5](captures/ios-26-5-iphone-17-pro-default-1792766478.388.png)
 
-### iPhone Duo · iOS 27.1
-
-default. light appearance; Large text; en_US.
-
-![Tabs that become a sidebar on iPhone Duo, iOS 27.1](captures/ios-27-1-atlas-iphone-duo-default-1792767930.366.png)
-
 ### iPad Pro 11-inch (M5) · iOS 27.0
 
 Valid top-tab presentation in portrait; the sidebar is not opened, so this does not establish sidebar appearance/customization.. light appearance; Large text; en_US.
@@ -95,6 +90,12 @@ Landscape iPad with Library selected in the floating top tab bar; Favorites and 
 Landscape iPad with Library selected in the sidebar; Favorites and expanded Collections containing Travel, Ideas, and Recipes are visible beside Library content. light appearance; large text; en_US.
 
 ![Tabs that become a sidebar on iPad Pro 11-inch (M5), iOS 27.0](captures/ios-27-0-ipad-pro-11-inch-m5-system-1792989471987.png)
+
+### iPhone Duo · iOS 27.1
+
+Closed iPhone Duo. light appearance; Large text; en_US.
+
+![Tabs that become a sidebar on iPhone Duo, iOS 27.1](captures/ios-27-1-atlas-iphone-duo-duo-closed-1794865804.074.png)
 <!-- captures:end -->
 
 ## Full example

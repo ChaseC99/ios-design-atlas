@@ -5,7 +5,7 @@ struct GlassContainersDemo: View {
     private let capturing = ProcessInfo.processInfo.arguments.contains("--capture")
     @Namespace private var namespace
     @State private var distance = 12.0
-    @State private var threshold = 32.0
+    @State private var threshold = ProcessInfo.processInfo.environment["ATLAS_VARIANT"] == "apart" ? 0.0 : 48.0
     @State private var joined = false
     @State private var selected = "sun.max"
     private let symbols = ["sun.max", "cloud", "moon"]

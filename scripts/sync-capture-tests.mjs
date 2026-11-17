@@ -51,18 +51,34 @@ final class CatalogCaptureTests: XCTestCase {
         if storeKit {
             XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "storekit-products-loaded").firstMatch.waitForExistence(timeout: 30), "Local StoreKit products did not load")
         }
-        if let action {
+        if action == "tapSystemButton" {
+            let label = try XCTUnwrap(actionLabel)
+            let button = app.buttons[label].firstMatch
+            XCTAssertTrue(button.waitForExistence(timeout: 10), "Missing system button '\\(label)': \\(app.debugDescription)")
+            button.tap()
+        } else if let action {
             let triggers = app.descendants(matching: .any).matching(identifier: "capture-open")
             let hittable = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
                 triggers.allElementsBoundByIndex.contains { $0.isHittable }
             }, object: nil)
             XCTAssertEqual(XCTWaiter.wait(for: [hittable], timeout: 10), .completed, "Missing hittable capture interaction")
             let trigger = try XCTUnwrap(triggers.allElementsBoundByIndex.first { $0.isHittable })
-            let target = actionLabel.map { label in
+            let target = (action == "swipeLeft" ? nil : actionLabel).map { label in
                 trigger.descendants(matching: .any).matching(NSPredicate(format: "label == %@", label)).firstMatch
             } ?? trigger
             XCTAssertTrue(target.isHittable, "Capture action target is not hittable")
-            if action == "longPress" { target.press(forDuration: 1) } else { target.tap() }
+            switch action {
+            case "longPress": target.press(forDuration: 1)
+            case "swipeLeft":
+                target.swipeLeft()
+                if let actionLabel {
+                    let revealed = app.descendants(matching: .any)
+                        .matching(NSPredicate(format: "label == %@ OR identifier == %@", actionLabel, actionLabel)).firstMatch
+                    XCTAssertTrue(revealed.waitForExistence(timeout: 12), "Missing revealed swipe action")
+                    revealed.tap()
+                }
+            default: target.tap()
+            }
         }
         if ["alert-actions", "alert-text-fields"].contains(id) {
             XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 10), "Missing native alert")
@@ -95,9 +111,24 @@ final class CatalogCaptureTests: XCTestCase {
         // Preserve native animations; record only after the transition settles.
         Thread.sleep(forTimeInterval: 1.5)
         XCTAssertEqual(app.state, .runningForeground, "Another app interrupted the capture")
-        let screenshot = XCUIScreen.main.screenshot()
+        let attachment: XCTAttachment
+        if ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] == "iPhone19,4" {
+            try XCTSkipUnless(ProcessInfo.processInfo.environment["ATLAS_MASKED_DUO"] == "1", "Use capture-catalog.mjs for a Duo capture with its hardware mask")
+            let device = try XCTUnwrap(ProcessInfo.processInfo.environment["SIMULATOR_UDID"])
+            let token = UUID().uuidString
+            let file = URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent("tmp/atlas-\\(token).png")
+            defer { try? FileManager.default.removeItem(at: file) }
+            print("ATLAS_DUO_FRAME \\(device) \\(token)")
+            fflush(stdout)
+            let ready = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+                FileManager.default.fileExists(atPath: file.path)
+            }, object: nil)
+            XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 45), .completed, "No masked simulator frame received")
+            attachment = XCTAttachment(data: try Data(contentsOf: file), uniformTypeIdentifier: "public.png")
+        } else {
+            attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        }
         XCTAssertEqual(app.state, .runningForeground, "Another app interrupted the screenshot")
-        let attachment = XCTAttachment(screenshot: screenshot)
         attachment.name = "atlas--\\(id)--\\(variant)"
         attachment.lifetime = .keepAlways
         add(attachment)
@@ -111,7 +142,8 @@ ${catalog.map(entry => {
         throw XCTSkip(${quote(variant.manualReason ?? 'Requires a reviewed native interaction')})
     }`;
       const versions = variant.versions ?? [27];
-      const deviceCheck = variant.devices?.length === 1 ? ` && UIDevice.current.userInterfaceIdiom ${variant.devices[0] === 'ipad' ? '==' : '!='} .pad` : '';
+      const deviceQueries = { ipad: 'UIDevice.current.userInterfaceIdiom == .pad', iphone: 'UIDevice.current.userInterfaceIdiom == .phone', duo: 'ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] == "iPhone19,4"' };
+      const deviceCheck = variant.devices?.length ? ` && (${variant.devices.map(d => deviceQueries[d]).join(' || ')})` : '';
       return `    func testCapture_${entry.id.replaceAll('-', '_')}__${variant.id.replaceAll('-', '_')}() throws {
         try XCTSkipUnless(${JSON.stringify(versions)}.contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion)${deviceCheck}, "Comparison scenario not requested for this device and runtime")
         try capture(${quote(entry.id)}, minimumMajor: ${major}, minimumMinor: ${minor}, action: ${variant.action ? quote(variant.action) : entry.captureAction ? quote(entry.captureAction) : "nil"}, actionLabel: ${variant.actionLabel ? quote(variant.actionLabel) : "nil"}, readyLabel: ${variant.readyLabel ? quote(variant.readyLabel) : entry.captureReadyLabel ? quote(entry.captureReadyLabel) : "nil"}, keyboard: ${variant.keyboard ?? entry.captureKeyboard ?? false}, scroll: ${variant.scroll ?? entry.captureScroll ?? false}, storeKit: ${entry.captureStoreKit ?? false}, variant: ${quote(variant.id)}, appearance: ${quote(variant.appearance ?? 'light')}, textSize: ${quote(variant.textSize ?? 'large')})

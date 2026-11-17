@@ -1,0 +1,27 @@
+{
+  "recordings": [
+    {
+      "device": "iPhone 18 Pro",
+      "simulatorName": "Atlas Comparison Studio 27",
+      "os": "27.0",
+      "osBuild": "24A434",
+      "sdk": "iOS 27.2",
+      "xcode": "Xcode 27.2; Build version 27B52",
+      "appearance": "light",
+      "textSize": "Large",
+      "simulatorAppearance": "light",
+      "simulatorTextSize": "large",
+      "locale": "en_US",
+      "variant": "press",
+      "label": "Press each Save button",
+      "requestedDurationSeconds": 14,
+      "sourceApplication": "com.chase.Atlas",
+      "captureMethod": "simctl-video",
+      "sourceSHA256": "8baa5ef05f0f9efa309cc7dab109c42e01b6fdbafed00cc03a5fe97325029364",
+      "recordedAt": "2026-11-16T21:13:12.491Z",
+      "durationSeconds": 13.755,
+      "videoSHA256": "99939d0d6f2c96a7321e012fc80283d87259e7ea3535c1eba5054db495ae5790",
+      "file": "ios-27-0-iphone-18-pro-press-1794863592491.mp4"
+    }
+  ]
+}

@@ -44,6 +44,55 @@
       "capturedAt": "2026-10-23T15:06:29.307Z",
       "framing": "screen",
       "sourceSHA256": "94b1ee15264774292869132b9aebe22e490997a6d4485cceab085d825b0bff78"
+    },
+    {
+      "file": "ios-27-0-atlas-comparison-studio-27-default-1794859471.42.png",
+      "device": "iPhone 18 Pro",
+      "os": "27.0",
+      "osBuild": "24A434",
+      "simulatorName": "Atlas Comparison Studio 27",
+      "sdk": "iOS 27.2",
+      "xcode": "Xcode 27.2; Build version 27B52",
+      "appearance": "light",
+      "textSize": "Large",
+      "locale": "en_US",
+      "state": "default",
+      "capturedAt": "2026-11-16T20:04:31.420Z",
+      "framing": "screen",
+      "sourceSHA256": "94b1ee15264774292869132b9aebe22e490997a6d4485cceab085d825b0bff78"
+    },
+    {
+      "file": "ios-27-1-atlas-iphone-duo-default-1794859691.149.png",
+      "device": "iPhone Duo",
+      "os": "27.1",
+      "osBuild": "24A94425",
+      "simulatorName": "Atlas iPhone Duo",
+      "sdk": "iOS 27.2",
+      "xcode": "Xcode 27.2; Build version 27B52",
+      "appearance": "light",
+      "textSize": "Large",
+      "locale": "en_US",
+      "state": "default",
+      "capturedAt": "2026-11-16T20:08:11.149Z",
+      "framing": "screen",
+      "sourceSHA256": "94b1ee15264774292869132b9aebe22e490997a6d4485cceab085d825b0bff78"
+    },
+    {
+      "file": "ios-27-1-atlas-iphone-duo-default-1794865201.475.png",
+      "device": "iPhone Duo",
+      "os": "27.1",
+      "osBuild": "24A94425",
+      "simulatorName": "Atlas iPhone Duo",
+      "sdk": "iOS 27.2",
+      "xcode": "Xcode 27.2; Build version 27B52",
+      "appearance": "light",
+      "textSize": "Large",
+      "locale": "en_US",
+      "state": "default",
+      "capturedAt": "2026-11-16T21:40:01.475Z",
+      "framing": "screen",
+      "displayMask": "simulator-black",
+      "sourceSHA256": "94b1ee15264774292869132b9aebe22e490997a6d4485cceab085d825b0bff78"
     }
   ]
 }

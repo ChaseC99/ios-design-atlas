@@ -61,17 +61,17 @@ default. light appearance; Large text; en_US.
 
 ![Popover anchors on iPhone 17 Pro, iOS 26.5](captures/ios-26-5-iphone-17-pro-default-1792766166.725.png)
 
-### iPhone Duo · iOS 27.1
-
-default. light appearance; Large text; en_US.
-
-![Popover anchors on iPhone Duo, iOS 27.1](captures/ios-27-1-atlas-iphone-duo-default-1792767909.17.png)
-
 ### iPad Pro 11-inch (M5) · iOS 27.0
 
 Anchored popover, visible surface and content fit without clipping.. light appearance; Large text; en_US.
 
 ![Popover anchors on iPad Pro 11-inch (M5), iOS 27.0](captures/ios-27-0-ipad-pro-11-inch-m5-default-1792768587.87.png)
+
+### iPhone Duo · iOS 27.1
+
+default. light appearance; Large text; en_US.
+
+![Popover anchors on iPhone Duo, iOS 27.1](captures/ios-27-1-atlas-iphone-duo-default-1794865338.855.png)
 <!-- captures:end -->
 
 ## Full example

@@ -14,6 +14,7 @@ ownsNavigation: false
 apis: ["sheet", "popover", "controlSize", "buttonSizing", "buttonRepeatBehavior", "menuIndicator", "buttonBorderShape"]
 tags: ["iOS 27", "environment", "SDK behavior", "sheet", "popover", "control defaults"]
 featuredOS: [26, 27]
+compareVersions: true
 captureVariants:
   - {"id": "sheet-defaults", "label": "Sheet · inherited defaults", "versions": [26, 27], "action": "tap", "readyLabel": "Inside the sheet"}
   - {"id": "sheet-explicit", "label": "Sheet · explicit local style", "code": ".controlSize(.large).buttonSizing(.flexible)", "versions": [27], "action": "tap", "readyLabel": "Explicit local style"}

@@ -38,6 +38,12 @@ struct NativeButtonStylesRecipe: View {
 }
 ```
 
+## Usage guide
+
+### How much padding does a glass button get?
+
+See [the same Save button with a glass style and a glass effect](../glass-button-style-effect/README.md).
+
 ## Captures
 
 <!-- captures:start -->

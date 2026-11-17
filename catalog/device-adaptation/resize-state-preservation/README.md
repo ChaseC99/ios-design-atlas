@@ -43,12 +43,6 @@ struct ResizingCounter: View {
 ## Captures
 
 <!-- captures:start -->
-### iPhone Duo · iOS 27.1
-
-default. light appearance; Large text; en_US.
-
-![Preserving state while resizing on iPhone Duo, iOS 27.1](captures/ios-27-1-atlas-iphone-duo-default-1792765960.905.png)
-
 ### iPhone 16 Pro · iOS 18.5
 
 default. light appearance; Large text; en_US.
@@ -66,6 +60,12 @@ default. light appearance; Large text; en_US.
 default. light appearance; Large text; en_US.
 
 ![Preserving state while resizing on iPhone 18 Pro, iOS 27.0](captures/ios-27-0-iphone-18-pro-default-1792768376.677.png)
+
+### iPhone Duo · iOS 27.1
+
+default. light appearance; Large text; en_US.
+
+![Preserving state while resizing on iPhone Duo, iOS 27.1](captures/ios-27-1-atlas-iphone-duo-default-1794865365.702.png)
 <!-- captures:end -->
 
 ## Full example

@@ -13,12 +13,12 @@ captureNavigation: true
 ownsNavigation: false
 captureStyle: "screen"
 apis: ["contentShape", "buttonStyle(.plain)", "Button"]
-tags: ["custom", "Sarun", "hit testing", "single modifier"]
+tags: ["custom", "hit testing", "single modifier"]
 ---
 
 # One modifier, a larger hit area
 
-An original before-and-after study inspired by Sarun’s [SwiftUI Plain Button Style cannot tap on an Empty space](https://sarunw.com/posts/swiftui-plain-button-style-cannot-tap/) (26 June 2023). `contentShape` defines the custom label’s hit region; keep a native Button so activation and accessibility semantics remain intact.
+Compare content-only and whole-row hit testing on two plain buttons with tap counters. `contentShape` defines the custom label’s hit region; keep a native Button so activation and accessibility semantics remain intact.
 
 ## SwiftUI
 

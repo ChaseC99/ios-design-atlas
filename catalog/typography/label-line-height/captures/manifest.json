@@ -1,0 +1,36 @@
+{
+  "captures": [
+    {
+      "file": "ios-27-0-atlas-comparison-studio-27-default-1794862193.969.png",
+      "device": "iPhone 18 Pro",
+      "os": "27.0",
+      "osBuild": "24A434",
+      "simulatorName": "Atlas Comparison Studio 27",
+      "sdk": "iOS 27.2",
+      "xcode": "Xcode 27.2; Build version 27B52",
+      "appearance": "light",
+      "textSize": "Large",
+      "locale": "en_US",
+      "state": "default",
+      "capturedAt": "2026-11-16T20:49:53.969Z",
+      "framing": "screen",
+      "sourceSHA256": "8b106f106f7f6fb984d66348d07a30fc91dcb791961bff45cdbbdc2d180b734d"
+    },
+    {
+      "file": "ios-26-5-atlas-comparison-studio-26-default-1794863003.238.png",
+      "device": "iPhone 17 Pro",
+      "os": "26.5",
+      "osBuild": "23F77",
+      "simulatorName": "Atlas Comparison Studio 26",
+      "sdk": "iOS 27.2",
+      "xcode": "Xcode 27.2; Build version 27B52",
+      "appearance": "light",
+      "textSize": "Large",
+      "locale": "en_US",
+      "state": "default",
+      "capturedAt": "2026-11-16T21:03:23.238Z",
+      "framing": "screen",
+      "sourceSHA256": "8b106f106f7f6fb984d66348d07a30fc91dcb791961bff45cdbbdc2d180b734d"
+    }
+  ]
+}

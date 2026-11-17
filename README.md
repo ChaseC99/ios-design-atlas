@@ -13,7 +13,7 @@ npm ci
 npm run dev
 ```
 
-Open the localhost URL printed by Astro. Search by pattern, API, or topic and filter by collection.
+Open the localhost URL printed by Astro. Start with **One-change examples** to see how one modifier, component, or parameter changes the result. Search the full catalog by pattern, API, or topic.
 
 ```sh
 npm run build     # validate the catalog, type-check, build, and index search
@@ -21,6 +21,17 @@ npm run preview --workspace website
 ```
 
 Astro reads Markdown, Swift source, and captures directly from `catalog/`. Pagefind indexes the generated entry pages. Development search also works without a Pagefind build.
+
+## Deploy to GitHub Pages
+
+Pushes to `main` run **Deploy site to GitHub Pages**, which builds from the repository root and publishes `website/dist/`. You can also run the workflow manually from the Actions tab. The repository uses **GitHub Actions** as its [Pages publishing source](https://github.com/ChaseC99/ios-design-atlas/settings/pages).
+
+The workflow reads the site URL and base path from Pages. To preview the same project path locally, use these commands.
+
+```sh
+PAGES_BASE_PATH=/ios-design-atlas npm run build
+PAGES_BASE_PATH=/ios-design-atlas npm run preview --workspace website
+```
 
 ## Run the app
 
@@ -65,6 +76,8 @@ Each entry's Markdown frontmatter is the source for its ID, title, summary, API 
 | [Long text & accessibility](catalog/presentation/presentation-stress-tests/README.md) | Long messages, German sample labels, accessibility checks |
 
 ## Captures and verification
+
+Use the iOS picker on an example to compare its settings on a single release. Captions identify the modifier, device, and exact runtime. Studies of runtime behavior, including scroll edges and inherited control styles, place the relevant releases together.
 
 The comparison set is **iOS 18, 26, and 27**, using available point releases. The catalog index shows exactly which captures exist; missing images remain pending. Alerts use an empty presentation screen. Other examples retain the native bars, content, or keyboard needed to understand the component. Clicking a preview opens the original full-screen PNG.
 

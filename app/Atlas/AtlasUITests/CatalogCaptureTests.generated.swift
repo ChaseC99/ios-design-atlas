@@ -39,18 +39,34 @@ final class CatalogCaptureTests: XCTestCase {
         if storeKit {
             XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "storekit-products-loaded").firstMatch.waitForExistence(timeout: 30), "Local StoreKit products did not load")
         }
-        if let action {
+        if action == "tapSystemButton" {
+            let label = try XCTUnwrap(actionLabel)
+            let button = app.buttons[label].firstMatch
+            XCTAssertTrue(button.waitForExistence(timeout: 10), "Missing system button '\(label)': \(app.debugDescription)")
+            button.tap()
+        } else if let action {
             let triggers = app.descendants(matching: .any).matching(identifier: "capture-open")
             let hittable = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
                 triggers.allElementsBoundByIndex.contains { $0.isHittable }
             }, object: nil)
             XCTAssertEqual(XCTWaiter.wait(for: [hittable], timeout: 10), .completed, "Missing hittable capture interaction")
             let trigger = try XCTUnwrap(triggers.allElementsBoundByIndex.first { $0.isHittable })
-            let target = actionLabel.map { label in
+            let target = (action == "swipeLeft" ? nil : actionLabel).map { label in
                 trigger.descendants(matching: .any).matching(NSPredicate(format: "label == %@", label)).firstMatch
             } ?? trigger
             XCTAssertTrue(target.isHittable, "Capture action target is not hittable")
-            if action == "longPress" { target.press(forDuration: 1) } else { target.tap() }
+            switch action {
+            case "longPress": target.press(forDuration: 1)
+            case "swipeLeft":
+                target.swipeLeft()
+                if let actionLabel {
+                    let revealed = app.descendants(matching: .any)
+                        .matching(NSPredicate(format: "label == %@ OR identifier == %@", actionLabel, actionLabel)).firstMatch
+                    XCTAssertTrue(revealed.waitForExistence(timeout: 12), "Missing revealed swipe action")
+                    revealed.tap()
+                }
+            default: target.tap()
+            }
         }
         if ["alert-actions", "alert-text-fields"].contains(id) {
             XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 10), "Missing native alert")
@@ -83,9 +99,24 @@ final class CatalogCaptureTests: XCTestCase {
         // Preserve native animations; record only after the transition settles.
         Thread.sleep(forTimeInterval: 1.5)
         XCTAssertEqual(app.state, .runningForeground, "Another app interrupted the capture")
-        let screenshot = XCUIScreen.main.screenshot()
+        let attachment: XCTAttachment
+        if ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] == "iPhone19,4" {
+            try XCTSkipUnless(ProcessInfo.processInfo.environment["ATLAS_MASKED_DUO"] == "1", "Use capture-catalog.mjs for a Duo capture with its hardware mask")
+            let device = try XCTUnwrap(ProcessInfo.processInfo.environment["SIMULATOR_UDID"])
+            let token = UUID().uuidString
+            let file = URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent("tmp/atlas-\(token).png")
+            defer { try? FileManager.default.removeItem(at: file) }
+            print("ATLAS_DUO_FRAME \(device) \(token)")
+            fflush(stdout)
+            let ready = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+                FileManager.default.fileExists(atPath: file.path)
+            }, object: nil)
+            XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 45), .completed, "No masked simulator frame received")
+            attachment = XCTAttachment(data: try Data(contentsOf: file), uniformTypeIdentifier: "public.png")
+        } else {
+            attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        }
         XCTAssertEqual(app.state, .runningForeground, "Another app interrupted the screenshot")
-        let attachment = XCTAttachment(screenshot: screenshot)
         attachment.name = "atlas--\(id)--\(variant)"
         attachment.lifetime = .keepAlways
         add(attachment)
@@ -108,12 +139,12 @@ final class CatalogCaptureTests: XCTestCase {
     }
 
     func testCapture_popover_adaptation__automatic() throws {
-        try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) && UIDevice.current.userInterfaceIdiom != .pad, "Comparison scenario not requested for this device and runtime")
+        try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) && (UIDevice.current.userInterfaceIdiom == .phone), "Comparison scenario not requested for this device and runtime")
         try capture("popover-adaptation", minimumMajor: 18, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "automatic", appearance: "light", textSize: "large")
     }
 
     func testCapture_popover_adaptation__popover() throws {
-        try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) && UIDevice.current.userInterfaceIdiom != .pad, "Comparison scenario not requested for this device and runtime")
+        try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) && (UIDevice.current.userInterfaceIdiom == .phone), "Comparison scenario not requested for this device and runtime")
         try capture("popover-adaptation", minimumMajor: 18, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "popover", appearance: "light", textSize: "large")
     }
 
@@ -290,6 +321,16 @@ final class CatalogCaptureTests: XCTestCase {
         try capture("navigation-back-button-labels", minimumMajor: 18, minimumMinor: 0, action: "tap", readyLabel: nil, keyboard: false, scroll: false, storeKit: false, capturedVersions: [])
     }
 
+    func testCapture_inline_title_toolbar_space__two() throws {
+        try XCTSkipUnless([18,26,27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion), "Comparison scenario not requested for this device and runtime")
+        try capture("inline-title-toolbar-space", minimumMajor: 18, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "two", appearance: "light", textSize: "large")
+    }
+
+    func testCapture_inline_title_toolbar_space__three() throws {
+        try XCTSkipUnless([18,26,27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion), "Comparison scenario not requested for this device and runtime")
+        try capture("inline-title-toolbar-space", minimumMajor: 18, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "three", appearance: "light", textSize: "large")
+    }
+
     func testCapture_standard_tabs() throws {
         try capture("standard-tabs", minimumMajor: 18, minimumMinor: 0, action: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, capturedVersions: [])
     }
@@ -303,37 +344,42 @@ final class CatalogCaptureTests: XCTestCase {
     }
 
     func testCapture_minimizing_tab_bars__expanded() throws {
-        try XCTSkipUnless([26,27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) && UIDevice.current.userInterfaceIdiom != .pad, "Comparison scenario not requested for this device and runtime")
+        try XCTSkipUnless([26,27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) && (UIDevice.current.userInterfaceIdiom == .phone), "Comparison scenario not requested for this device and runtime")
         try capture("minimizing-tab-bars", minimumMajor: 26, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "expanded", appearance: "light", textSize: "large")
     }
 
     func testCapture_minimizing_tab_bars__minimized() throws {
-        try XCTSkipUnless([26,27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) && UIDevice.current.userInterfaceIdiom != .pad, "Comparison scenario not requested for this device and runtime")
+        try XCTSkipUnless([26,27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) && (UIDevice.current.userInterfaceIdiom == .phone), "Comparison scenario not requested for this device and runtime")
         try capture("minimizing-tab-bars", minimumMajor: 26, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: true, storeKit: false, variant: "minimized", appearance: "light", textSize: "large")
     }
 
     func testCapture_minimizing_tab_bars__never_scrolled() throws {
-        try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) && UIDevice.current.userInterfaceIdiom != .pad, "Comparison scenario not requested for this device and runtime")
+        try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) && (UIDevice.current.userInterfaceIdiom == .phone), "Comparison scenario not requested for this device and runtime")
         try capture("minimizing-tab-bars", minimumMajor: 26, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: true, storeKit: false, variant: "never-scrolled", appearance: "light", textSize: "large")
     }
 
     func testCapture_tab_bottom_accessory__expanded() throws {
-        try XCTSkipUnless([26,27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) && UIDevice.current.userInterfaceIdiom != .pad, "Comparison scenario not requested for this device and runtime")
+        try XCTSkipUnless([26,27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) && (UIDevice.current.userInterfaceIdiom == .phone), "Comparison scenario not requested for this device and runtime")
         try capture("tab-bottom-accessory", minimumMajor: 26, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "expanded", appearance: "light", textSize: "large")
     }
 
     func testCapture_tab_bottom_accessory__inline() throws {
-        try XCTSkipUnless([26,27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) && UIDevice.current.userInterfaceIdiom != .pad, "Comparison scenario not requested for this device and runtime")
+        try XCTSkipUnless([26,27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) && (UIDevice.current.userInterfaceIdiom == .phone), "Comparison scenario not requested for this device and runtime")
         try capture("tab-bottom-accessory", minimumMajor: 26, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: true, storeKit: false, variant: "inline", appearance: "light", textSize: "large")
     }
 
+    func testCapture_sidebar_adaptable_tabs__duo_closed() throws {
+        try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) && (ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] == "iPhone19,4"), "Comparison scenario not requested for this device and runtime")
+        try capture("sidebar-adaptable-tabs", minimumMajor: 18, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "duo-closed", appearance: "light", textSize: "large")
+    }
+
     func testCapture_sidebar_adaptable_tabs__top_tabs() throws {
-        try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) && UIDevice.current.userInterfaceIdiom == .pad, "Comparison scenario not requested for this device and runtime")
+        try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) && (UIDevice.current.userInterfaceIdiom == .pad), "Comparison scenario not requested for this device and runtime")
         try capture("sidebar-adaptable-tabs", minimumMajor: 18, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "top-tabs", appearance: "light", textSize: "large")
     }
 
     func testCapture_sidebar_adaptable_tabs__sidebar() throws {
-        try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) && UIDevice.current.userInterfaceIdiom == .pad, "Comparison scenario not requested for this device and runtime")
+        try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) && (UIDevice.current.userInterfaceIdiom == .pad), "Comparison scenario not requested for this device and runtime")
         try capture("sidebar-adaptable-tabs", minimumMajor: 18, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "sidebar", appearance: "light", textSize: "large")
     }
 
@@ -341,23 +387,49 @@ final class CatalogCaptureTests: XCTestCase {
         try capture("two-column-navigation", minimumMajor: 18, minimumMinor: 0, action: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, capturedVersions: [])
     }
 
+    func testCapture_three_column_navigation__duo_closed() throws {
+        try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) && (ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] == "iPhone19,4"), "Comparison scenario not requested for this device and runtime")
+        try capture("three-column-navigation", minimumMajor: 18, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "duo-closed", appearance: "light", textSize: "large")
+    }
+
     func testCapture_three_column_navigation__all_columns() throws {
-        try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) && UIDevice.current.userInterfaceIdiom == .pad, "Comparison scenario not requested for this device and runtime")
+        try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) && (UIDevice.current.userInterfaceIdiom == .pad), "Comparison scenario not requested for this device and runtime")
         try capture("three-column-navigation", minimumMajor: 18, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "all-columns", appearance: "light", textSize: "large")
     }
 
     func testCapture_three_column_navigation__double_column() throws {
-        try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) && UIDevice.current.userInterfaceIdiom == .pad, "Comparison scenario not requested for this device and runtime")
+        try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) && (UIDevice.current.userInterfaceIdiom == .pad), "Comparison scenario not requested for this device and runtime")
         try capture("three-column-navigation", minimumMajor: 18, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "double-column", appearance: "light", textSize: "large")
     }
 
     func testCapture_three_column_navigation__detail_only() throws {
-        try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) && UIDevice.current.userInterfaceIdiom == .pad, "Comparison scenario not requested for this device and runtime")
+        try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) && (UIDevice.current.userInterfaceIdiom == .pad), "Comparison scenario not requested for this device and runtime")
         try capture("three-column-navigation", minimumMajor: 18, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "detail-only", appearance: "light", textSize: "large")
     }
 
-    func testCapture_toolbar_placements() throws {
-        try capture("toolbar-placements", minimumMajor: 18, minimumMinor: 0, action: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, capturedVersions: [])
+    func testCapture_toolbar_placements__edges() throws {
+        try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion), "Comparison scenario not requested for this device and runtime")
+        try capture("toolbar-placements", minimumMajor: 18, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "edges", appearance: "light", textSize: "large")
+    }
+
+    func testCapture_toolbar_placements__principal() throws {
+        try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion), "Comparison scenario not requested for this device and runtime")
+        try capture("toolbar-placements", minimumMajor: 18, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "principal", appearance: "light", textSize: "large")
+    }
+
+    func testCapture_toolbar_placements__actions() throws {
+        try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion), "Comparison scenario not requested for this device and runtime")
+        try capture("toolbar-placements", minimumMajor: 18, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "actions", appearance: "light", textSize: "large")
+    }
+
+    func testCapture_toolbar_placements__inline_heading() throws {
+        try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion), "Comparison scenario not requested for this device and runtime")
+        try capture("toolbar-placements", minimumMajor: 18, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "inline-heading", appearance: "light", textSize: "large")
+    }
+
+    func testCapture_toolbar_placements__large_heading() throws {
+        try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion), "Comparison scenario not requested for this device and runtime")
+        try capture("toolbar-placements", minimumMajor: 18, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "large-heading", appearance: "light", textSize: "large")
     }
 
     func testCapture_toolbar_groups__separated() throws {
@@ -370,13 +442,24 @@ final class CatalogCaptureTests: XCTestCase {
         try capture("toolbar-groups", minimumMajor: 26, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "joined", appearance: "light", textSize: "large")
     }
 
+    func testCapture_toolbar_groups__flexible() throws {
+        try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion), "Comparison scenario not requested for this device and runtime")
+        try capture("toolbar-groups", minimumMajor: 26, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "flexible", appearance: "light", textSize: "large")
+    }
+
     func testCapture_toolbar_groups__background_hidden() throws {
         try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion), "Comparison scenario not requested for this device and runtime")
         try capture("toolbar-groups", minimumMajor: 26, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "background-hidden", appearance: "light", textSize: "large")
     }
 
-    func testCapture_toolbar_action_roles() throws {
-        try capture("toolbar-action-roles", minimumMajor: 18, minimumMinor: 0, action: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, capturedVersions: [])
+    func testCapture_toolbar_action_roles__placement() throws {
+        try XCTSkipUnless([18,26,27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion), "Comparison scenario not requested for this device and runtime")
+        try capture("toolbar-action-roles", minimumMajor: 18, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "placement", appearance: "light", textSize: "large")
+    }
+
+    func testCapture_toolbar_action_roles__confirm() throws {
+        try XCTSkipUnless([26,27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion), "Comparison scenario not requested for this device and runtime")
+        try capture("toolbar-action-roles", minimumMajor: 18, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "confirm", appearance: "light", textSize: "large")
     }
 
     func testCapture_toolbar_menus() throws {
@@ -388,15 +471,41 @@ final class CatalogCaptureTests: XCTestCase {
     }
 
     func testCapture_keyboard_toolbars() throws {
-        try capture("keyboard-toolbars", minimumMajor: 18, minimumMinor: 0, action: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, capturedVersions: [])
+        try capture("keyboard-toolbars", minimumMajor: 18, minimumMinor: 0, action: nil, readyLabel: nil, keyboard: true, scroll: false, storeKit: false, capturedVersions: [])
     }
 
-    func testCapture_toolbar_overflow() throws {
-        try capture("toolbar-overflow", minimumMajor: 27, minimumMinor: 0, action: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, capturedVersions: [])
+    func testCapture_toolbar_overflow__closed() throws {
+        try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion), "Comparison scenario not requested for this device and runtime")
+        try capture("toolbar-overflow", minimumMajor: 27, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "closed", appearance: "light", textSize: "large")
+    }
+
+    func testCapture_toolbar_overflow__open() throws {
+        try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion), "Comparison scenario not requested for this device and runtime")
+        try capture("toolbar-overflow", minimumMajor: 27, minimumMinor: 0, action: "tapSystemButton", actionLabel: "More", readyLabel: "Reset", keyboard: false, scroll: false, storeKit: false, variant: "open", appearance: "light", textSize: "large")
     }
 
     func testCapture_toolbar_minimization() throws {
         try capture("toolbar-minimization", minimumMajor: 27, minimumMinor: 0, action: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, capturedVersions: [])
+    }
+
+    func testCapture_edit_done_toolbar_axis__automatic_edit() throws {
+        try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion), "Comparison scenario not requested for this device and runtime")
+        try capture("edit-done-toolbar-axis", minimumMajor: 27, minimumMinor: 1, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "automatic-edit", appearance: "light", textSize: "large")
+    }
+
+    func testCapture_edit_done_toolbar_axis__automatic_done() throws {
+        try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion), "Comparison scenario not requested for this device and runtime")
+        try capture("edit-done-toolbar-axis", minimumMajor: 27, minimumMinor: 1, action: "tapSystemButton", actionLabel: "Edit", readyLabel: "Done", keyboard: false, scroll: false, storeKit: false, variant: "automatic-done", appearance: "light", textSize: "large")
+    }
+
+    func testCapture_edit_done_toolbar_axis__horizontal_edit() throws {
+        try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion), "Comparison scenario not requested for this device and runtime")
+        try capture("edit-done-toolbar-axis", minimumMajor: 27, minimumMinor: 1, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "horizontal-edit", appearance: "light", textSize: "large")
+    }
+
+    func testCapture_edit_done_toolbar_axis__horizontal_done() throws {
+        try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion), "Comparison scenario not requested for this device and runtime")
+        try capture("edit-done-toolbar-axis", minimumMajor: 27, minimumMinor: 1, action: "tapSystemButton", actionLabel: "Edit", readyLabel: "Done", keyboard: false, scroll: false, storeKit: false, variant: "horizontal-done", appearance: "light", textSize: "large")
     }
 
     func testCapture_nested_scrolling() throws {
@@ -493,8 +602,19 @@ final class CatalogCaptureTests: XCTestCase {
         try capture("safe-area-bars", minimumMajor: 26, minimumMinor: 0, action: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, capturedVersions: [])
     }
 
-    func testCapture_scroll_content_margins() throws {
-        try capture("scroll-content-margins", minimumMajor: 18, minimumMinor: 0, action: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, capturedVersions: [])
+    func testCapture_scroll_content_margins__edge() throws {
+        try XCTSkipUnless([18,26,27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion), "Comparison scenario not requested for this device and runtime")
+        try capture("scroll-content-margins", minimumMajor: 18, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "edge", appearance: "light", textSize: "large")
+    }
+
+    func testCapture_scroll_content_margins__inset() throws {
+        try XCTSkipUnless([18,26,27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion), "Comparison scenario not requested for this device and runtime")
+        try capture("scroll-content-margins", minimumMajor: 18, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "inset", appearance: "light", textSize: "large")
+    }
+
+    func testCapture_scroll_content_margins__guide() throws {
+        try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) && (ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] == "iPhone19,4"), "Comparison scenario not requested for this device and runtime")
+        try capture("scroll-content-margins", minimumMajor: 18, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "guide", appearance: "light", textSize: "large")
     }
 
     func testCapture_full_bleed_safe_areas() throws {
@@ -505,13 +625,18 @@ final class CatalogCaptureTests: XCTestCase {
         try capture("keyboard-safe-areas", minimumMajor: 18, minimumMinor: 0, action: nil, readyLabel: nil, keyboard: true, scroll: false, storeKit: false, capturedVersions: [])
     }
 
+    func testCapture_background_extension__duo_closed() throws {
+        try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) && (ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] == "iPhone19,4"), "Comparison scenario not requested for this device and runtime")
+        try capture("background-extension", minimumMajor: 26, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "duo-closed", appearance: "light", textSize: "large")
+    }
+
     func testCapture_background_extension__enabled() throws {
-        try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) && UIDevice.current.userInterfaceIdiom == .pad, "Comparison scenario not requested for this device and runtime")
+        try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) && (UIDevice.current.userInterfaceIdiom == .pad), "Comparison scenario not requested for this device and runtime")
         try capture("background-extension", minimumMajor: 26, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "enabled", appearance: "light", textSize: "large")
     }
 
     func testCapture_background_extension__disabled() throws {
-        try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) && UIDevice.current.userInterfaceIdiom == .pad, "Comparison scenario not requested for this device and runtime")
+        try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) && (UIDevice.current.userInterfaceIdiom == .pad), "Comparison scenario not requested for this device and runtime")
         try capture("background-extension", minimumMajor: 26, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "disabled", appearance: "light", textSize: "large")
     }
 
@@ -537,8 +662,14 @@ final class CatalogCaptureTests: XCTestCase {
         try capture("glass-shapes", minimumMajor: 26, minimumMinor: 0, action: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, capturedVersions: [])
     }
 
-    func testCapture_glass_containers() throws {
-        try capture("glass-containers", minimumMajor: 26, minimumMinor: 0, action: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, capturedVersions: [])
+    func testCapture_glass_containers__apart() throws {
+        try XCTSkipUnless([26,27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion), "Comparison scenario not requested for this device and runtime")
+        try capture("glass-containers", minimumMajor: 26, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "apart", appearance: "light", textSize: "large")
+    }
+
+    func testCapture_glass_containers__blend() throws {
+        try XCTSkipUnless([26,27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion), "Comparison scenario not requested for this device and runtime")
+        try capture("glass-containers", minimumMajor: 26, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "blend", appearance: "light", textSize: "large")
     }
 
     func testCapture_glass_morphing() throws {
@@ -623,6 +754,21 @@ final class CatalogCaptureTests: XCTestCase {
         try capture("list-animated-updates", minimumMajor: 18, minimumMinor: 0, action: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, capturedVersions: [])
     }
 
+    func testCapture_standalone_swipe_actions__closed() throws {
+        try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion), "Comparison scenario not requested for this device and runtime")
+        try capture("standalone-swipe-actions", minimumMajor: 27, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: "Field notes", keyboard: false, scroll: false, storeKit: false, variant: "closed", appearance: "light", textSize: "large")
+    }
+
+    func testCapture_standalone_swipe_actions__open() throws {
+        try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion), "Comparison scenario not requested for this device and runtime")
+        try capture("standalone-swipe-actions", minimumMajor: 27, minimumMinor: 0, action: "swipeLeft", actionLabel: nil, readyLabel: "Archive", keyboard: false, scroll: false, storeKit: false, variant: "open", appearance: "light", textSize: "large")
+    }
+
+    func testCapture_standalone_swipe_actions__archived() throws {
+        try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion), "Comparison scenario not requested for this device and runtime")
+        try capture("standalone-swipe-actions", minimumMajor: 27, minimumMinor: 0, action: "swipeLeft", actionLabel: "Archive", readyLabel: "Restore card", keyboard: false, scroll: false, storeKit: false, variant: "archived", appearance: "light", textSize: "large")
+    }
+
     func testCapture_grid_column_sizing__fixed() throws {
         try XCTSkipUnless([27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion), "Comparison scenario not requested for this device and runtime")
         try capture("grid-column-sizing", minimumMajor: 18, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "fixed", appearance: "light", textSize: "large")
@@ -702,6 +848,11 @@ final class CatalogCaptureTests: XCTestCase {
 
     func testCapture_custom_button_styles() throws {
         try capture("custom-button-styles", minimumMajor: 18, minimumMinor: 0, action: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, capturedVersions: [])
+    }
+
+    func testCapture_glass_button_style_effect__default() throws {
+        try XCTSkipUnless([26,27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion), "Comparison scenario not requested for this device and runtime")
+        try capture("glass-button-style-effect", minimumMajor: 26, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "default", appearance: "light", textSize: "large")
     }
 
     func testCapture_picker_styles__segmented() throws {
@@ -920,16 +1071,23 @@ final class CatalogCaptureTests: XCTestCase {
         try capture("text-wrapping-truncation", minimumMajor: 18, minimumMinor: 0, action: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, capturedVersions: [])
     }
 
-    func testCapture_text_spacing_baselines() throws {
-        try capture("text-spacing-baselines", minimumMajor: 18, minimumMinor: 0, action: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, capturedVersions: [])
+    func testCapture_text_spacing_baselines__normal() throws {
+        try XCTSkipUnless([18,26,27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion), "Comparison scenario not requested for this device and runtime")
+        try capture("text-spacing-baselines", minimumMajor: 18, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "normal", appearance: "light", textSize: "large")
+    }
+
+    func testCapture_text_spacing_baselines__loose() throws {
+        try XCTSkipUnless([18,26,27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion), "Comparison scenario not requested for this device and runtime")
+        try capture("text-spacing-baselines", minimumMajor: 18, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "loose", appearance: "light", textSize: "large")
     }
 
     func testCapture_attributed_text_markdown() throws {
         try capture("attributed-text-markdown", minimumMajor: 18, minimumMinor: 0, action: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, capturedVersions: [])
     }
 
-    func testCapture_numbers_dates_timers() throws {
-        try capture("numbers-dates-timers", minimumMajor: 18, minimumMinor: 0, action: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, capturedVersions: [])
+    func testCapture_numbers_dates_timers__formats() throws {
+        try XCTSkipUnless([18,26,27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion), "Comparison scenario not requested for this device and runtime")
+        try capture("numbers-dates-timers", minimumMajor: 18, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "formats", appearance: "light", textSize: "large")
     }
 
     func testCapture_expandable_selectable_text() throws {
@@ -938,6 +1096,10 @@ final class CatalogCaptureTests: XCTestCase {
 
     func testCapture_rich_text_editor() throws {
         try capture("rich-text-editor", minimumMajor: 26, minimumMinor: 0, action: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, capturedVersions: [])
+    }
+
+    func testCapture_label_line_height() throws {
+        try capture("label-line-height", minimumMajor: 26, minimumMinor: 0, action: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, capturedVersions: [])
     }
 
     func testCapture_symbol_rendering_modes() throws {
@@ -970,8 +1132,14 @@ final class CatalogCaptureTests: XCTestCase {
         try capture("image-fitting-avatars", minimumMajor: 18, minimumMinor: 0, action: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, capturedVersions: [])
     }
 
-    func testCapture_concentric_shapes() throws {
-        try capture("concentric-shapes", minimumMajor: 26, minimumMinor: 0, action: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, capturedVersions: [])
+    func testCapture_concentric_shapes__inset_8() throws {
+        try XCTSkipUnless([26,27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion), "Comparison scenario not requested for this device and runtime")
+        try capture("concentric-shapes", minimumMajor: 26, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "inset-8", appearance: "light", textSize: "large")
+    }
+
+    func testCapture_concentric_shapes__inset_28() throws {
+        try XCTSkipUnless([26,27].contains(ProcessInfo.processInfo.operatingSystemVersion.majorVersion), "Comparison scenario not requested for this device and runtime")
+        try capture("concentric-shapes", minimumMajor: 26, minimumMinor: 0, action: nil, actionLabel: nil, readyLabel: nil, keyboard: false, scroll: false, storeKit: false, variant: "inset-28", appearance: "light", textSize: "large")
     }
 
     func testCapture_masks_blending_overlays__normal() throws {

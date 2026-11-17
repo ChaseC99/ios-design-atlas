@@ -1,0 +1,63 @@
+---
+import CaptureFigure from './CaptureFigure.astro';
+import type { Capture, Recording } from '../lib/catalog';
+
+interface Props {
+  captures: Capture[];
+  archived: Capture[];
+  recordings: Recording[];
+  title: string;
+  compareVersions: boolean;
+  focus?: { x: number; y: number; width: number; height: number };
+  featureIPad?: boolean;
+  groupByDevice?: boolean;
+  awaitingComparison?: boolean;
+}
+const { captures, archived, recordings, title, compareVersions, focus, featureIPad, groupByDevice, awaitingComparison } = Astro.props;
+const appearances = [...new Set(captures.map(c => c.appearance))];
+const groups = appearances.flatMap(appearance => {
+  const sameAppearance = captures.filter(c => c.appearance === appearance);
+  const deviceLabel = (capture: Capture) => `${capture.device} · iOS ${capture.os}`;
+  const devices = groupByDevice ? [...new Set(sameAppearance.map(deviceLabel))] : [];
+  const tone = appearances.length > 1 ? (appearance === 'dark' ? 'Dark' : 'Light') : '';
+  return devices.length < 2 ? [{ heading: tone, captures: sameAppearance }]
+    : devices.map(label => ({ heading: [label, tone].filter(Boolean).join(' · '), captures: sameAppearance.filter(c => deviceLabel(c) === label) }));
+});
+---
+{recordings.length > 0 && <section class="recording-gallery" aria-label="Motion comparisons">
+  {recordings.map(recording => <figure class="recording-figure">
+    <div class="capture-setting">
+      <h3>{recording.label}</h3>
+      {recording.code && <code>{recording.code}</code>}
+    </div>
+    <video controls muted loop playsinline preload="metadata" aria-label={recording.label} src={recording.url}>
+      <a href={recording.url}>Open recording</a>
+    </video>
+    <figcaption>
+      <div class="capture-caption"><strong>iOS {recording.os}</strong><span>{recording.device}</span></div>
+      <details><summary>Details</summary><dl>
+        <dt>OS build</dt><dd>{recording.osBuild}</dd>
+        <dt>Build SDK</dt><dd>{recording.sdk}</dd>
+        <dt>Xcode</dt><dd>{recording.xcode}</dd>
+        <dt>Recorded</dt><dd>{recording.recordedAt.slice(0, 10)}</dd>
+        <dt>Source SHA-256</dt><dd class="hash">{recording.sourceSHA256}</dd>
+      </dl></details>
+    </figcaption>
+  </figure>)}
+</section>}
+
+{groups.map(group => <div class="appearance-group">
+  {group.heading && <h2>{group.heading}</h2>}
+  <div class:list={['capture-gallery', { 'detail-comparison': focus && focus.height < 0.4 }]}>
+    {group.captures.map(capture => <CaptureFigure capture={capture} title={title} focus={focus}
+      showOSLabel={compareVersions} naturalSize={featureIPad && capture.device.startsWith('iPad')} />)}
+  </div>
+</div>)}
+
+{archived.length > 0 && <details class="capture-archive" open={!captures.length && !recordings.length && !awaitingComparison}>
+  <summary>{captures.length || recordings.length ? 'Other captures' : 'Archived captures'} ({archived.length})</summary>
+  <div class="capture-gallery">
+    {archived.map(capture => <CaptureFigure capture={capture} title={title} />)}
+  </div>
+</details>}
+{!captures.length && !recordings.length && !archived.length && !awaitingComparison && <p class="pending-notice">Capture coming soon.</p>}

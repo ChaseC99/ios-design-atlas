@@ -7,7 +7,13 @@ struct ToolbarActionRolesDemo: View {
     @State private var notes = "Leave some space for the unexpected."
     @State private var draftNotes = "Leave some space for the unexpected."
     @State private var editing = false
+    @State private var useConfirm = ProcessInfo.processInfo.environment["ATLAS_VARIANT"] == "confirm"
     @State private var confirmDelete = false
+    private func save() {
+        title = draft.trimmingCharacters(in: .whitespacesAndNewlines)
+        notes = draftNotes
+        editing = false
+    }
     var body: some View {
         VStack(spacing: 24) {
             Image(systemName: "book.closed").font(.system(size: 64, weight: .light)).foregroundStyle(.orange)
@@ -22,13 +28,20 @@ struct ToolbarActionRolesDemo: View {
                         TextField("Name", text: $draft)
                         TextField("Notes", text: $draftNotes, axis: .vertical).lineLimit(3...6)
                     }
+                    if !capturing, #available(iOS 26, *) { Toggle("Use confirm role", isOn: $useConfirm) }
                     Section { Label("Private collection", systemImage: "lock").foregroundStyle(.secondary) }
                 }
                 .navigationTitle("Edit collection").navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) { Button("Cancel", role: .cancel) { editing = false } }
                     ToolbarItem(placement: .confirmationAction) {
-                        Button("Save") { title = draft.trimmingCharacters(in: .whitespacesAndNewlines); notes = draftNotes; editing = false }
+                        Group {
+                            if #available(iOS 26, *) {
+                                Button("Save", role: useConfirm ? .confirm : nil, action: save)
+                            } else {
+                                Button("Save", action: save)
+                            }
+                        }
                             .disabled(draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                     }
                     ToolbarItem(placement: .destructiveAction) {

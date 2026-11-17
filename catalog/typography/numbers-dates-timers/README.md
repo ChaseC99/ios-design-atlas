@@ -1,7 +1,10 @@
 ---
 id: "numbers-dates-timers"
+captureVariants:
+  - {id: formats, label: "One value, two formats", code: "0.42.formatted(.percent)", versions: [18, 26, 27]}
 title: "Numbers, dates, and timers"
-summary: "Stable digits and formatting that follows the locale."
+summary: "Format the same 0.42 as a decimal and a percentage, then try dates and a running timer."
+oneChange: true
 category: "Typography"
 family: "Formatting"
 order: 1507
@@ -12,27 +15,28 @@ view: "NumbersDatesTimersDemo"
 captureNavigation: true
 ownsNavigation: false
 captureStyle: "screen"
-apis: ["monospacedDigit", "Date.FormatStyle", "contentTransition"]
-tags: ["numeric text", "relative dates", "timer"]
+captureFocus: {x: 0.025, y: 0.14, width: 0.95, height: 0.14}
+apis: ["FloatingPointFormatStyle", "monospacedDigit", "Date.FormatStyle", "contentTransition"]
+tags: ["percent", "fraction", "format numbers", "numeric text", "relative dates", "timer"]
 ---
 
 # Numbers, dates, and timers
 
-Monospaced digits keep changing numbers steady, while native date and duration formats adapt to locale and context.
+How do you show 0.42 as 42%? With the US English locale, the number format produces 0.42 and the percent format produces 42%. Both use the same input. The full example also formats dates, distances, and a running timer.
 
 ## SwiftUI
 
 ```swift
 import SwiftUI
 
-struct StableCounter: View {
-    @State private var count = 48
+struct FractionFormats: View {
+    let value = 0.42
+    let locale = Locale(identifier: "en_US")
+
     var body: some View {
-        VStack(spacing: 24) {
-            Text(count, format: .number)
-                .font(.system(size: 64, weight: .light))
-                .monospacedDigit().contentTransition(.numericText())
-            Button("Add one") { withAnimation { count += 1 } }
+        VStack {
+            Text(value.formatted(.number.locale(locale)))
+            Text(value.formatted(.percent.locale(locale)))
         }
     }
 }
@@ -58,6 +62,24 @@ default. light appearance; Large text; en_US.
 default. light appearance; Large text; en_US.
 
 ![Numbers, dates, and timers on iPhone 18 Pro, iOS 27.0](captures/ios-27-0-iphone-18-pro-default-1792768231.469.png)
+
+### iPhone 18 Pro · iOS 27.0
+
+One value, two formats. light appearance; Large text; en_US.
+
+![Numbers, dates, and timers on iPhone 18 Pro, iOS 27.0](captures/ios-27-0-atlas-comparison-studio-27-formats-1794862209.339.png)
+
+### iPhone 17 Pro · iOS 26.5
+
+One value, two formats. light appearance; Large text; en_US.
+
+![Numbers, dates, and timers on iPhone 17 Pro, iOS 26.5](captures/ios-26-5-atlas-comparison-studio-26-formats-1794863017.573.png)
+
+### iPhone 16 Pro · iOS 18.2
+
+One value, two formats. light appearance; large text; en_US.
+
+![Numbers, dates, and timers on iPhone 16 Pro, iOS 18.2](captures/ios-18-2-iphone-16-pro-system-1794864376460.png)
 <!-- captures:end -->
 
 ## Full example

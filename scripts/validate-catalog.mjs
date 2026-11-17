@@ -1,11 +1,13 @@
+import { publishableCapture } from '../website/src/lib/capture-display.mjs';
 import { access, readFile, readlink } from 'node:fs/promises';
 import path from 'node:path';
-import { entries, root } from './catalog.mjs';
+import { entries, isRGBAPNG, root } from './catalog.mjs';
 
 const catalog = await entries();
 const ids = new Set();
 const names = new Set();
 const errors = [];
+const capturesByPath = new Map(catalog.flatMap(entry => entry.captures.map(c => [path.join(entry.directory, 'captures', c.file), c])));
 for (const entry of catalog) {
   const fail = message => errors.push(`${entry.id ?? entry.directory}: ${message}`);
   for (const field of ['id', 'title', 'summary', 'category', 'family', 'kind', 'demoMinIOS', 'swiftFile', 'view']) {
@@ -30,10 +32,11 @@ for (const entry of catalog) {
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(variant.id) || variantIDs.has(variant.id)) fail('invalid or duplicate capture variant ID');
     variantIDs.add(variant.id);
     if (!variant.label) fail(`missing variant label: ${variant.id}`);
+    if (variant.action === 'tapSystemButton' && !variant.actionLabel) fail(`missing system button label: ${variant.id}`);
     if (variant.manual && !variant.manualReason) fail(`manual variant requires a reason: ${variant.id}`);
     if (variant.appearance && !['light', 'dark'].includes(variant.appearance)) fail('invalid variant appearance');
     if (variant.textSize && !['large', 'xxxLarge', 'accessibility3'].includes(variant.textSize)) fail('invalid variant text size');
-    if (variant.devices?.some(device => !['iphone', 'ipad'].includes(device))) fail('invalid variant device');
+    if (variant.devices?.some(device => !['iphone', 'ipad', 'duo'].includes(device))) fail('invalid variant device');
     if (variant.versions?.some(version => !Number.isInteger(version) || version < Number(entry.demoMinIOS))) fail('invalid variant OS');
   }
   if (entry.captureFocus) {
@@ -64,6 +67,10 @@ for (const entry of catalog) {
     if (path.resolve(path.dirname(link), await readlink(link)) !== path.join(entry.directory, entry.swiftFile)) fail('wrong Swift symlink');
   } catch (error) { fail(error.message); }
   const prose = entry.markdown.replace(/^```[^\n]*\n[\s\S]*?^```\s*$/gm, '').replace(/`[^`\n]*`/g, '');
+  for (const image of prose.matchAll(/!\[[^\]]*\]\(([^ )]+\.png)\)/g)) {
+    const capture = capturesByPath.get(path.resolve(entry.directory, image[1]));
+    if (capture && !publishableCapture(capture)) fail(`use a full-display Duo screenshot: ${image[1]}`);
+  }
   for (const match of prose.matchAll(/!?\[[^\]]*\]\(([^)]+)\)/g)) {
     const url = match[1];
     if (/^(https?:|#)/.test(url)) continue;
@@ -73,7 +80,15 @@ for (const entry of catalog) {
     for (const field of ['file', 'device', 'os', 'osBuild', 'sdk', 'xcode', 'appearance', 'textSize', 'locale', 'state', 'capturedAt', 'sourceSHA256']) {
       if (!capture[field]) fail(`capture missing ${field}`);
     }
-    try { await access(path.join(entry.directory, 'captures', capture.file)); } catch { fail(`missing capture ${capture.file}`); }
+    const file = path.join(entry.directory, 'captures', capture.file);
+    try {
+      if (capture.device === 'iPhone Duo' && publishableCapture(capture)) {
+        if (!isRGBAPNG(await readFile(file))) fail(`Duo gallery PNG requires transparency: ${capture.file}`);
+        if (capture.displayMask === 'simulator-black') await access(path.join(path.dirname(file), 'originals', capture.file));
+      } else {
+        await access(file);
+      }
+    } catch (error) { fail(error.message); }
   }
 }
 if (!catalog.length) errors.push('Catalog is empty');

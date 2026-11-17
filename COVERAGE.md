@@ -434,7 +434,7 @@ Most imported captures use light appearance, en_US and Dynamic Type Large (the d
 
 **Interaction evidence:** No runtime interaction outcome reviewed. Swipe-card interruption/retained-view risk below. Twenty demo/recipe standalone typechecks included MemberImportVisibility.
 
-**Hardware/setup limits:** Exact Sarun source attribution retained for matched geometry and plain-button hit regions; no downloaded assets. Shader examples would need project-level setup.
+**Hardware/setup limits:** No downloaded assets. Shader examples would need project-level setup.
 
 ### 35. Versions & interop
 

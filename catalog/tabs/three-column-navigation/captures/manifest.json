@@ -140,6 +140,25 @@
       "captureMethod": "simctl-system-surface",
       "sourceSHA256": "7245073c5b89472bb6fec909cf7c5d294d811e256a4cfbef0967e1234c08b326",
       "file": "ios-27-0-ipad-pro-11-inch-m5-system-1792989401735.png"
+    },
+    {
+      "file": "ios-27-1-atlas-iphone-duo-duo-closed-1794865819.098.png",
+      "device": "iPhone Duo",
+      "os": "27.1",
+      "osBuild": "24A94425",
+      "simulatorName": "Atlas iPhone Duo",
+      "sdk": "iOS 27.2",
+      "xcode": "Xcode 27.2; Build version 27B52",
+      "appearance": "light",
+      "textSize": "Large",
+      "locale": "en_US",
+      "state": "Closed iPhone Duo",
+      "capturedAt": "2026-11-16T21:50:19.098Z",
+      "variant": "duo-closed",
+      "label": "Closed iPhone Duo",
+      "framing": "screen",
+      "displayMask": "simulator-black",
+      "sourceSHA256": "7245073c5b89472bb6fec909cf7c5d294d811e256a4cfbef0967e1234c08b326"
     }
   ]
 }

@@ -15,6 +15,7 @@ captureScroll: true
 apis: ["scrollEdgeEffectStyle", "ScrollEdgeEffectStyle"]
 tags: ["scroll", "bars", "contrast"]
 featuredOS: [26, 27]
+compareVersions: true
 captureFocus: {"x": 0, "y": 0, "width": 1, "height": 0.28}
 captureVariants: [{"id": "automatic-dark", "label": "Automatic", "code": ".scrollEdgeEffectStyle(.automatic, for: .top)", "appearance": "dark", "versions": [26, 27], "scroll": false}, {"id": "soft-dark", "label": "Soft", "code": ".scrollEdgeEffectStyle(.soft, for: .top)", "appearance": "dark", "versions": [27], "scroll": false}, {"id": "hard-dark", "label": "Hard", "code": ".scrollEdgeEffectStyle(.hard, for: .top)", "appearance": "dark", "versions": [27], "scroll": false}, {"id": "automatic-light", "label": "Automatic", "code": ".scrollEdgeEffectStyle(.automatic, for: .top)", "appearance": "light", "versions": [26, 27], "scroll": false}, {"id": "soft-light", "label": "Soft", "code": ".scrollEdgeEffectStyle(.soft, for: .top)", "appearance": "light", "versions": [27], "scroll": false}, {"id": "hard-light", "label": "Hard", "code": ".scrollEdgeEffectStyle(.hard, for: .top)", "appearance": "light", "versions": [27], "scroll": false}]
 ---

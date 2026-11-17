@@ -45,6 +45,12 @@ struct SwipeNotes: View {
 }
 ```
 
+## Usage guide
+
+### Can a card outside a List have swipe actions?
+
+Follow a [standalone card from a swipe to Archive](../standalone-swipe-actions/README.md).
+
 ## Captures
 
 <!-- captures:start -->

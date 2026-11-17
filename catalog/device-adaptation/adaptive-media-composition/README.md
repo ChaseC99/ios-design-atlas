@@ -44,12 +44,6 @@ struct MediaAndControls: View {
 ## Captures
 
 <!-- captures:start -->
-### iPhone Duo · iOS 27.1
-
-default. light appearance; Large text; en_US.
-
-![Adaptive media composition on iPhone Duo, iOS 27.1](captures/ios-27-1-atlas-iphone-duo-default-1792765885.869.png)
-
 ### iPhone 16 Pro · iOS 18.5
 
 default. light appearance; Large text; en_US.
@@ -67,6 +61,12 @@ default. light appearance; Large text; en_US.
 default. light appearance; Large text; en_US.
 
 ![Adaptive media composition on iPhone 18 Pro, iOS 27.0](captures/ios-27-0-iphone-18-pro-default-1792767552.061.png)
+
+### iPhone Duo · iOS 27.1
+
+default. light appearance; Large text; en_US.
+
+![Adaptive media composition on iPhone Duo, iOS 27.1](captures/ios-27-1-atlas-iphone-duo-default-1794865089.033.png)
 <!-- captures:end -->
 
 ## Full example

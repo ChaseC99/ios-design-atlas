@@ -60,12 +60,6 @@ default. light appearance; Large text; en_US.
 
 ![A workspace with an inspector on iPhone 17 Pro, iOS 26.5](captures/ios-26-5-iphone-17-pro-default-1792766705.438.png)
 
-### iPhone Duo · iOS 27.1
-
-default. light appearance; Large text; en_US.
-
-![A workspace with an inspector on iPhone Duo, iOS 27.1](captures/ios-27-1-atlas-iphone-duo-default-1792767960.496.png)
-
 ### iPad Pro 11-inch (M5) · iOS 27.0
 
 Native inspector overlays and dims the detail in this portrait width; the document is obscured behind it. This is an adapted overlay state, not proof of four simultaneous columns or an unobscured editing workspace.. light appearance; Large text; en_US.
@@ -77,6 +71,12 @@ Native inspector overlays and dims the detail in this portrait width; the docume
 default. light appearance; Large text; en_US.
 
 ![A workspace with an inspector on iPhone 18 Pro, iOS 27.0](captures/ios-27-0-iphone-18-pro-default-1792768880.929.png)
+
+### iPhone Duo · iOS 27.1
+
+default. light appearance; Large text; en_US.
+
+![A workspace with an inspector on iPhone Duo, iOS 27.1](captures/ios-27-1-atlas-iphone-duo-default-1794865575.539.png)
 <!-- captures:end -->
 
 ## Full example
